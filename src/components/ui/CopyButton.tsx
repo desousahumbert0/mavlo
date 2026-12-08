@@ -1,8 +1,10 @@
 "use client";
 
+import { useTr } from "@/i18n/tr";
 import { useState } from "react";
 
-export default function CopyButton({ text, label = "Copy", doneLabel = "Copied" }: { text: string; label?: string; doneLabel?: string }) {
+export default function CopyButton({ text, label, doneLabel }: { text: string; label?: string; doneLabel?: string }) {
+  const tr = useTr();
   const [done, setDone] = useState(false);
   return (
     <button
@@ -18,7 +20,7 @@ export default function CopyButton({ text, label = "Copy", doneLabel = "Copied" 
         }
       }}
     >
-      <span aria-live="polite">{done ? doneLabel : label}</span>
+      <span aria-live="polite">{done ? (doneLabel ?? tr("Copied")) : (label ?? tr("Copy"))}</span>
     </button>
   );
 }

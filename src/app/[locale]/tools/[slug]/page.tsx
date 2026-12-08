@@ -4,8 +4,11 @@ import { notFound } from "next/navigation";
 import AdSlot from "@/components/AdSlot";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Faq from "@/components/Faq";
+import { Icon } from "@/components/Icons";
 import JsonLd from "@/components/JsonLd";
 import ToolCard from "@/components/ToolCard";
+import { TrProvider } from "@/i18n/tr";
+import { uiEs } from "@/tools/ui-es";
 import { categoryPath, categoryTexts } from "@/config/categories";
 import { absoluteUrl } from "@/config/site";
 import { isLocale, locales } from "@/i18n/config";
@@ -51,6 +54,7 @@ export default async function ToolPage({ params }: Props) {
   const category = categoryTexts(tool.config.category, locale);
   const related = relatedTools(tool, locale);
   const Tool = tool.Tool;
+  const uiDict = locale === "en" ? {} : (uiEs[tool.config.id] ?? {});
 
   const crumbs = [
     { name: dict.nav.home, path: `/${locale}` },
@@ -59,7 +63,7 @@ export default async function ToolPage({ params }: Props) {
   ];
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-6 sm:py-10">
+    <div className="container-page" style={{ maxWidth: "62rem", paddingBottom: "1rem" }}>
       <JsonLd
         data={[
           webApplicationLd({ name: t.name, description: t.metaDescription, url: absoluteUrl(toolPath(tool, locale)), locale }),
@@ -67,34 +71,38 @@ export default async function ToolPage({ params }: Props) {
           breadcrumbLd(crumbs),
         ]}
       />
-      <Breadcrumbs items={crumbs} label={dict.breadcrumbs.label} />
-
-      <header className="mt-4">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{t.h1}</h1>
-        <p className="mt-2 max-w-2xl text-lg text-muted">{t.tagline}</p>
+      <header className="page-head">
+        <Breadcrumbs items={crumbs} label={dict.breadcrumbs.label} />
+        <h1 className="page-title">{t.h1}</h1>
+        <p className="page-tagline">{t.tagline}</p>
+        <div className="badges">
+          {dict.tool.badges.map((b, i) => (
+            <span key={b} className="badge">
+              <Icon name={["lock", "gift", "shield"][i] ?? "check"} size={14} />
+              {b}
+            </span>
+          ))}
+        </div>
       </header>
 
-      <section aria-label={t.name} className="panel mt-6 p-4 sm:p-6">
-        <Tool />
-        <p className="mt-5 border-t border-line pt-3 text-xs text-muted">{dict.tool.privacyBadge}</p>
+      <section aria-label={t.name} className="workbench">
+        <TrProvider locale={locale} dict={uiDict}>
+          <Tool locale={locale} />
+        </TrProvider>
       </section>
 
       <AdSlot slot="below-tool" label={dict.tool.ad} />
 
-      <article className="mt-10 space-y-10">
-        <section className="space-y-4">
+      <article className="doc">
+        <section className="doc__lead">
           {c.intro.map((p) => (
-            <p key={p} className="max-w-3xl text-lg leading-8">
-              {p}
-            </p>
+            <p key={p}>{p}</p>
           ))}
         </section>
 
         <section aria-labelledby="how-to">
-          <h2 id="how-to" className="text-2xl font-bold tracking-tight">
-            {dict.tool.howToUse}
-          </h2>
-          <ol className="mt-4 max-w-3xl list-decimal space-y-2 pl-6 leading-7">
+          <h2 id="how-to">{dict.tool.howToUse}</h2>
+          <ol>
             {c.howTo.map((s) => (
               <li key={s}>{s}</li>
             ))}
@@ -102,26 +110,22 @@ export default async function ToolPage({ params }: Props) {
         </section>
 
         <section aria-labelledby="how-it-works">
-          <h2 id="how-it-works" className="text-2xl font-bold tracking-tight">
-            {dict.tool.howItWorks}
-          </h2>
-          <div className="mt-4 max-w-3xl space-y-4 leading-7">
+          <h2 id="how-it-works">{dict.tool.howItWorks}</h2>
+          <div className="prose">
             {c.howItWorks.paragraphs.map((p) => (
               <p key={p}>{p}</p>
             ))}
-            {c.howItWorks.formula && <pre className="overflow-x-auto rounded-lg border border-line bg-surface p-3 text-sm">{c.howItWorks.formula}</pre>}
           </div>
+          {c.howItWorks.formula && <pre className="formula">{c.howItWorks.formula}</pre>}
         </section>
 
         <section aria-labelledby="examples">
-          <h2 id="examples" className="text-2xl font-bold tracking-tight">
-            {dict.tool.examples}
-          </h2>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <h2 id="examples">{dict.tool.examples}</h2>
+          <div className="example-grid">
             {c.examples.map((e) => (
-              <div key={e.title} className="rounded-xl border border-line bg-surface p-4">
-                <h3 className="font-semibold">{e.title}</h3>
-                <p className="mt-1 leading-7 text-muted">{e.body}</p>
+              <div key={e.title} className="example">
+                <h3>{e.title}</h3>
+                <p>{e.body}</p>
               </div>
             ))}
           </div>
@@ -130,10 +134,8 @@ export default async function ToolPage({ params }: Props) {
         <AdSlot slot="in-content" label={dict.tool.ad} />
 
         <section aria-labelledby="use-cases">
-          <h2 id="use-cases" className="text-2xl font-bold tracking-tight">
-            {dict.tool.useCases}
-          </h2>
-          <ul className="mt-4 max-w-3xl list-disc space-y-2 pl-6 leading-7">
+          <h2 id="use-cases">{dict.tool.useCases}</h2>
+          <ul className="list">
             {c.useCases.map((u) => (
               <li key={u}>{u}</li>
             ))}
@@ -142,10 +144,8 @@ export default async function ToolPage({ params }: Props) {
 
         {c.tips && c.tips.length > 0 && (
           <section aria-labelledby="tips">
-            <h2 id="tips" className="text-2xl font-bold tracking-tight">
-              {dict.tool.tips}
-            </h2>
-            <ul className="mt-4 max-w-3xl list-disc space-y-2 pl-6 leading-7">
+            <h2 id="tips">{dict.tool.tips}</h2>
+            <ul className="list">
               {c.tips.map((u) => (
                 <li key={u}>{u}</li>
               ))}
@@ -154,25 +154,21 @@ export default async function ToolPage({ params }: Props) {
         )}
 
         <section aria-labelledby="faq">
-          <h2 id="faq" className="mb-4 text-2xl font-bold tracking-tight">
-            {dict.tool.faq}
-          </h2>
+          <h2 id="faq">{dict.tool.faq}</h2>
           <Faq items={c.faqs} />
         </section>
 
         {related.length > 0 && (
           <section aria-labelledby="related">
-            <h2 id="related" className="text-2xl font-bold tracking-tight">
-              {dict.tool.related}
-            </h2>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <h2 id="related">{dict.tool.related}</h2>
+            <div className="grid-cards" style={{ marginTop: "1rem" }}>
               {related.map((r) => (
                 <ToolCard key={r.config.id} tool={r} locale={locale} newLabel={dict.tool.newBadge} />
               ))}
             </div>
-            <p className="mt-4">
-              <Link className="font-medium text-brand hover:underline" href={categoryPath(tool.config.category, locale)}>
-                {fmt(dict.tool.moreIn, { category: category.name })}
+            <p style={{ marginTop: "1rem" }}>
+              <Link className="link-more" href={categoryPath(tool.config.category, locale)}>
+                {fmt(dict.tool.moreIn, { category: category.name })} →
               </Link>
             </p>
           </section>

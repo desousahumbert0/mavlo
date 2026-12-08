@@ -18,7 +18,7 @@ export const tool: ToolModule = {
       },
     },
     keywords: ["jpg to pdf", "jpeg to pdf", "png to pdf", "image to pdf", "photo to pdf", "picture to pdf", "images to pdf", "webp to pdf", "scan to pdf", "convert image to pdf", "combine images"],
-    related: ["merge-pdf", "image-compressor", "image-resizer"],
+    related: ["merge-pdf", "pdf-to-jpg", "pdf-editor", "image-compressor"],
     flags: { new: true, recommended: true },
     updated: "2026-10-09",
   },

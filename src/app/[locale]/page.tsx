@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CategoryIcon, Icon } from "@/components/Icons";
 import JsonLd from "@/components/JsonLd";
+import CategoryNav from "@/components/CategoryNav";
 import SearchBox from "@/components/SearchBox";
 import ToolCard from "@/components/ToolCard";
 import { categoryPath, categoryTexts, sortedCategories } from "@/config/categories";
@@ -10,7 +12,7 @@ import { isLocale } from "@/i18n/config";
 import { fmt, getDictionary } from "@/i18n/dictionary";
 import { buildSearchIndex } from "@/lib/search-index";
 import { buildMetadata, pathsForAllLocales, websiteLd } from "@/lib/seo";
-import { toolsForLocale, toolsInCategory } from "@/tools/registry";
+import { toolPath, toolsForLocale, toolsInCategory, toolTexts } from "@/tools/registry";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -33,77 +35,124 @@ export default async function HomePage({ params }: Props) {
   if (!isLocale(locale)) notFound();
   const dict = await getDictionary(locale);
   const all = toolsForLocale(locale);
-  const sections = [
-    { title: dict.home.popular, tools: all.filter((t) => t.config.flags?.popular) },
-    { title: dict.home.new, tools: all.filter((t) => t.config.flags?.new) },
-    { title: dict.home.recommended, tools: all.filter((t) => t.config.flags?.recommended) },
-  ].filter((s) => s.tools.length > 0);
+  const popular = all.filter((t) => t.config.flags?.popular);
+  const categories = sortedCategories.filter((c) => toolsInCategory(c.id, locale).length > 0);
+  const featureIcons = ["shield", "zap", "gift"];
 
   return (
     <>
       <JsonLd data={websiteLd(locale)} />
-      <section className="border-b border-line bg-surface">
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
-          <h1 className="max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl">{dict.home.h1}</h1>
-          <p className="mt-4 max-w-2xl text-lg leading-8 text-muted">{dict.home.subtitle}</p>
-          <div className="mt-8 max-w-2xl">
-            <SearchBox size="lg" entries={buildSearchIndex(locale)} label={dict.search.label} placeholder={dict.search.placeholder} noResults={dict.search.noResults} />
+
+      <section className="hero">
+        <div className="container-page hero__inner">
+          <div>
+            <h1 className="hero__title">{dict.home.h1}</h1>
+            <p className="hero__sub">{dict.home.subtitle}</p>
+            <div className="hero__search">
+              <SearchBox size="lg" entries={buildSearchIndex(locale)} label={dict.search.label} placeholder={dict.search.placeholder} noResults={dict.search.noResults} />
+            </div>
+            <div className="hero__quick">
+              <span className="hero__quick-label">{dict.home.quick}</span>
+              {popular.slice(0, 5).map((t) => (
+                <Link key={t.config.id} href={toolPath(t, locale)} className="chip">
+                  {toolTexts(t, locale).name}
+                </Link>
+              ))}
+            </div>
           </div>
+          <aside className="hero__panel" aria-label={dict.home.badges.join(", ")}>
+            <div className="hero__stats">
+              <div>
+                <div className="stat__num">{all.length}</div>
+                <div className="stat__label">{dict.footer.tools}</div>
+              </div>
+              <div>
+                <div className="stat__num">{categories.length}</div>
+                <div className="stat__label">{dict.home.categories}</div>
+              </div>
+            </div>
+            <ul className="checklist">
+              {dict.home.badges.map((b) => (
+                <li key={b}>
+                  <Icon name="check" size={22} />
+                  {b}
+                </li>
+              ))}
+            </ul>
+          </aside>
         </div>
       </section>
 
-      <div className="mx-auto max-w-6xl space-y-14 px-4 py-12">
-        <section aria-labelledby="home-categories">
-          <h2 id="home-categories" className="text-2xl font-bold tracking-tight">
-            {dict.home.categories}
-          </h2>
-          <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {sortedCategories.map((c) => {
-              const texts = categoryTexts(c.id, locale);
-              const n = toolsInCategory(c.id, locale).length;
-              return (
-                <li key={c.id}>
-                  <Link href={categoryPath(c.id, locale)} className="block rounded-xl border border-line bg-surface p-4 transition-colors hover:border-brand">
-                    <span className="flex items-baseline justify-between gap-3">
-                      <span className="font-semibold">{texts.name}</span>
-                      <span className="text-xs text-muted">{n === 1 ? dict.category.toolsCountOne : fmt(dict.category.toolsCount, { n })}</span>
-                    </span>
-                    <span className="mt-1 block text-sm text-muted">{texts.blurb}</span>
+      <div className="container-page">
+        <div className="browse">
+          <CategoryNav locale={locale} title={dict.home.categories} label={dict.home.categories} mode="anchor" />
+          <div className="browse__main">
+            {popular.length > 0 && (
+              <section className="section" style={{ paddingBottom: 0 }} aria-labelledby="home-popular">
+                <div className="section__head">
+                  <h2 id="home-popular" className="section__title">
+                    {dict.home.popular}
+                  </h2>
+                  <Link href={`/${locale}/tools`} className="link-more">
+                    {dict.home.ctaButton} →
                   </Link>
-                </li>
+                </div>
+                <div className="popular">
+                  {popular.slice(0, 6).map((t) => (
+                    <ToolCard key={t.config.id} tool={t} locale={locale} newLabel={dict.tool.newBadge} feature />
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {categories.map((c) => {
+              const texts = categoryTexts(c.id, locale);
+              const list = toolsInCategory(c.id, locale);
+              return (
+                <section key={c.id} id={`cat-${c.id}`} className="section" aria-labelledby={`cat-title-${c.id}`}>
+                  <header className="cat-head">
+                    <CategoryIcon id={c.id} />
+                    <div>
+                      <h2 id={`cat-title-${c.id}`}>{texts.name}</h2>
+                      <p>{list.length === 1 ? dict.category.toolsCountOne : fmt(dict.category.toolsCount, { n: list.length })}</p>
+                    </div>
+                    <Link href={categoryPath(c.id, locale)} className="link-more">
+                      {dict.home.viewAll} →
+                    </Link>
+                  </header>
+                  <div className="grid-cards grid-cards--wide">
+                    {list.map((t) => (
+                      <ToolCard key={t.config.id} tool={t} locale={locale} newLabel={dict.tool.newBadge} />
+                    ))}
+                  </div>
+                </section>
               );
             })}
-          </ul>
-        </section>
-
-        {sections.map((s) => (
-          <section key={s.title} aria-label={s.title}>
-            <h2 className="text-2xl font-bold tracking-tight">{s.title}</h2>
-            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {s.tools.map((t) => (
-                <ToolCard key={t.config.id} tool={t} locale={locale} newLabel={dict.tool.newBadge} />
-              ))}
-            </div>
-          </section>
-        ))}
-
-        <section className="grid gap-6 sm:grid-cols-3" aria-label="Why use these tools">
-          {dict.home.features.map((f) => (
-            <div key={f.title}>
-              <h2 className="font-semibold">{f.title}</h2>
-              <p className="mt-1 leading-7 text-muted">{f.text}</p>
-            </div>
-          ))}
-        </section>
-
-        <section className="panel flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 className="text-xl font-bold">{dict.home.ctaTitle}</h2>
-            <p className="mt-1 text-muted">{dict.home.ctaText}</p>
           </div>
-          <Link href={`/${locale}/tools`} className="btn btn-primary shrink-0">
-            {dict.home.ctaButton}
-          </Link>
+        </div>
+
+        <section className="section" aria-label="Why use these tools">
+          <div className="features">
+            {dict.home.features.map((f, i) => (
+              <div key={f.title} className="feature">
+                <CategoryIcon id={featureIcons[i] ?? "default"} size={22} />
+                <h3>{f.title}</h3>
+                <p>{f.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="section" style={{ paddingTop: 0 }}>
+          <div className="cta">
+            <div>
+              <h2>{dict.home.ctaTitle}</h2>
+              <p>{dict.home.ctaText}</p>
+            </div>
+            <Link href={`/${locale}/tools`} className="btn">
+              {dict.home.ctaButton}
+            </Link>
+          </div>
         </section>
       </div>
     </>

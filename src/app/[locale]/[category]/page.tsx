@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import CategoryNav from "@/components/CategoryNav";
 import Faq from "@/components/Faq";
+import { CategoryIcon } from "@/components/Icons";
 import JsonLd from "@/components/JsonLd";
 import ToolCard from "@/components/ToolCard";
 import { categoryBySlug, categoryPath, categoryTexts, sortedCategories } from "@/config/categories";
@@ -40,58 +41,52 @@ export default async function CategoryPage({ params }: Props) {
   const dict = await getDictionary(locale);
   const t = categoryTexts(cat.id, locale);
   const list = toolsInCategory(cat.id, locale);
-  const others = sortedCategories.filter((c) => c.id !== cat.id && toolsInCategory(c.id, locale).length > 0);
   const crumbs = [
     { name: dict.nav.home, path: `/${locale}` },
     { name: t.name, path: categoryPath(cat.id, locale) },
   ];
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:py-12">
-      <JsonLd
-        data={[
-          breadcrumbLd(crumbs),
-          itemListLd(list.map((x) => ({ name: toolTexts(x, locale).name, path: toolPath(x, locale) }))),
-          faqLd(t.faqs),
-        ]}
-      />
-      <Breadcrumbs items={crumbs} label={dict.breadcrumbs.label} />
-      <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">{t.h1}</h1>
-      <div className="mt-3 max-w-3xl space-y-3 text-lg leading-8 text-muted">
-        {t.intro.map((p) => (
-          <p key={p}>{p}</p>
-        ))}
+    <div className="container-page" style={{ paddingBottom: "1rem" }}>
+      <JsonLd data={[breadcrumbLd(crumbs), itemListLd(list.map((x) => ({ name: toolTexts(x, locale).name, path: toolPath(x, locale) }))), faqLd(t.faqs)]} />
+      <div className="page-head">
+        <Breadcrumbs items={crumbs} label={dict.breadcrumbs.label} />
+        <div style={{ display: "flex", alignItems: "center", gap: "1rem", marginTop: ".9rem" }}>
+          <CategoryIcon id={cat.id} size={24} />
+          <h1 className="page-title" style={{ marginTop: 0 }}>
+            {t.h1}
+          </h1>
+        </div>
+        <div className="doc__lead" style={{ marginTop: "1rem", color: "rgb(var(--muted))" }}>
+          {t.intro.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+        </div>
       </div>
 
-      <section className="mt-10" aria-labelledby="cat-tools">
-        <h2 id="cat-tools" className="text-2xl font-bold tracking-tight">
-          {dict.category.tools}
-        </h2>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {list.map((x) => (
-            <ToolCard key={x.config.id} tool={x} locale={locale} newLabel={dict.tool.newBadge} />
-          ))}
+      <div className="browse">
+        <CategoryNav locale={locale} title={dict.home.categories} label={dict.home.categories} mode="page" current={cat.id} />
+        <section className="browse__main section" style={{ paddingTop: "1rem" }} aria-labelledby="cat-tools">
+          <div className="section__head">
+            <h2 id="cat-tools" className="section__title">
+              {dict.category.tools}
+            </h2>
+          </div>
+          <div className="grid-cards grid-cards--wide">
+            {list.map((x) => (
+              <ToolCard key={x.config.id} tool={x} locale={locale} newLabel={dict.tool.newBadge} />
+            ))}
+          </div>
+        </section>
+      </div>
+
+      <section className="doc" style={{ marginTop: 0 }} aria-labelledby="cat-faq">
+        <div>
+          <h2 id="cat-faq">{dict.category.faq}</h2>
+          <Faq items={t.faqs} />
         </div>
       </section>
 
-      <section className="mt-12 max-w-3xl" aria-labelledby="cat-faq">
-        <h2 id="cat-faq" className="mb-4 text-2xl font-bold tracking-tight">
-          {dict.category.faq}
-        </h2>
-        <Faq items={t.faqs} />
-      </section>
-
-      <nav className="mt-12" aria-label="Other categories">
-        <ul className="flex flex-wrap gap-2">
-          {others.map((c) => (
-            <li key={c.id}>
-              <Link className="btn btn-sm" href={categoryPath(c.id, locale)}>
-                {categoryTexts(c.id, locale).name}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
     </div>
   );
 }

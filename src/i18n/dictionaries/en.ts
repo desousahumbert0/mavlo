@@ -3,6 +3,8 @@ const en = {
     allTools: "All tools",
     skip: "Skip to content",
     home: "Home",
+    language: "Language",
+    theme: "Switch between light and dark mode",
   },
   search: {
     label: "Search tools",
@@ -22,6 +24,11 @@ const en = {
     popular: "Popular tools",
     new: "New tools",
     recommended: "Recommended",
+    quick: "Popular right now",
+    browse: "Find the right tool",
+    browseHint: "Every tool, grouped by category.",
+    viewAll: "View all",
+    badges: ["100% free", "No sign-up", "Files stay on your device"],
     ctaTitle: "Looking for something specific?",
     ctaText: "See every tool in one list, grouped by category.",
     ctaButton: "Explore all tools",
@@ -49,6 +56,7 @@ const en = {
   },
   tool: {
     privacyBadge: "Runs in your browser. Your files never leave your device.",
+    badges: ["Runs in your browser", "Free, no sign-up", "Nothing is uploaded"],
     howToUse: "How to use it",
     howItWorks: "How it works",
     examples: "Worked examples",
@@ -75,6 +83,7 @@ const en = {
     terms: "Terms of use",
     cookies: "Cookie policy",
     contact: "Contact",
+    contactLabel: "Contact",
     rights: "All rights reserved.",
   },
   notFound: {
@@ -84,6 +93,11 @@ const en = {
     tools: "Browse all tools",
   },
   breadcrumbs: { label: "Breadcrumb" },
+  lang: {
+    label: "Language",
+    menu: "Choose a language",
+    notTranslated: "This page is not available in {language} yet. The home page opens instead.",
+  },
 };
 
 export default en;

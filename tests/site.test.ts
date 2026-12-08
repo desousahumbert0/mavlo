@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { categories, categoryBySlug, categoryPath } from "@/config/categories";
+import { siteConfig } from "@/config/site";
+import { legalContent } from "@/content/legal";
 import { isAdSlotActive, ADS_ENABLED } from "@/config/ads";
 import { locales } from "@/i18n/config";
 import { searchEntries } from "@/lib/search";
@@ -73,4 +75,21 @@ test("hreflang always includes x-default pointing at English", () => {
 test("ads are disabled by default", () => {
   assert.equal(ADS_ENABLED, false);
   for (const slot of ["below-tool", "in-content", "sidebar"] as const) assert.equal(isAdSlotActive(slot), false);
+});
+
+test("the PDF editor and the Word editor are registered and linked from related tools", () => {
+  const pdf = getToolBySlug("en", "pdf-editor");
+  const docx = getToolBySlug("en", "word-document-editor");
+  assert.equal(pdf?.config.category, "pdf-tools");
+  assert.equal(docx?.config.category, "text-tools");
+  assert.ok(getToolBySlug("en", "merge-pdf")?.config.related.includes("pdf-editor"));
+  assert.ok(getToolBySlug("en", "word-counter")?.config.related.includes("docx-editor"));
+  assert.ok(searchEntries(buildSearchIndex("en"), "edit docx").some((r) => r.title === "Word Document Editor"));
+  assert.ok(searchEntries(buildSearchIndex("en"), "fill pdf").some((r) => r.title === "PDF Editor"));
+});
+
+test("the contact email is the real one and no temporary address is left", () => {
+  assert.equal(siteConfig.contactEmail, process.env.NEXT_PUBLIC_CONTACT_EMAIL || "infomavlotools@gmail.com");
+  assert.doesNotMatch(JSON.stringify(legalContent), /example\.com/);
+  assert.match(JSON.stringify(legalContent), /infomavlotools@gmail\.com/);
 });

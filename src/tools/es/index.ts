@@ -1,0 +1,57 @@
+import type { ToolEs } from "./types";
+import { es as ageCalculator } from "./age-calculator";
+import { es as dateCalculator } from "./date-calculator";
+import { es as percentageCalculator } from "./percentage-calculator";
+import { es as wordCounter } from "./word-counter";
+import { es as lengthConverter } from "./length-converter";
+import { es as weightConverter } from "./weight-converter";
+import { es as imageCompressor } from "./image-compressor";
+import { es as heicToJpg } from "./heic-to-jpg";
+import { es as passwordGenerator } from "./password-generator";
+import { es as caseConverter } from "./case-converter";
+import { es as imageResizer } from "./image-resizer";
+import { es as aspectRatioCalculator } from "./aspect-ratio-calculator";
+import { es as qrCodeGenerator } from "./qr-code-generator";
+import { es as mergePdf } from "./merge-pdf";
+import { es as jpgToPdf } from "./jpg-to-pdf";
+import { es as mp4ToMp3 } from "./mp4-to-mp3";
+import { es as pdfCompressor } from "./pdf-compressor";
+import { es as splitPdf } from "./split-pdf";
+import { es as pdfToJpg } from "./pdf-to-jpg";
+import { es as imageConverter } from "./image-converter";
+import { es as qrCodeScanner } from "./qr-code-scanner";
+import { es as imageToText } from "./image-to-text";
+import { es as videoToGif } from "./video-to-gif";
+import { es as audioTrimmer } from "./audio-trimmer";
+import { es as jsonFormatter } from "./json-formatter";
+import { es as base64EncoderDecoder } from "./base64-encoder-decoder";
+
+/** Spanish pages for the tools that do not carry their own Spanish text (the two editors do). Keyed by tool id. */
+export const spanishTools: Record<string, ToolEs> = {
+  "age-calculator": ageCalculator,
+  "date-calculator": dateCalculator,
+  "percentage-calculator": percentageCalculator,
+  "word-counter": wordCounter,
+  "length-converter": lengthConverter,
+  "weight-converter": weightConverter,
+  "image-compressor": imageCompressor,
+  "heic-to-jpg": heicToJpg,
+  "password-generator": passwordGenerator,
+  "case-converter": caseConverter,
+  "image-resizer": imageResizer,
+  "aspect-ratio-calculator": aspectRatioCalculator,
+  "qr-code-generator": qrCodeGenerator,
+  "merge-pdf": mergePdf,
+  "jpg-to-pdf": jpgToPdf,
+  "mp4-to-mp3": mp4ToMp3,
+  "pdf-compressor": pdfCompressor,
+  "split-pdf": splitPdf,
+  "pdf-to-jpg": pdfToJpg,
+  "image-converter": imageConverter,
+  "qr-code-scanner": qrCodeScanner,
+  "image-to-text": imageToText,
+  "video-to-gif": videoToGif,
+  "audio-trimmer": audioTrimmer,
+  "json-formatter": jsonFormatter,
+  "base64-encoder-decoder": base64EncoderDecoder,
+};

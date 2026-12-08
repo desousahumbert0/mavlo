@@ -2,7 +2,7 @@
   "name": "mavlo",
   "version": "0.1.0",
   "private": true,
-  "description": "Free online tools that run in your browser: calculators, converters, image, PDF, text and generators.",
+  "description": "Mavlo: free online tools that run in your browser (calculators, converters, image, PDF, Word and text tools).",
   "engines": {
     "node": ">=20"
   },
@@ -12,17 +12,24 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --tsconfig tests/tsconfig.json --test tests/*.test.ts tests/*.test.tsx"
+    "test": "tsx --tsconfig tests/tsconfig.json --test tests/*.test.ts tests/*.test.tsx",
+    "postinstall": "node scripts/copy-vendor.mjs",
+    "predev": "node scripts/copy-vendor.mjs",
+    "prebuild": "node scripts/copy-vendor.mjs --strict"
   },
   "dependencies": {
-    "@breezystack/lamejs": "^1.2.7",
-    "@next/third-parties": "^16.4.0",
+    "@breezystack/lamejs": ">=1.0.0",
+    "docx": "^9.0.0",
     "heic2any": "^0.0.4",
+    "jsqr": "^1.4.0",
+    "mammoth": "^1.8.0",
     "next": "^15.5.0",
     "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "5.6.205",
     "qrcode": "^1.5.4",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "tesseract.js": "^5.1.1"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
@@ -34,7 +41,7 @@
     "eslint-config-next": "^15.5.0",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.17",
-    "tsx": "^4.19.0",
-    "typescript": "^5.6.0"
+    "typescript": "^5.6.0",
+    "tsx": "^4.19.0"
   }
 }

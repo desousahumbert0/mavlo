@@ -25,25 +25,23 @@ export default async function LegalPage({ id, params }: { id: LegalId; params: P
   const dict = await getDictionary(locale);
   const c = pageContent(locale, id);
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8 sm:py-12">
-      <Breadcrumbs
-        label={dict.breadcrumbs.label}
-        items={[
-          { name: dict.nav.home, path: `/${locale}` },
-          { name: c.h1, path: `/${locale}/${id}` },
-        ]}
-      />
-      <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">{c.h1}</h1>
-      <p className="mt-3 text-lg leading-8 text-muted">{c.intro}</p>
-      <div className="mt-8 space-y-8">
+    <div className="container-page">
+      <div className="text-page">
+        <Breadcrumbs
+          label={dict.breadcrumbs.label}
+          items={[
+            { name: dict.nav.home, path: `/${locale}` },
+            { name: c.h1, path: `/${locale}/${id}` },
+          ]}
+        />
+        <h1>{c.h1}</h1>
+        <p className="text-page__intro">{c.intro}</p>
         {c.sections.map((s) => (
           <section key={s.heading}>
-            <h2 className="text-xl font-bold tracking-tight">{s.heading}</h2>
-            <div className="mt-2 space-y-3 leading-7">
-              {s.paragraphs.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </div>
+            <h2>{s.heading}</h2>
+            {s.paragraphs.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
           </section>
         ))}
       </div>

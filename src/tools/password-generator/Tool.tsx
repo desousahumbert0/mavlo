@@ -1,5 +1,6 @@
 "use client";
 
+import { useTr } from "@/i18n/tr";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import CopyButton from "@/components/ui/CopyButton";
 import { formatNumber } from "@/lib/format";
@@ -17,6 +18,7 @@ const TOGGLES: { id: Toggle; label: string }[] = [
 const BAR = ["bg-danger", "bg-danger", "bg-yellow-500", "bg-brand", "bg-brand"];
 
 export default function PasswordGenerator() {
+  const tr = useTr();
   const [opts, setOpts] = useState<PasswordOptions>({ length: 16, lower: true, upper: true, numbers: true, symbols: true, excludeAmbiguous: false });
   const [password, setPassword] = useState("");
   const [shown, setShown] = useState(true);
@@ -44,21 +46,21 @@ export default function PasswordGenerator() {
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
           <button type="button" className="btn btn-primary" onClick={regenerate}>
-            Generate
+            {tr("Generate")}
           </button>
-          <CopyButton text={password} label="Copy password" doneLabel="Copied!" />
+          <CopyButton text={password} label={tr("Copy password")} doneLabel={tr("Copied!")} />
           <button type="button" className="btn btn-sm self-center" aria-pressed={!shown} onClick={() => setShown((s) => !s)}>
-            {shown ? "Hide" : "Show"}
+            {shown ? tr("Hide") : tr("Show")}
           </button>
         </div>
       </div>
 
       <div aria-live="polite">
         <div className="flex items-baseline justify-between text-sm">
-          <span className="font-semibold">Strength: {strength.label}</span>
-          <span className="text-muted">{formatNumber(Math.round(strength.bits))} bits of entropy</span>
+          <span className="font-semibold">{tr("Strength:")} {tr(strength.label)}</span>
+          <span className="text-muted">{formatNumber(Math.round(strength.bits))} {tr("bits of entropy")}</span>
         </div>
-        <div className="mt-1 flex h-2 gap-1" role="img" aria-label={`Password strength: ${strength.label}`}>
+        <div className="mt-1 flex h-2 gap-1" role="img" aria-label={tr("Password strength: {0}", strength.label)}>
           {[0, 1, 2, 3, 4].map((i) => (
             <div key={i} className={`h-full flex-1 rounded-full ${i <= strength.score ? BAR[strength.score] : "bg-line"}`} />
           ))}
@@ -67,7 +69,7 @@ export default function PasswordGenerator() {
 
       <div>
         <label className="label" htmlFor="pw-length">
-          Length: <span className="tabular-nums">{opts.length}</span>
+          {tr("Length:")} <span className="tabular-nums">{opts.length}</span>
         </label>
         <input
           id="pw-length"
@@ -85,20 +87,20 @@ export default function PasswordGenerator() {
       </div>
 
       <fieldset>
-        <legend className="label">Include</legend>
+        <legend className="label">{tr("Include")}</legend>
         <div className="grid gap-2 sm:grid-cols-2">
           {TOGGLES.map((t) => (
             <label key={t.id} className="flex min-h-[44px] items-center gap-2 rounded-lg border border-line px-3 text-sm">
               <input type="checkbox" className="h-4 w-4 accent-[rgb(var(--brand))]" checked={opts[t.id]} onChange={() => toggle(t.id)} />
-              {t.label}
+              {tr(t.label)}
             </label>
           ))}
           <label className="flex min-h-[44px] items-center gap-2 rounded-lg border border-line px-3 text-sm sm:col-span-2">
             <input type="checkbox" className="h-4 w-4 accent-[rgb(var(--brand))]" checked={opts.excludeAmbiguous} onChange={() => setOpts((o) => ({ ...o, excludeAmbiguous: !o.excludeAmbiguous }))} />
-            Avoid look-alike characters (I, l, 1, O, 0, o)
+            {tr("Avoid look-alike characters (I, l, 1, O, 0, o)")}
           </label>
         </div>
-        {selected === 1 && <p className="mt-2 text-xs text-muted">At least one type must stay selected.</p>}
+        {selected === 1 && <p className="mt-2 text-xs text-muted">{tr("At least one type must stay selected.")}</p>}
       </fieldset>
     </div>
   );

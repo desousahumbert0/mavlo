@@ -18,7 +18,7 @@ export const tool: ToolModule = {
       },
     },
     keywords: ["resize", "image resizer", "photo resizer", "change size", "scale image", "shrink image", "enlarge", "dimensions", "width", "height", "pixels", "resize jpg", "resize png", "thumbnail"],
-    related: ["image-compressor", "aspect-ratio-calculator", "jpg-to-pdf"],
+    related: ["image-compressor", "image-converter", "aspect-ratio-calculator", "jpg-to-pdf"],
     flags: { new: true, popular: true },
     updated: "2026-10-09",
   },

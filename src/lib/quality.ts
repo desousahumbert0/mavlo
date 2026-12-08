@@ -1,6 +1,6 @@
-import { locales, type Locale } from "@/i18n/config";
+import { defaultLocale, locales, type Locale } from "@/i18n/config";
 import { categoryTexts } from "@/config/categories";
-import { getToolById, isToolAvailable, tools, toolContent, toolTexts } from "@/tools/registry";
+import { getToolById, isToolAvailable, toolsForLocale, tools, toolContent, toolTexts } from "@/tools/registry";
 import type { ToolModule } from "@/tools/types";
 
 /**
@@ -37,7 +37,7 @@ export function toolProblems(tool: ToolModule, locale: Locale): string[] {
   for (const id of tool.config.related) {
     const rel = getToolById(id);
     if (!rel) problems.push(`related tool "${id}" does not exist`);
-    else if (!isToolAvailable(rel, locale)) problems.push(`related tool "${id}" is not available in ${locale}`);
+    else if (locale === defaultLocale && !isToolAvailable(rel, locale)) problems.push(`related tool "${id}" is not available in ${locale}`);
   }
   if (t.metaDescription.length < 70 || t.metaDescription.length > 165) {
     problems.push(`meta description is ${t.metaDescription.length} characters (aim for 70-160)`);

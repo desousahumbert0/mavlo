@@ -1,5 +1,6 @@
 "use client";
 
+import { useTr } from "@/i18n/tr";
 import { useState } from "react";
 import { COMMON_RATIOS, closestCommonRatio, heightFor, simplifyRatio, widthFor } from "@/lib/aspect";
 import { formatNumber, parseNumber } from "@/lib/format";
@@ -10,6 +11,7 @@ const CUSTOM = "custom";
 const show = (n: number) => `${formatNumber(Math.round(n * 100) / 100, 8)}`;
 
 export default function AspectRatioCalculator() {
+  const tr = useTr();
   const [ratioId, setRatioId] = useState("16:9");
   const [cw, setCw] = useState("16");
   const [ch, setCh] = useState("9");
@@ -45,43 +47,43 @@ export default function AspectRatioCalculator() {
     <div className="space-y-8">
       <section className="space-y-4" aria-labelledby="ar-calc">
         <h3 id="ar-calc" className="font-semibold">
-          Calculate a size from a ratio
+          {tr("Calculate a size from a ratio")}
         </h3>
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Aspect ratio">
+        <div className="flex flex-wrap gap-2" role="group" aria-label={tr("Aspect ratio")}>
           <div className="seg flex-wrap">
             {COMMON_RATIOS.map((r) => (
-              <button key={r.label} type="button" aria-pressed={ratioId === r.label} onClick={() => setRatioId(r.label)} title={r.note}>
-                {r.label}
+              <button key={tr(r.label)} type="button" aria-pressed={ratioId === r.label} onClick={() => setRatioId(r.label)} title={tr(r.note)}>
+                {tr(r.label)}
               </button>
             ))}
             <button type="button" aria-pressed={ratioId === CUSTOM} onClick={() => setRatioId(CUSTOM)}>
-              Custom
+              {tr("Custom")}
             </button>
           </div>
         </div>
-        {preset && <p className="text-sm text-muted">{preset.note}</p>}
+        {preset && <p className="text-sm text-muted">{tr(preset.note)}</p>}
         {ratioId === CUSTOM && (
           <div className="grid max-w-sm grid-cols-2 gap-3">
             <div>
               <label className="label" htmlFor="ar-cw">
-                Ratio width
+                {tr("Ratio width")}
               </label>
               <input id="ar-cw" className="input" inputMode="decimal" value={cw} onChange={(e) => setCw(e.target.value)} />
             </div>
             <div>
               <label className="label" htmlFor="ar-ch">
-                Ratio height
+                {tr("Ratio height")}
               </label>
               <input id="ar-ch" className="input" inputMode="decimal" value={ch} onChange={(e) => setCh(e.target.value)} />
             </div>
           </div>
         )}
-        {!ratioOk && <p className="alert-error">Enter two numbers greater than zero for the ratio.</p>}
+        {!ratioOk && <p className="alert-error">{tr("Enter two numbers greater than zero for the ratio.")}</p>}
 
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
             <label className="label" htmlFor="ar-width">
-              Width
+              {tr("Width")}
             </label>
             <input
               id="ar-width"
@@ -96,7 +98,7 @@ export default function AspectRatioCalculator() {
           </div>
           <div>
             <label className="label" htmlFor="ar-height">
-              Height
+              {tr("Height")}
             </label>
             <input
               id="ar-height"
@@ -117,7 +119,7 @@ export default function AspectRatioCalculator() {
             </p>
             {(!Number.isInteger(width) || !Number.isInteger(height)) && (
               <p className="mt-1 text-sm text-muted">
-                Rounded to whole pixels: {formatNumber(Math.round(width))} × {formatNumber(Math.round(height))}
+                {tr("Rounded to whole pixels:")} {formatNumber(Math.round(width))} × {formatNumber(Math.round(height))}
               </p>
             )}
           </div>
@@ -125,14 +127,14 @@ export default function AspectRatioCalculator() {
         {ratioOk && (
           <div className="overflow-x-auto rounded-lg border border-line">
             <table className="w-full text-left text-sm">
-              <caption className="sr-only">Common sizes for this ratio</caption>
+              <caption className="sr-only">{tr("Common sizes for this ratio")}</caption>
               <thead className="bg-bg text-muted">
                 <tr>
                   <th scope="col" className="px-3 py-2 font-medium">
-                    Width
+                    {tr("Width")}
                   </th>
                   <th scope="col" className="px-3 py-2 font-medium">
-                    Height
+                    {tr("Height")}
                   </th>
                 </tr>
               </thead>
@@ -156,30 +158,30 @@ export default function AspectRatioCalculator() {
 
       <section className="space-y-4 border-t border-line pt-6" aria-labelledby="ar-find">
         <h3 id="ar-find" className="font-semibold">
-          Find the ratio of a size
+          {tr("Find the ratio of a size")}
         </h3>
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
             <label className="label" htmlFor="ar-fw">
-              Width
+              {tr("Width")}
             </label>
             <input id="ar-fw" className="input" inputMode="decimal" value={fw} onChange={(e) => setFw(e.target.value)} />
           </div>
           <div>
             <label className="label" htmlFor="ar-fh">
-              Height
+              {tr("Height")}
             </label>
             <input id="ar-fh" className="input" inputMode="decimal" value={fh} onChange={(e) => setFh(e.target.value)} />
           </div>
         </div>
         <div aria-live="polite">
-          {!found && <p className="text-muted">Enter a width and a height greater than zero.</p>}
+          {!found && <p className="text-muted">{tr("Enter a width and a height greater than zero.")}</p>}
           {found && (
             <div className="rounded-xl border border-line p-4">
-              <p className="text-2xl font-bold tabular-nums">{found.simple ? `${found.simple[0]}:${found.simple[1]}` : "Not a whole-number size"}</p>
+              <p className="text-2xl font-bold tabular-nums">{found.simple ? `${found.simple[0]}:${found.simple[1]}` : tr("Not a whole-number size")}</p>
               <p className="mt-1 text-sm text-muted">
-                Decimal: {found.decimal.toFixed(4)}
-                {found.closest && (found.closest.exact ? ` · matches the common ratio ${found.closest.ratio.label}` : ` · closest common ratio: ${found.closest.ratio.label}`)}
+                {tr("Decimal:")} {found.decimal.toFixed(4)}
+                {found.closest && (found.closest.exact ? tr(" · matches the common ratio {0}", found.closest.ratio.label) : tr(" · closest common ratio: {0}", found.closest.ratio.label))}
               </p>
             </div>
           )}

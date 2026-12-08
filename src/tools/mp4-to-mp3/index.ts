@@ -4,7 +4,7 @@ import Tool from "./Tool";
 export const tool: ToolModule = {
   config: {
     id: "mp4-to-mp3",
-    category: "converters",
+    category: "audio-video",
     glyph: "MP3",
     slugs: { en: "mp4-to-mp3" },
     texts: {
@@ -18,7 +18,7 @@ export const tool: ToolModule = {
       },
     },
     keywords: ["mp4 to mp3", "video to mp3", "extract audio", "webm to mp3", "audio extractor", "convert video to audio", "mp3 converter", "rip audio", "youtube to mp3", "music from video"],
-    related: ["length-converter", "weight-converter", "image-compressor"],
+    related: ["audio-trimmer", "video-to-gif"],
     flags: { new: true, recommended: true },
     updated: "2026-10-09",
   },

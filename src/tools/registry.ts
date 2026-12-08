@@ -25,8 +25,21 @@ import { tool as caseConverter } from "./case-converter";
 import { tool as imageResizer } from "./image-resizer";
 import { tool as aspectRatioCalculator } from "./aspect-ratio-calculator";
 import { tool as mp4ToMp3 } from "./mp4-to-mp3";
+import { tool as pdfCompressor } from "./pdf-compressor";
+import { tool as splitPdf } from "./split-pdf";
+import { tool as pdfToJpg } from "./pdf-to-jpg";
+import { tool as imageConverter } from "./image-converter";
+import { tool as qrCodeScanner } from "./qr-code-scanner";
+import { tool as imageToText } from "./image-to-text";
+import { tool as videoToGif } from "./video-to-gif";
+import { tool as audioTrimmer } from "./audio-trimmer";
+import { tool as jsonFormatter } from "./json-formatter";
+import { tool as base64EncoderDecoder } from "./base64-encoder-decoder";
+import { tool as pdfEditor } from "./pdf-editor";
+import { tool as docxEditor } from "./docx-editor";
+import { spanishTools } from "./es";
 
-export const tools: ToolModule[] = [
+const baseTools: ToolModule[] = [
   ageCalculator,
   dateCalculator,
   percentageCalculator,
@@ -43,7 +56,39 @@ export const tools: ToolModule[] = [
   imageResizer,
   aspectRatioCalculator,
   mp4ToMp3,
+  pdfCompressor,
+  splitPdf,
+  pdfToJpg,
+  imageConverter,
+  qrCodeScanner,
+  imageToText,
+  videoToGif,
+  audioTrimmer,
+  jsonFormatter,
+  base64EncoderDecoder,
+  pdfEditor,
+  docxEditor,
 ];
+
+/** Adds the Spanish page of every tool that does not carry its own (the two editors are already bilingual). */
+function withSpanish(tool: ToolModule): ToolModule {
+  const es = spanishTools[tool.config.id];
+  if (!es || tool.config.slugs.es) return tool;
+  const c = tool.config;
+  return {
+    ...tool,
+    config: {
+      ...c,
+      slugs: { ...c.slugs, es: es.slug },
+      texts: { ...c.texts, es: es.texts },
+      keywords: [...c.keywords, ...es.keywords],
+      presetsI18n: es.presets ? { ...c.presetsI18n, es: es.presets } : c.presetsI18n,
+    },
+    content: { ...tool.content, es: es.content },
+  };
+}
+
+export const tools: ToolModule[] = baseTools.map(withSpanish);
 
 export function getToolById(id: string): ToolModule | undefined {
   return tools.find((t) => t.config.id === id);

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTr } from "@/i18n/tr";
 import { useEffect, useState } from "react";
 import { formatNumber, parseNumber } from "@/lib/format";
 import { convert, findUnit, type Unit } from "@/lib/units";
@@ -9,6 +10,7 @@ type Props = { units: Unit[]; defaultFrom: string; defaultTo: string };
 
 /** Generic converter used by every unit tool. Supports ?from=kg&to=lb&v=5 for deep links and search shortcuts. */
 export default function UnitConverter({ units, defaultFrom, defaultTo }: Props) {
+  const tr = useTr();
   const [value, setValue] = useState("1");
   const [fromId, setFromId] = useState(defaultFrom);
   const [toId, setToId] = useState(defaultTo);
@@ -34,18 +36,18 @@ export default function UnitConverter({ units, defaultFrom, defaultTo }: Props) 
       <div className="grid items-end gap-3 sm:grid-cols-[1fr_1fr_auto_1fr]">
         <div>
           <label className="label" htmlFor="uc-value">
-            Value
+            {tr("Value")}
           </label>
           <input id="uc-value" className="input" inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value)} aria-invalid={n === null} />
         </div>
         <div>
           <label className="label" htmlFor="uc-from">
-            From
+            {tr("From")}
           </label>
           <select id="uc-from" className="input" value={from.id} onChange={(e) => setFromId(e.target.value)}>
             {units.map((u) => (
               <option key={u.id} value={u.id}>
-                {u.label} ({u.symbol})
+                {tr(u.label)} ({u.symbol})
               </option>
             ))}
           </select>
@@ -53,7 +55,7 @@ export default function UnitConverter({ units, defaultFrom, defaultTo }: Props) 
         <button
           type="button"
           className="btn"
-          aria-label="Swap units"
+          aria-label={tr("Swap units")}
           onClick={() => {
             setFromId(to.id);
             setToId(from.id);
@@ -68,7 +70,7 @@ export default function UnitConverter({ units, defaultFrom, defaultTo }: Props) 
           <select id="uc-to" className="input" value={to.id} onChange={(e) => setToId(e.target.value)}>
             {units.map((u) => (
               <option key={u.id} value={u.id}>
-                {u.label} ({u.symbol})
+                {tr(u.label)} ({u.symbol})
               </option>
             ))}
           </select>
@@ -77,7 +79,7 @@ export default function UnitConverter({ units, defaultFrom, defaultTo }: Props) 
 
       {n === null ? (
         <p className="alert-error" role="alert">
-          Enter a number, for example 12.5
+          {tr("Enter a number, for example 12.5")}
         </p>
       ) : (
         <div className="rounded-xl border border-brand/40 bg-brand/5 p-4" aria-live="polite">
@@ -86,7 +88,7 @@ export default function UnitConverter({ units, defaultFrom, defaultTo }: Props) 
           </p>
           <p className="mt-1 text-sm text-muted">{line}</p>
           <div className="mt-3">
-            <CopyButton text={formatNumber(result ?? 0)} label="Copy result" />
+            <CopyButton text={formatNumber(result ?? 0)} label={tr("Copy result")} />
           </div>
         </div>
       )}
@@ -94,7 +96,7 @@ export default function UnitConverter({ units, defaultFrom, defaultTo }: Props) 
       {n !== null && (
         <div>
           <h3 className="mb-2 text-sm font-semibold">
-            {formatNumber(n)} {from.symbol} in every unit
+            {formatNumber(n)} {from.symbol} {tr("in every unit")}
           </h3>
           <div className="overflow-x-auto rounded-lg border border-line">
             <table className="w-full text-left text-sm">

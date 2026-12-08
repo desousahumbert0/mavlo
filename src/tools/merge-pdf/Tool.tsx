@@ -1,5 +1,6 @@
 "use client";
 
+import { useTr } from "@/i18n/tr";
 import { useState } from "react";
 import FileDrop from "@/components/ui/FileDrop";
 import { bytesToBlob, downloadBlob } from "@/lib/download";
@@ -17,6 +18,7 @@ function explain(e: unknown): string {
 }
 
 export default function MergePdf() {
+  const tr = useTr();
   const [entries, setEntries] = useState<Entry[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -68,7 +70,7 @@ export default function MergePdf() {
       const bytes = await out.save();
       setResult({ blob: bytesToBlob(bytes, "application/pdf"), pages: out.getPageCount() });
     } catch (err) {
-      setError(`The files could not be merged. ${explain(err)}`);
+      setError(tr("The files could not be merged. {0}", explain(err)));
     } finally {
       setBusy(false);
     }
@@ -81,10 +83,10 @@ export default function MergePdf() {
 
   return (
     <div className="space-y-5">
-      <FileDrop accept="application/pdf,.pdf" onFiles={addFiles} title="Drop PDF files here" hint="Add two or more PDFs. They are combined on your device." buttonLabel="Choose PDF files" />
+      <FileDrop accept="application/pdf,.pdf" onFiles={addFiles} title={tr("Drop PDF files here")} hint={tr("Add two or more PDFs. They are combined on your device.")} buttonLabel={tr("Choose PDF files")} />
       {skipped.length > 0 && (
         <p className="alert-error" role="alert">
-          Skipped (not PDF): {skipped.join(", ")}. Use the Image tools to turn images into PDFs first.
+          {tr("Skipped (not PDF):")} {skipped.join(", ")}. Use the Image tools to turn images into PDFs first.
         </p>
       )}
 
@@ -97,14 +99,14 @@ export default function MergePdf() {
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-medium">{e.file.name}</p>
                   <p className={`text-sm ${e.error ? "text-danger" : "text-muted"}`}>
-                    {e.error ? e.error : e.pages === null ? "Reading…" : `${e.pages} ${e.pages === 1 ? "page" : "pages"} · ${formatBytes(e.file.size)}`}
+                    {e.error ? e.error : e.pages === null ? tr("Reading…") : `${e.pages} ${e.pages === 1 ? "page" : "pages"} · ${formatBytes(e.file.size)}`}
                   </p>
                 </div>
                 <div className="flex gap-1">
-                  <button type="button" className="btn btn-sm" aria-label={`Move ${e.file.name} up`} disabled={i === 0} onClick={() => move(i, -1)}>
+                  <button type="button" className="btn btn-sm" aria-label={tr("Move {0} up", e.file.name)} disabled={i === 0} onClick={() => move(i, -1)}>
                     ↑
                   </button>
-                  <button type="button" className="btn btn-sm" aria-label={`Move ${e.file.name} down`} disabled={i === entries.length - 1} onClick={() => move(i, 1)}>
+                  <button type="button" className="btn btn-sm" aria-label={tr("Move {0} down", e.file.name)} disabled={i === entries.length - 1} onClick={() => move(i, 1)}>
                     ↓
                   </button>
                   <button
@@ -116,7 +118,7 @@ export default function MergePdf() {
                       setEntries((prev) => prev.filter((x) => x.id !== e.id));
                     }}
                   >
-                    Remove
+                    {tr("Remove")}
                   </button>
                 </div>
               </li>
@@ -125,7 +127,7 @@ export default function MergePdf() {
 
           <div className="flex flex-wrap items-center justify-between gap-3" aria-live="polite">
             <p className="text-sm text-muted">
-              {valid.length} {valid.length === 1 ? "file" : "files"} · {totalPages} pages · {formatBytes(totalSize)}
+              {valid.length} {valid.length === 1 ? "file" : "files"} · {totalPages} {tr("pages ·")} {formatBytes(totalSize)}
             </p>
             <div className="flex gap-2">
               <button
@@ -138,29 +140,29 @@ export default function MergePdf() {
                   setError("");
                 }}
               >
-                Clear all
+                {tr("Clear all")}
               </button>
               <button type="button" className="btn btn-primary" disabled={busy || loading || valid.length < 2} onClick={merge}>
-                {busy ? "Merging…" : "Merge PDFs"}
+                {busy ? tr("Merging…") : tr("Merge PDFs")}
               </button>
             </div>
           </div>
-          {valid.length < 2 && !loading && <p className="text-sm text-muted">Add at least two valid PDF files to merge them.</p>}
+          {valid.length < 2 && !loading && <p className="text-sm text-muted">{tr("Add at least two valid PDF files to merge them.")}</p>}
         </div>
       )}
 
       {error && (
         <p className="alert-error" role="alert">
-          {error}
+          {tr(error)}
         </p>
       )}
       {result && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-brand/40 bg-brand/5 p-4" aria-live="polite">
           <p>
-            <span className="font-semibold">Done.</span> {result.pages} pages · {formatBytes(result.blob.size)}
+            <span className="font-semibold">{tr("Done.")}</span> {result.pages} {tr("pages ·")} {formatBytes(result.blob.size)}
           </p>
           <button type="button" className="btn btn-primary" onClick={() => downloadBlob(result.blob, "merged.pdf")}>
-            Download merged.pdf
+            {tr("Download merged.pdf")}
           </button>
         </div>
       )}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTr } from "@/i18n/tr";
 import { useEffect, useRef, useState } from "react";
 import FileDrop from "@/components/ui/FileDrop";
 import { bytesToBlob, downloadBlob } from "@/lib/download";
@@ -14,6 +15,7 @@ const ACCEPTED = ["image/jpeg", "image/png", "image/webp"];
 let nextId = 1;
 
 export default function JpgToPdf() {
+  const tr = useTr();
   const [entries, setEntries] = useState<Entry[]>([]);
   const [pageMode, setPageMode] = useState<PageMode>("a4");
   const [margin, setMargin] = useState<MarginMode>("small");
@@ -82,7 +84,7 @@ export default function JpgToPdf() {
       const out = await pdf.save();
       setResult({ blob: bytesToBlob(out, "application/pdf"), pages: pdf.getPageCount() });
     } catch (err) {
-      setError(`The PDF could not be created. ${err instanceof Error ? err.message : "One of the images may be damaged."}`);
+      setError(tr("The PDF could not be created. {0}", err instanceof Error ? err.message : "One of the images may be damaged."));
     } finally {
       setBusy(false);
     }
@@ -90,32 +92,32 @@ export default function JpgToPdf() {
 
   return (
     <div className="space-y-5">
-      <FileDrop accept="image/jpeg,image/png,image/webp" onFiles={addFiles} title="Drop images here" hint="JPG, PNG or WebP. Added in order; you can rearrange them below." buttonLabel="Choose images" />
+      <FileDrop accept="image/jpeg,image/png,image/webp" onFiles={addFiles} title={tr("Drop images here")} hint={tr("JPG, PNG or WebP. Added in order; you can rearrange them below.")} buttonLabel={tr("Choose images")} />
       {skipped.length > 0 && (
         <p className="alert-error" role="alert">
-          Skipped (unsupported type): {skipped.join(", ")}. Use JPG, PNG or WebP. HEIC photos can be converted with the HEIC to JPG tool first.
+          {tr("Skipped (unsupported type):")} {skipped.join(", ")}. Use JPG, PNG or WebP. HEIC photos can be converted with the HEIC to JPG tool first.
         </p>
       )}
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label className="label" htmlFor="jp-page">
-            Page size
+            {tr("Page size")}
           </label>
           <select id="jp-page" className="input" value={pageMode} onChange={(e) => setPageMode(e.target.value as PageMode)}>
             <option value="a4">A4</option>
-            <option value="letter">US Letter</option>
-            <option value="fit">Same size as image</option>
+            <option value="letter">{tr("US Letter")}</option>
+            <option value="fit">{tr("Same size as image")}</option>
           </select>
         </div>
         <div>
           <label className="label" htmlFor="jp-margin">
-            Margin
+            {tr("Margin")}
           </label>
           <select id="jp-margin" className="input" value={margin} onChange={(e) => setMargin(e.target.value as MarginMode)}>
-            <option value="none">None</option>
-            <option value="small">Small</option>
-            <option value="medium">Medium</option>
+            <option value="none">{tr("None")}</option>
+            <option value="small">{tr("Small")}</option>
+            <option value="medium">{tr("Medium")}</option>
           </select>
         </div>
       </div>
@@ -133,14 +135,14 @@ export default function JpgToPdf() {
                   <p className="text-sm text-muted">{formatBytes(e.file.size)}</p>
                 </div>
                 <div className="flex gap-1">
-                  <button type="button" className="btn btn-sm" aria-label={`Move ${e.file.name} up`} disabled={i === 0} onClick={() => move(i, -1)}>
+                  <button type="button" className="btn btn-sm" aria-label={tr("Move {0} up", e.file.name)} disabled={i === 0} onClick={() => move(i, -1)}>
                     ↑
                   </button>
-                  <button type="button" className="btn btn-sm" aria-label={`Move ${e.file.name} down`} disabled={i === entries.length - 1} onClick={() => move(i, 1)}>
+                  <button type="button" className="btn btn-sm" aria-label={tr("Move {0} down", e.file.name)} disabled={i === entries.length - 1} onClick={() => move(i, 1)}>
                     ↓
                   </button>
                   <button type="button" className="btn btn-sm" aria-label={`Remove ${e.file.name}`} onClick={() => remove(e)}>
-                    Remove
+                    {tr("Remove")}
                   </button>
                 </div>
               </li>
@@ -162,10 +164,10 @@ export default function JpgToPdf() {
                   setError("");
                 }}
               >
-                Clear all
+                {tr("Clear all")}
               </button>
               <button type="button" className="btn btn-primary" disabled={busy} onClick={create}>
-                {busy ? "Creating…" : "Create PDF"}
+                {busy ? tr("Creating…") : tr("Create PDF")}
               </button>
             </div>
           </div>
@@ -174,16 +176,16 @@ export default function JpgToPdf() {
 
       {error && (
         <p className="alert-error" role="alert">
-          {error}
+          {tr(error)}
         </p>
       )}
       {result && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-brand/40 bg-brand/5 p-4" aria-live="polite">
           <p>
-            <span className="font-semibold">Done.</span> {result.pages} {result.pages === 1 ? "page" : "pages"} · {formatBytes(result.blob.size)}
+            <span className="font-semibold">{tr("Done.")}</span> {result.pages} {result.pages === 1 ? "page" : "pages"} · {formatBytes(result.blob.size)}
           </p>
           <button type="button" className="btn btn-primary" onClick={() => downloadBlob(result.blob, "images.pdf")}>
-            Download images.pdf
+            {tr("Download images.pdf")}
           </button>
         </div>
       )}

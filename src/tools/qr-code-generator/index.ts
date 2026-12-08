@@ -18,7 +18,7 @@ export const tool: ToolModule = {
       },
     },
     keywords: ["qr", "qr code", "barcode", "wifi qr", "url to qr", "link to qr", "vcard", "contact qr", "scan", "generator", "qrcode", "svg"],
-    related: ["image-compressor", "word-counter", "heic-to-jpg"],
+    related: ["qr-code-scanner", "image-compressor", "word-counter"],
     flags: { popular: true, recommended: true },
     updated: "2026-10-05",
   },

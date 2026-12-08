@@ -7,6 +7,8 @@ export type SearchEntry = {
   /** Lower-case keywords used for matching (aliases, units, synonyms). */
   keywords: string[];
   kind: "tool" | "preset";
+  /** Short icon text of the tool (e.g. "%" or "QR"). */
+  glyph: string;
 };
 
 const OPTIONAL_WORDS = new Set(["to", "a", "the", "online", "free", "tool", "tools", "calculate", "make", "how", "am", "i", "is", "are", "what", "my", "me", "do", "does", "can", "for"]);

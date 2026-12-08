@@ -18,7 +18,7 @@ export const tool: ToolModule = {
       },
     },
     keywords: ["compress", "image", "photo", "picture", "reduce size", "shrink", "optimize", "jpg", "jpeg", "png", "webp", "resize", "file size", "kb", "mb", "compress image"],
-    related: ["heic-to-jpg", "merge-pdf", "qr-code-generator"],
+    related: ["image-converter", "image-resizer", "heic-to-jpg", "merge-pdf"],
     flags: { popular: true, recommended: true },
     updated: "2026-10-05",
   },

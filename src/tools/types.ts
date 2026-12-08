@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import type { ByLocale } from "@/i18n/config";
+import type { ByLocale, Locale } from "@/i18n/config";
 import type { CategoryId } from "@/config/categories";
 
 export type ToolTexts = {
@@ -40,6 +40,8 @@ export type ToolConfig = {
   related: string[];
   /** Search shortcuts such as "KG to Pounds" that open the tool pre-filled. */
   presets?: { label: string; query: string; keywords?: string[] }[];
+  /** Search shortcuts translated for a language; falls back to `presets`. */
+  presetsI18n?: { [L in Locale]?: { label: string; query: string; keywords?: string[] }[] };
   flags?: { popular?: boolean; new?: boolean; recommended?: boolean };
   /** Last substantial update (YYYY-MM-DD), used in the sitemap. */
   updated: string;
@@ -48,5 +50,5 @@ export type ToolConfig = {
 export type ToolModule = {
   config: ToolConfig;
   content: ByLocale<ToolContent>;
-  Tool: ComponentType;
+  Tool: ComponentType<{ locale: Locale }>;
 };

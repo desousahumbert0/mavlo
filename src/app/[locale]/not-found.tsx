@@ -5,11 +5,13 @@ import { getDictionary } from "@/i18n/dictionary";
 export default async function NotFound() {
   const dict = await getDictionary(defaultLocale);
   return (
-    <div className="mx-auto max-w-2xl px-4 py-20 text-center">
-      <p className="text-5xl font-bold text-brand">404</p>
-      <h1 className="mt-4 text-3xl font-bold tracking-tight">{dict.notFound.title}</h1>
-      <p className="mt-2 text-muted">{dict.notFound.text}</p>
-      <div className="mt-8 flex flex-wrap justify-center gap-3">
+    <div className="container-page" style={{ textAlign: "center", padding: "5rem 1rem" }}>
+      <p style={{ fontSize: "4.5rem", fontWeight: 800, lineHeight: 1, background: "linear-gradient(135deg, rgb(var(--brand)), rgb(var(--brand-2)))", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>404</p>
+      <h1 className="page-title">{dict.notFound.title}</h1>
+      <p className="page-tagline" style={{ marginInline: "auto" }}>
+        {dict.notFound.text}
+      </p>
+      <div style={{ marginTop: "2rem", display: "flex", flexWrap: "wrap", justifyContent: "center", gap: ".75rem" }}>
         <Link href={`/${defaultLocale}`} className="btn btn-primary">
           {dict.notFound.home}
         </Link>

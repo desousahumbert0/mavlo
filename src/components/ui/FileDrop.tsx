@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { Icon } from "../Icons";
 
 type Props = { accept: string; multiple?: boolean; onFiles: (files: File[]) => void; title: string; hint: string; buttonLabel: string };
 
@@ -13,6 +14,8 @@ export default function FileDrop({ accept, multiple = true, onFiles, title, hint
   };
   return (
     <div
+      className="dropzone"
+      data-drag={dragging}
       onDragOver={(e) => {
         e.preventDefault();
         setDragging(true);
@@ -23,10 +26,12 @@ export default function FileDrop({ accept, multiple = true, onFiles, title, hint
         setDragging(false);
         handle(e.dataTransfer.files);
       }}
-      className={`rounded-xl border-2 border-dashed p-6 text-center ${dragging ? "border-brand bg-brand/5" : "border-line"}`}
     >
-      <p className="font-medium">{title}</p>
-      <p className="mt-1 text-sm text-muted">{hint}</p>
+      <span className="dropzone__icon">
+        <Icon name="upload" size={22} />
+      </span>
+      <p className="dropzone__title">{title}</p>
+      <p className="dropzone__hint">{hint}</p>
       <input
         id={id}
         type="file"
@@ -38,7 +43,7 @@ export default function FileDrop({ accept, multiple = true, onFiles, title, hint
           e.target.value = "";
         }}
       />
-      <label htmlFor={id} className="btn btn-primary mt-4 cursor-pointer peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand">
+      <label htmlFor={id} className="btn btn-primary peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand" style={{ marginTop: ".75rem", cursor: "pointer" }}>
         {buttonLabel}
       </label>
     </div>

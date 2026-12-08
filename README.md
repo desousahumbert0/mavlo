@@ -1,213 +1,99 @@
-# Mavlo — plataforma global de herramientas online
+# Mavlo — herramientas online gratuitas que funcionan en el navegador
 
-> **Mavlo es un nombre provisional.** Para renombrar el proyecto cambia `name` en `src/config/site.ts` y las menciones de marca en `src/content/legal.ts` (usan `siteConfig.name`) y en `src/app/icon.svg` si quieres otro icono.
+Proyecto completo y definitivo: **28 herramientas** (las 18 anteriores + 10 restauradas: PDF Compressor, Split PDF, PDF to JPG, Image Format Converter, QR Code Scanner, Image to Text, Video to GIF, Audio Trimmer, JSON Formatter, Base64), editores de **PDF** y **Word**, **inglés y español** con selector de idioma, **interfaz rediseñada (buscador grande, barra de categorías con contadores y tarjetas legibles) con modo claro y oscuro**, SEO técnico, huecos de AdSense apagados y todo listo para Vercel.
+Stack: Next.js 15 (App Router) · TypeScript · Tailwind CSS 3 · sin base de datos.
 
-Plataforma de herramientas gratuitas pensada para tráfico orgánico internacional, monetizable con Google AdSense (desactivado por defecto) y preparada para crecer a cientos de herramientas e idiomas sin rehacer nada.
+Correo de contacto: **infomavlotools@gmail.com** (configuración, pie de página, avisos legales y diccionarios; una prueba automática falla si queda un correo temporal).
 
-**Stack:** Next.js 15 (App Router) · TypeScript · Tailwind CSS 3 · Vercel · sin base de datos.
+## Herramientas (todas se ejecutan en el navegador; nada se sube a ningún servidor)
 
-## Estado de la Fase 1
+| Categoría | Herramientas |
+|---|---|
+| Calculators | Age Calculator · Date Calculator · Percentage Calculator · Aspect Ratio Calculator |
+| Converters | Length Converter · Weight Converter |
+| Image Tools | Image Compressor · Image Resizer · HEIC to JPG · Image Format Converter (JPG/PNG/WebP) · QR Code Scanner · Image to Text (OCR) |
+| PDF Tools | Merge PDF · Split PDF · PDF Compressor · PDF to JPG · JPG to PDF · **PDF Editor** |
+| Text Tools | Word Counter · Case Converter · **Word Document Editor** |
+| Generators | QR Code Generator · Password Generator |
+| Audio & Video | MP4 to MP3 · Audio Trimmer · Video to GIF |
+| Developer Tools | JSON Formatter & Validator · Base64 Encoder & Decoder |
 
-Las 10 herramientas funcionan 100 % en el navegador (nada se sube a ningún servidor):
+**Image to Text (OCR)** descarga el motor y los datos de idioma desde jsDelivr la primera vez que se usa (tu imagen no se envía; está indicado en los avisos legales). El resto no hace ninguna petición externa con tus archivos. Video to GIF y Audio Trimmer usan los decodificadores del navegador (sin FFmpeg), así que los formatos admitidos dependen de tu navegador.
 
-| Herramienta | Categoría | Notas técnicas |
-|---|---|---|
-| Age Calculator | Calculators | Aritmética de calendario exacta (sin zonas horarias) |
-| Date Calculator | Calculators | Diferencia entre fechas, días laborables, sumar/restar |
-| Percentage Calculator | Calculators | 5 cálculos en un solo lugar |
-| Word Counter | Text Tools | Palabras, caracteres, tiempo de lectura, límites, densidad |
-| Length Converter | Converters | Motor genérico `UnitConverter` + atajos `?from=cm&to=in` |
-| Weight Converter | Converters | Mismo motor; factores exactos |
-| Image Compressor | Image Tools | Canvas del navegador; JPG/PNG/WebP; ZIP propio sin dependencias |
-| HEIC to JPG | Image Tools | `heic2any` cargado solo al pulsar «Convertir» (~1 MB) |
-| QR Code Generator | Generators | `qrcode` cargado bajo demanda; PNG y SVG; Wi-Fi, email, vCard… |
-| Merge PDF | PDF Tools | `pdf-lib` cargado bajo demanda; reordenar, contar páginas |
+## Instalar y ejecutar
 
-Además: home, página «All tools», 6 páginas de categoría, buscador interno, 5 páginas legales (About, Privacy, Terms, Cookies, Contact), 404, sitemap, robots, JSON-LD, Open Graph dinámico, i18n preparada y huecos de AdSense apagados.
-
-> **Importante:** el entorno donde se escribió este proyecto no tenía acceso a internet, así que **no se pudo ejecutar `npm install` ni `next build`**. Lo que sí se ejecutó y pasa: la lógica pura (fechas, unidades, porcentajes, QR, ZIP, búsqueda, sitemap), la puerta anti-thin-content, y el renderizado en servidor de las 10 herramientas (`npm test`). La primera vez que lo ejecutes, haz esto en orden y corrige lo que salga:
-> `npm install` → `npm run typecheck` → `npm test` → `npm run build`.
-
-## Ejecutar en local
-
-Requisitos: Node.js ≥ 20.
+Requisitos: Node.js 20 o superior.
 
 ```bash
-npm install
-cp .env.example .env.local     # opcional, los valores por defecto sirven para desarrollar
-npm run dev                    # http://localhost:3000  → redirige a /en
+npm install          # instala dependencias y copia pdf.js a public/vendor
+cp .env.example .env.local    # (Windows: copy .env.example .env.local) y revisa los valores
+npm run dev          # http://localhost:3000  → redirige a /en
 ```
 
-| Script | Qué hace |
+| Comando | Qué hace |
 |---|---|
 | `npm run dev` | Servidor de desarrollo |
-| `npm run build` | Build de producción (ejecuta además la puerta anti-thin-content) |
-| `npm start` | Sirve el build |
-| `npm run typecheck` | `tsc --noEmit` |
-| `npm run lint` | ESLint de Next |
-| `npm test` | Tests de lógica, de contenido/SEO y renderizado de herramientas |
+| `npm run typecheck` | Comprueba los tipos de TypeScript |
+| `npm test` | 118 pruebas: lógica, SEO, idiomas, correo, sitemap, renderizado de las 28 herramientas en inglés y español |
+| `npm run build` | Build de producción (necesita internet: descarga la tipografía Inter con `next/font`) |
 
-## Estructura
+**Antes de subirlo:** ejecuta `npm run typecheck`, `npm test` y `npm run build`. Si algo falla, copia el error completo.
 
-```
-src/
-  app/
-    [locale]/                 # todo cuelga del idioma: /en/...
-      layout.tsx              # <html lang>, header, footer, analytics
-      page.tsx                # home
-      tools/page.tsx          # /en/tools  (todas las herramientas)
-      tools/[slug]/page.tsx   # plantilla ÚNICA de herramienta
-      [category]/page.tsx     # /en/calculators, /en/converters ...
-      about|privacy|terms|cookies|contact/page.tsx
-      not-found.tsx
-    api/og/route.tsx          # imagen Open Graph dinámica (edge)
-    sitemap.ts · robots.ts · icon.svg · globals.css
-  tools/
-    registry.ts               # ← ÚNICA lista de herramientas
-    types.ts                  # contrato ToolModule
-    <slug>/index.ts           # metadatos + contenido SEO de la herramienta
-    <slug>/Tool.tsx           # la interfaz y su lógica (client component)
-  components/                 # Header, Footer, SearchBox, ToolCard, AdSlot, JsonLd, Breadcrumbs, ui/*
-  config/                     # site.ts, ads.ts, categories.ts
-  content/legal.ts            # textos legales por idioma
-  i18n/                       # config.ts (idiomas), dictionary.ts, dictionaries/en.ts
-  lib/                        # lógica pura y testeada: date, units, percent, text-stats, qr-data, image, zip, seo, search, quality
-tests/                        # node:test + tsx
-```
+### Si ya tienes el proyecto en tu ordenador
+1. Haz una copia de tu carpeta (por si acaso) y conserva tu `.env.local` y la carpeta `.git`.
+2. Descomprime este ZIP **sobre** tu carpeta del proyecto y acepta reemplazar.
+3. Ejecuta `npm install` y después los comandos de arriba.
+4. Súbelo a GitHub como siempre; Vercel lo desplegará solo. Si en Vercel definiste `NEXT_PUBLIC_CONTACT_EMAIL`, ese valor manda sobre el del código: pon `infomavlotools@gmail.com`.
 
-### Decisiones de arquitectura (y por qué)
-
-- **Todo estático (SSG).** Cada página se genera en build: HTML completo para Google, TTFB mínimo, coste de servidor ≈ 0. No hay base de datos ni API, salvo la imagen OG.
-- **Una plantilla, N herramientas.** Metadata, JSON-LD, breadcrumbs, FAQ, enlaces relacionados, sitemap, búsqueda y anuncios se generan desde el registro. Añadir una herramienta no toca la plantilla.
-- **JS mínimo.** Las páginas son Server Components; solo `Tool.tsx` y el buscador son cliente. Las librerías pesadas (`pdf-lib`, `heic2any`, `qrcode`) se importan dinámicamente dentro de los manejadores, así que solo se descargan cuando el usuario las usa.
-- **Sin dependencias de UI, búsqueda ni ZIP.** Buscador propio (~60 líneas), escritor ZIP propio, sin librería de componentes. Dependencias de runtime: `next`, `react`, `react-dom`, `pdf-lib`, `qrcode`, `heic2any`.
-- **Fuentes del sistema** (sin webfont) para el mejor LCP/CLS en móviles modestos.
-- **Redirecciones en `next.config.ts`** (sin middleware): `/` → `/en` (307, sin autodetección por IP para no confundir a Google) y rutas sin idioma (`/tools/x`, `/converters`…) → `/en/...` (308).
-
-## Añadir una herramienta nueva
-
-1. Crea `src/tools/<slug>/` con dos archivos.
-
-   `Tool.tsx` (interfaz, componente de cliente):
-
-   ```tsx
-   "use client";
-   export default function MiHerramienta() {
-     // estado con useState, lógica pura en src/lib/ (así se puede testear)
-     return <div>…</div>;
-   }
-   ```
-
-   `index.ts` (metadatos y contenido; copia uno existente como plantilla):
-
-   ```ts
-   import type { ToolModule } from "../types";
-   import Tool from "./Tool";
-
-   export const tool: ToolModule = {
-     config: {
-       id: "mi-herramienta",            // = slug en inglés, no se cambia nunca
-       category: "calculators",         // calculators | converters | image-tools | pdf-tools | text-tools | generators
-       glyph: "Mi",
-       slugs: { en: "mi-herramienta" },
-       texts: { en: { name, title, metaDescription, h1, tagline } },
-       keywords: ["sinónimos", "búsquedas típicas"],
-       related: ["otra-herramienta", "y-otra"],   // mínimo 2, deben existir
-       flags: { new: true },                      // popular | new | recommended
-       updated: "2026-10-05",
-     },
-     content: { en: { intro, howTo, howItWorks, examples, useCases, tips, faqs } },
-     Tool,
-   };
-   ```
-
-2. Añádela al array de `src/tools/registry.ts` (una importación y una línea).
-3. `npm test`. La **puerta anti-thin-content** (`src/lib/quality.ts`) falla si la herramienta no tiene ≥ 300 palabras de guía, ≥ 4 FAQ, ≥ 3 pasos, ≥ 2 ejemplos, ≥ 2 relacionadas válidas, meta description de 70–165 caracteres y título ≤ 64. Falla también el `next build` en producción: una página débil nunca llega a Google.
-
-Para un conversor de unidades nuevo (área, volumen, velocidad, presión…): añade la tabla en `src/lib/units.ts` y el `Tool.tsx` es una línea con `<UnitConverter units={…} defaultFrom="…" defaultTo="…" />`.
-
-**Atajos de búsqueda** (`presets` en `config`): entradas como «KG to Pounds» abren la herramienta con `?from=kg&to=lb`. No son páginas nuevas: evitan contenido duplicado. Crea una URL propia (`/en/convert/kg-to-lbs`) solo cuando una variante tenga contenido genuinamente distinto (tabla, ejemplos y FAQ propios).
-
-## Añadir un idioma nuevo (ejemplo: español)
-
-1. `src/i18n/config.ts`: `export const locales = ["en", "es"] as const;` (ya existen `localeNames` y `ogLocales` para es, fr, de, pt, it).
-2. Copia `src/i18n/dictionaries/en.ts` a `es.ts`, traduce los textos y regístralo en `src/i18n/dictionary.ts` (`es: () => import("./dictionaries/es").then((m) => m.default)`).
-3. `src/config/categories.ts`: añade `es: { slug, name, title, metaDescription, h1, blurb, intro, faqs }` a cada categoría.
-4. Para cada herramienta que quieras publicar en español, añade en su `index.ts`: `slugs.es` (slug traducido, p. ej. `calculadora-de-edad`), `texts.es` y `content.es`. **Una herramienta solo se publica en los idiomas donde tiene slug + textos + contenido**, así nunca se generan páginas sin traducir.
-5. `src/content/legal.ts`: añade el bloque `es`.
-6. Las etiquetas dentro del `Tool.tsx` están hoy en inglés; para traducirlas, extrae los textos a un objeto `{ en: {…}, es: {…} }` dentro de cada herramienta y selecciónalo por idioma (las herramientas ya se renderizan por página/idioma).
-7. `npm test && npm run build`. El sitemap, los `hreflang` (incluido `x-default` → `/en`) y los canonical se generan solos y de forma recíproca.
-
-URLs resultantes: `/es/tools/calculadora-de-edad`. Se mantiene `tools` como segmento técnico en todos los idiomas y se traduce el slug de la herramienta.
-
-## Metadata SEO: dónde se define cada cosa
-
-| Elemento | Origen |
-|---|---|
-| `<title>`, meta description, H1 | `texts.<locale>` en el `index.ts` de la herramienta |
-| Canonical, hreflang, Open Graph, Twitter | `src/lib/seo.ts` (`buildMetadata`) |
-| JSON-LD (`WebApplication`, `FAQPage`, `BreadcrumbList`, `ItemList`, `WebSite`) | `src/lib/seo.ts` + `components/JsonLd.tsx` |
-| Imagen social | `/api/og?title=…` (generada, cacheada) |
-| Sitemap con alternates por idioma | `src/app/sitemap.ts` |
-| Preview de Vercel no indexable | `layout.tsx` (`VERCEL_ENV=preview` → `noindex`) |
-
-Buenas prácticas ya aplicadas: URLs limpias y planas (`/en/tools/<slug>`, no dependen de la categoría), sin barra final, canonical autorreferenciado, 404 real, sin duplicados.
-
-## Desplegar en Vercel
-
-1. Sube el proyecto a GitHub.
-2. En Vercel: **Add New → Project** → importa el repositorio. El preset Next.js se detecta solo.
-3. Variables de entorno (Settings → Environment Variables), al menos:
-   - `NEXT_PUBLIC_SITE_URL` = tu dominio final (`https://tudominio.com`)
-   - `NEXT_PUBLIC_CONTACT_EMAIL` = tu correo real
-4. Deploy. Después añade tu dominio en Settings → Domains.
-5. En Google Search Console: añade la propiedad, verifica (puedes usar `NEXT_PUBLIC_GSC_VERIFICATION` con el valor de la metaetiqueta) y envía `https://tudominio.com/sitemap.xml`.
-
-### Variables de entorno
+## Variables de entorno
 
 | Variable | Para qué |
 |---|---|
-| `NEXT_PUBLIC_SITE_URL` | URL pública (canonical, sitemap, OG). En Vercel, si falta, usa el dominio de producción |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Correo mostrado en Contact / Privacy |
+| `NEXT_PUBLIC_SITE_URL` | URL pública (canonical, sitemap, Open Graph) |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Correo mostrado en el pie de página y las páginas legales |
 | `NEXT_PUBLIC_ADS_ENABLED` | `true` para activar anuncios. **Por defecto `false`** |
-| `NEXT_PUBLIC_ADSENSE_CLIENT` | `ca-pub-XXXXXXXXXXXXXXXX` |
-| `NEXT_PUBLIC_ADSENSE_SLOT_BELOW_TOOL` / `_IN_CONTENT` / `_SIDEBAR` | IDs de bloque de anuncios |
-| `NEXT_PUBLIC_GA_ID` | `G-XXXXXXXXXX` (opcional) |
-| `NEXT_PUBLIC_GSC_VERIFICATION` | Token de verificación de Search Console (opcional) |
+| `NEXT_PUBLIC_ADSENSE_CLIENT` y `..._SLOT_BELOW_TOOL / _IN_CONTENT / _SIDEBAR` | Datos de AdSense |
+| `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_GSC_VERIFICATION` | Analytics y Search Console (opcional) |
 
-## Activar AdSense más adelante
+Antes de activar AdSense o Analytics en la UE/Reino Unido hay que configurar un CMP de consentimiento y actualizar las políticas de privacidad y cookies.
 
-Mientras `NEXT_PUBLIC_ADS_ENABLED` no sea `true`, `AdSlot` no renderiza **nada** (ni marcado, ni espacio, ni JS).
+## Diseño
 
-1. Publica el sitio con contenido real y las páginas legales, y solicita el alta en AdSense.
-2. Pon en `public/ads.txt` la línea que te dé Google (`google.com, pub-…, DIRECT, f08c47fec0942fa0`).
-3. Cuando te aprueben, crea bloques de anuncios *display* adaptables y copia sus IDs.
-4. En Vercel define `NEXT_PUBLIC_ADSENSE_CLIENT`, `NEXT_PUBLIC_ADSENSE_SLOT_BELOW_TOOL`, `NEXT_PUBLIC_ADSENSE_SLOT_IN_CONTENT` y `NEXT_PUBLIC_ADS_ENABLED=true`, y vuelve a desplegar.
-5. Los huecos están en `src/config/ads.ts`, cada uno activable por separado: `below-tool` (justo bajo la herramienta), `in-content` (tras los ejemplos) y `sidebar` (reservado, apagado). Cada hueco reserva su altura para no provocar CLS, y **nunca hay anuncios encima de la herramienta**.
-6. **Consentimiento:** para visitantes del EEE, Reino Unido y Suiza, Google exige un CMP certificado (p. ej. el de Google en AdSense → Privacidad y mensajes). Configúralo antes de activar anuncios o Analytics, y actualiza `Privacy` y `Cookies` en `src/content/legal.ts`.
+- Tokens de color, sombras y modo oscuro en `src/app/globals.css` (variables RGB). El modo oscuro sigue el ajuste del dispositivo y se puede cambiar con el botón de la cabecera; la elección se recuerda (`localStorage`) y se aplica antes de pintar, sin parpadeos.
+- Tipografía Inter (`next/font`), tarjetas, cabecera con desenfoque, portada con buscador grande, accesos rápidos, directorio de todas las herramientas por categoría y adaptación a móviles.
+- Para cambiar la marca: `name` en `src/config/site.ts` y los colores `--brand` / `--brand-2` en `globals.css`.
 
-## Analytics y Search Console
+## Idiomas
 
-- Google Analytics: define `NEXT_PUBLIC_GA_ID`. Se carga con `lazyOnload`, sin bloquear el render (aplica la misma nota de consentimiento).
-- Search Console: `NEXT_PUBLIC_GSC_VERIFICATION` o verificación por DNS, y envío del sitemap.
+- `/en/...` y `/es/...` con hreflang, canonical y sitemap. El selector está arriba a la derecha y abre **la misma página traducida** (o la portada si aún no existe en ese idioma).
+- Las **28 herramientas están en español e inglés**: título, descripción, categoría, contenido de la página (qué es, cómo se usa, ejemplos, FAQ), palabras clave de búsqueda y textos de la interfaz. Cada una tiene su slug traducido (por ejemplo `/es/herramientas/...`) y aparecen las 8 categorías en `/es`.
+- Cómo funciona: el contenido español vive en `src/tools/es/<id>.ts` (se fusiona en `registry.ts`) y los textos de la interfaz en `src/tools/ui-es.ts`; los componentes usan `tr("English text")` (`src/i18n/tr.tsx`) y, si falta una traducción, se muestra el inglés. Para traducir un texto nuevo, añádelo a `ui-es.ts`. Limitación: algunos mensajes de error de librerías, etiquetas `aria-label` con variables y la página 404 pueden seguir parcialmente en inglés.
+- Añadir otro idioma: ver `src/i18n/config.ts` (lista de idiomas), `src/i18n/dictionaries/`, `src/config/categories.ts` y `src/content/legal.ts`.
 
-## Antes de lanzar (checklist)
+## Añadir una herramienta
 
-- [ ] `npm run typecheck && npm test && npm run build` sin errores.
-- [ ] Correo de contacto real y texto legal revisado (`src/content/legal.ts` es un punto de partida, **no asesoría legal**; revísalo con un profesional antes de monetizar).
-- [ ] Probar cada herramienta en un móvil real (sobre todo HEIC, Merge PDF e Image Compressor con archivos grandes).
-- [ ] Lighthouse móvil en home y en 2-3 herramientas.
-- [ ] Sitemap enviado y páginas principales inspeccionadas en Search Console.
+1. Crea `src/tools/<slug>/index.ts` (metadatos y contenido; copia uno existente) y `Tool.tsx` (componente de cliente que recibe `{ locale }`).
+2. Añádela al array de `src/tools/registry.ts`.
+3. `npm test`: una puerta de calidad exige ≥ 300 palabras de guía, ≥ 4 preguntas frecuentes, ≥ 2 ejemplos, enlaces relacionados y metadatos con longitud correcta. También se aplica en `npm run build`.
+
+## Notas técnicas
+
+- Las librerías pesadas se cargan solo cuando se usan: `pdf-lib`, `heic2any`, `qrcode`, `jsqr`, `tesseract.js`, `mammoth`, `docx`, `@breezystack/lamejs` (importaciones dinámicas) y `pdf.js` (se copia a `public/vendor/pdfjs` y se sirve desde tu propia web; esa carpeta no se sube a git).
+- Redirecciones sin idioma (`/tools/x`, `/converters`…) → `/en/...` en `next.config.ts`; `/` → `/en`.
+- Cabeceras de seguridad básicas incluidas. No hay Content-Security-Policy todavía (debe diseñarse junto con AdSense/Analytics).
+
+## Qué se probó y qué no
+
+Probado en este entorno: 79 pruebas unitarias; 68 comprobaciones en un navegador real (Chromium sin interfaz) de los editores de PDF y Word en inglés y español, el selector de idioma y el modo oscuro; los PDF descargados se validaron con qpdf, poppler y pypdf (también con páginas giradas y CropBox) y los .docx con python-docx y LibreOffice; capturas de pantalla de la portada, categorías, páginas de herramienta y legales en claro, oscuro y móvil. (Esta línea es de una fase anterior; la interfaz fue rediseñada después y esas capturas no se repitieron.)
+
+**No probado aquí** (no había internet para instalar Next ni las librerías): `npm run typecheck` y `npm run build` completos, `mammoth` con tus propios .docx (se probó con el HTML que genera pandoc), `next/font`, Safari, Firefox y móviles reales. Revisa especialmente esas partes.
 
 ## Límites conocidos
 
-- Merge PDF no puede abrir PDFs con contraseña y no conserva marcadores/índices de los originales. Hay un límite práctico de memoria en móviles antiguos con lotes enormes.
-- HEIC to JPG convierte solo la imagen principal (no Live Photos ni mapas de profundidad). La librería pesa ~1 MB y solo se descarga al convertir.
-- Las URLs fuera de un idioma válido (`/xyz`) devuelven el 404 por defecto de Next, no el diseñado.
-- El texto interno de las herramientas está en inglés hasta que se traduzcan (ver «Añadir un idioma», paso 6).
-- La cabecera `Content-Security-Policy` no se incluye todavía: debe diseñarse junto con AdSense/Analytics.
+**PDF Editor:** no edita el texto existente (añade texto, resaltados, cajas e imágenes y reorganiza páginas); «Tapar» no elimina el texto de debajo; el texto añadido usa Helvetica (sin griego, cirílico, árabe, chino ni emoji); no abre PDF con contraseña; máx. 100 MB y 400 páginas.
+**Word Document Editor:** reconstruye el .docx desde el texto editado (no conserva fuentes, colores, márgenes, encabezados, comentarios ni control de cambios); solo .docx; usa `document.execCommand` (obsoleto pero compatible con todos los navegadores).
+**Otros:** la página 404 sale en inglés.
 
-## Roadmap
+## Verificado y no verificado
 
-- **Fase 2 (30):** resto de conversores (Temperature, Area, Volume, Speed, Time, Data Storage, Pressure, Energy), BMI (con fuentes médicas), Discount, Tip, Image Resizer, JPG↔PNG, WebP→JPG, Split/Compress PDF, JPG→PDF, Case Converter, Remove Duplicate Lines, Password y UUID Generator. Reutilizan la plantilla y `UnitConverter`.
-- **Fase 3 (100):** herramientas para desarrolladores (JSON, Base64, URL encode), diseño y color, finanzas, PDF avanzado, segundo idioma completo, Background Remover (modelo en el navegador) y primeras pruebas de funciones Pro.
+Verificado: 118 pruebas automáticas (lógica de las 28 herramientas, SEO, idiomas, correo, renderizado en inglés y español) y el renderizado en servidor de la portada, /tools y una categoría en ambos idiomas (28 tarjetas cada una). Sin verificar: el aspecto real en el navegador tras el rediseño. Sin verificar en mi entorno: `npm run typecheck`, `npm run build`, mammoth con un .docx real y Safari/Firefox/móviles. Ejecuta esos comandos tras `npm install`.

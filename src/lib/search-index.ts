@@ -17,8 +17,9 @@ export function buildSearchIndex(locale: Locale): SearchEntry[] {
       href,
       keywords: tool.config.keywords.map((k) => k.toLowerCase()),
       kind: "tool",
+      glyph: tool.config.glyph,
     });
-    for (const preset of tool.config.presets ?? []) {
+    for (const preset of tool.config.presetsI18n?.[locale] ?? tool.config.presets ?? []) {
       entries.push({
         id: `${tool.config.id}:${preset.label}`,
         title: preset.label,
@@ -26,6 +27,7 @@ export function buildSearchIndex(locale: Locale): SearchEntry[] {
         href: `${href}?${preset.query}`,
         keywords: [...(preset.keywords ?? []), ...tool.config.keywords].map((k) => k.toLowerCase()),
         kind: "preset",
+        glyph: tool.config.glyph,
       });
     }
   }

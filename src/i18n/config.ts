@@ -4,7 +4,7 @@
  * texts/content to the tools you want to publish in that language.
  * See README → "Add a new language".
  */
-export const locales = ["en"] as const;
+export const locales = ["en", "es"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
 

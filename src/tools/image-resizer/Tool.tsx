@@ -1,5 +1,6 @@
 "use client";
 
+import { useTr } from "@/i18n/tr";
 import { useEffect, useState } from "react";
 import FileDrop from "@/components/ui/FileDrop";
 import { downloadBlob } from "@/lib/download";
@@ -11,6 +12,7 @@ type Format = "same" | OutputMime;
 const ACCEPTED = ["image/jpeg", "image/png", "image/webp"];
 
 export default function ImageResizer() {
+  const tr = useTr();
   const [file, setFile] = useState<File | null>(null);
   const [orig, setOrig] = useState<{ w: number; h: number } | null>(null);
   const [unit, setUnit] = useState<Unit>("px");
@@ -29,7 +31,7 @@ export default function ImageResizer() {
 
   async function load(list: File[]) {
     const f = list.find((x) => ACCEPTED.includes(x.type));
-    setError(f ? "" : "Please choose a JPG, PNG or WebP image. For HEIC photos use the HEIC to JPG tool first.");
+    setError(f ? "" : tr("Please choose a JPG, PNG or WebP image. For HEIC photos use the HEIC to JPG tool first."));
     if (!f) return;
     try {
       const size = await readImageSize(f);
@@ -40,7 +42,7 @@ export default function ImageResizer() {
       setH(String(size.height));
       setResult(null);
     } catch {
-      setError("This image could not be read. It may be damaged.");
+      setError(tr("This image could not be read. It may be damaged."));
     }
   }
 
@@ -87,7 +89,7 @@ export default function ImageResizer() {
       setResult({ blob, w: target.w, h: target.h, name: `${fileBaseName(file.name)}-${target.w}x${target.h}.${extensionFor(mime)}`, url: URL.createObjectURL(blob) });
     } catch (e) {
       setResult(null);
-      setError(e instanceof Error ? e.message : "The image could not be resized.");
+      setError(e instanceof Error ? e.message : tr("The image could not be resized."));
     } finally {
       setBusy(false);
     }
@@ -97,10 +99,10 @@ export default function ImageResizer() {
 
   return (
     <div className="space-y-5">
-      <FileDrop accept="image/jpeg,image/png,image/webp" multiple={false} onFiles={load} title={file ? "Choose a different image" : "Drop an image here"} hint="JPG, PNG or WebP. Resized on your device." buttonLabel="Choose image" />
+      <FileDrop accept="image/jpeg,image/png,image/webp" multiple={false} onFiles={load} title={file ? tr("Choose a different image") : tr("Drop an image here")} hint={tr("JPG, PNG or WebP. Resized on your device.")} buttonLabel={tr("Choose image")} />
       {error && (
         <p className="alert-error" role="alert">
-          {error}
+          {tr(error)}
         </p>
       )}
 
@@ -109,27 +111,27 @@ export default function ImageResizer() {
           <p className="text-sm text-muted">
             {file.name} · {formatNumber(orig.w)} × {formatNumber(orig.h)} px · {formatBytes(file.size)}
           </p>
-          <div className="seg" role="group" aria-label="Unit">
+          <div className="seg" role="group" aria-label={tr("Unit")}>
             <button type="button" aria-pressed={unit === "px"} onClick={() => switchUnit("px")}>
-              Pixels
+              {tr("Pixels")}
             </button>
             <button type="button" aria-pressed={unit === "percent"} onClick={() => switchUnit("percent")}>
-              Percent
+              {tr("Percent")}
             </button>
           </div>
           <div className="grid items-end gap-3 sm:grid-cols-[1fr_auto_1fr]">
             <div>
               <label className="label" htmlFor="ir-w">
-                Width ({unit === "px" ? "px" : "%"})
+                {tr("Width (")}{unit === "px" ? "px" : "%"})
               </label>
               <input id="ir-w" className="input" inputMode="decimal" value={w} onChange={(e) => changeW(e.target.value)} />
             </div>
-            <button type="button" className="btn" aria-pressed={lock} aria-label={lock ? "Aspect ratio locked. Click to unlock" : "Aspect ratio unlocked. Click to lock"} onClick={() => setLock((l) => !l)}>
-              {lock ? "🔒 Locked" : "🔓 Free"}
+            <button type="button" className="btn" aria-pressed={lock} aria-label={lock ? tr("Aspect ratio locked. Click to unlock") : tr("Aspect ratio unlocked. Click to lock")} onClick={() => setLock((l) => !l)}>
+              {lock ? tr("🔒 Locked") : tr("🔓 Free")}
             </button>
             <div>
               <label className="label" htmlFor="ir-h">
-                Height ({unit === "px" ? "px" : "%"})
+                {tr("Height (")}{unit === "px" ? "px" : "%"})
               </label>
               <input id="ir-h" className="input" inputMode="decimal" value={h} onChange={(e) => changeH(e.target.value)} />
             </div>
@@ -137,31 +139,31 @@ export default function ImageResizer() {
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
               <label className="label" htmlFor="ir-format">
-                Output format
+                {tr("Output format")}
               </label>
               <select id="ir-format" className="input" value={format} onChange={(e) => setFormat(e.target.value as Format)}>
-                <option value="same">Same as original</option>
-                <option value="image/jpeg">JPG</option>
-                <option value="image/png">PNG</option>
-                <option value="image/webp">WebP</option>
+                <option value="same">{tr("Same as original")}</option>
+                <option value="image/jpeg">{tr("JPG")}</option>
+                <option value="image/png">{tr("PNG")}</option>
+                <option value="image/webp">{tr("WebP")}</option>
               </select>
             </div>
             <div>
               <label className="label" htmlFor="ir-quality">
-                Quality: {quality}%
+                {tr("Quality:")} {quality}%
               </label>
               <input id="ir-quality" type="range" min={40} max={100} step={5} value={quality} disabled={!lossy} onChange={(e) => setQuality(Number(e.target.value))} className="w-full accent-[rgb(var(--brand))]" />
             </div>
           </div>
           {target && (
             <p className="text-sm" aria-live="polite">
-              New size: <span className="font-semibold">{formatNumber(target.w)} × {formatNumber(target.h)} px</span>
-              {target.w > orig.w || target.h > orig.h ? <span className="text-muted"> · enlarging makes the image bigger but not sharper</span> : null}
+              {tr("New size:")} <span className="font-semibold">{formatNumber(target.w)} × {formatNumber(target.h)} px</span>
+              {target.w > orig.w || target.h > orig.h ? <span className="text-muted"> {tr("· enlarging makes the image bigger but not sharper")}</span> : null}
             </p>
           )}
-          {!target && <p className="alert-error">Enter a width and a height greater than zero.</p>}
+          {!target && <p className="alert-error">{tr("Enter a width and a height greater than zero.")}</p>}
           <button type="button" className="btn btn-primary" disabled={busy || !target} onClick={run}>
-            {busy ? "Resizing…" : "Resize image"}
+            {busy ? tr("Resizing…") : tr("Resize image")}
           </button>
         </div>
       )}
@@ -169,12 +171,12 @@ export default function ImageResizer() {
       {result && (
         <div className="space-y-3 rounded-xl border border-brand/40 bg-brand/5 p-4" aria-live="polite">
           <p>
-            <span className="font-semibold">Done.</span> {formatNumber(result.w)} × {formatNumber(result.h)} px · {formatBytes(result.blob.size)}
+            <span className="font-semibold">{tr("Done.")}</span> {formatNumber(result.w)} × {formatNumber(result.h)} px · {formatBytes(result.blob.size)}
           </p>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={result.url} alt="Resized preview" className="max-h-64 max-w-full rounded-lg border border-line bg-white object-contain" />
+          <img src={result.url} alt={tr("Resized preview")} className="max-h-64 max-w-full rounded-lg border border-line bg-white object-contain" />
           <button type="button" className="btn btn-primary" onClick={() => downloadBlob(result.blob, result.name)}>
-            Download {result.name}
+            {tr("Download")} {result.name}
           </button>
         </div>
       )}

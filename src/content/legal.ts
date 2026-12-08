@@ -24,7 +24,7 @@ export const legalContent: ByLocale<Record<LegalId, LegalPageContent>> = {
       title: `About ${brand}`,
       metaDescription: `${brand} offers free online calculators, converters, image and PDF tools that run in your browser, so your files and data stay on your device.`,
       h1: `About ${brand}`,
-      intro: `${brand} is a collection of free online tools for everyday tasks: calculating ages and dates, converting units, compressing images, merging PDFs and more.`,
+      intro: `${brand} is a collection of free online tools for everyday tasks: calculating ages and dates, converting units, compressing images, editing and merging PDFs, editing Word documents and more.`,
       sections: [
         {
           heading: "What we believe",
@@ -58,13 +58,13 @@ export const legalContent: ByLocale<Record<LegalId, LegalPageContent>> = {
         {
           heading: "The short version",
           paragraphs: [
-            "We do not ask you to create an account. Text, numbers, images and PDF files you use in a tool are processed by your own browser and are not uploaded to our servers.",
+            "We do not ask you to create an account. Text, numbers, images, and PDF and Word files you use in a tool are processed by your own browser and are not uploaded to our servers.",
           ],
         },
         {
           heading: "Information processed by the tools",
           paragraphs: [
-            "Files and values you enter stay on your device. We cannot see them, store them or recover them. Closing the tab discards them. Some tools load their code on demand from our own servers, which is not the same as sending us your data.",
+            "Files and values you enter stay on your device. We cannot see them, store them or recover them. Closing the tab discards them. Some tools load their code on demand from our own servers, which is not the same as sending us your data. The text-recognition tool (Image to Text) also downloads its recognition engine and language data from a public content delivery network (jsDelivr) the first time you use it; your image is not sent there, only the engine files are downloaded.",
           ],
         },
         {
@@ -183,6 +183,176 @@ export const legalContent: ByLocale<Record<LegalId, LegalPageContent>> = {
           heading: "Good to know",
           paragraphs: [
             "We usually reply within a few working days. Because files are processed in your browser and never uploaded, we cannot recover or open a file for you, and we cannot see what you entered in a tool. Please do not send sensitive documents by email.",
+          ],
+        },
+      ],
+    },
+  },
+
+  es: {
+    about: {
+      title: `Acerca de ${brand}`,
+      metaDescription: `${brand} ofrece calculadoras, conversores y herramientas de imagen, PDF y texto gratuitas que se ejecutan en tu navegador, para que tus archivos y datos se queden en tu dispositivo.`,
+      h1: `Acerca de ${brand}`,
+      intro: `${brand} es una colección de herramientas online gratuitas para tareas cotidianas: calcular edades y fechas, convertir unidades, comprimir imágenes, editar y unir PDF, editar documentos de Word y más.`,
+      sections: [
+        {
+          heading: "En qué creemos",
+          paragraphs: [
+            "Una herramienta debe hacer bien un trabajo, cargar rápido en cualquier móvil y no pedir nada a cambio. No hay cuentas, ni marcas de agua, ni límites diarios.",
+            "Siempre que es técnicamente posible, el trabajo se hace dentro de tu navegador. Por eso puedes comprimir una foto o unir un contrato sin subirlo al servidor de otra persona.",
+          ],
+        },
+        {
+          heading: "Cómo se hacen las herramientas",
+          paragraphs: [
+            "Cada herramienta incluye una explicación escrita de cómo funciona, ejemplos resueltos y respuestas a las preguntas habituales, para que puedas comprobar el resultado en lugar de fiarte a ciegas. Las calculadoras usan definiciones exactas de calendario y de unidades en lugar de aproximaciones.",
+            "Si encuentras un error, una unidad que falta o una idea para una herramienta nueva, nos gustará saberlo.",
+          ],
+        },
+        {
+          heading: "Cómo se financia el sitio",
+          paragraphs: [
+            "El sitio es gratuito. En el futuro podríamos mostrar publicidad para cubrir los costes de funcionamiento. Si lo hacemos, los anuncios estarán claramente señalados, nunca aparecerán encima de la herramienta y explicaremos cómo funcionan en las políticas de privacidad y de cookies.",
+          ],
+        },
+        { heading: "Ponte en contacto", paragraphs: [`Escríbenos a ${email}.`] },
+      ],
+    },
+    privacy: {
+      title: "Política de privacidad",
+      metaDescription: `Cómo trata los datos ${brand}: las herramientas se ejecutan en tu navegador, los archivos no se suben y recogemos la menor información posible.`,
+      h1: "Política de privacidad",
+      intro: `Última actualización: ${siteConfig.legalUpdated}. Esta política explica qué información trata ${brand} cuando usas el sitio web y las herramientas que contiene.`,
+      sections: [
+        {
+          heading: "La versión corta",
+          paragraphs: [
+            "No te pedimos que crees una cuenta. El texto, los números, las imágenes y los archivos PDF o Word que usas en una herramienta los procesa tu propio navegador y no se suben a nuestros servidores.",
+          ],
+        },
+        {
+          heading: "Información que tratan las herramientas",
+          paragraphs: [
+            "Los archivos y valores que introduces se quedan en tu dispositivo. No podemos verlos, guardarlos ni recuperarlos. Al cerrar la pestaña se descartan. Algunas herramientas cargan su código bajo demanda desde nuestros propios servidores, lo que no equivale a enviarnos tus datos. La herramienta de reconocimiento de texto (Imagen a texto) también descarga su motor y los datos de idioma desde una red de distribución pública (jsDelivr) la primera vez que la usas; tu imagen no se envía allí, solo se descargan los archivos del motor.",
+          ],
+        },
+        {
+          heading: "Información que se recoge automáticamente",
+          paragraphs: [
+            "Como cualquier sitio web, nuestro proveedor de alojamiento recibe información técnica cuando se solicita una página: dirección IP, tipo de navegador, dirección solicitada y hora. Se guarda en registros del servidor por motivos de seguridad y fiabilidad y se elimina pasado un tiempo limitado.",
+          ],
+        },
+        {
+          heading: "Analítica y publicidad",
+          paragraphs: [
+            "Si activamos Google Analytics o Google AdSense, esos servicios pueden instalar cookies o usar tecnologías similares para medir el tráfico y mostrar anuncios. Cuando la ley lo exija, te pediremos antes tu consentimiento y podrás cambiar tu elección. Consulta la política de cookies para más detalles.",
+            "Google explica cómo usa los datos de los sitios que utilizan sus servicios en policies.google.com/technologies/partner-sites.",
+          ],
+        },
+        {
+          heading: "Tus derechos",
+          paragraphs: [
+            "Según dónde vivas (por ejemplo, con el RGPD, el RGPD del Reino Unido o la CCPA) puedes tener derecho a acceder, rectificar o suprimir los datos personales que tengamos sobre ti, a oponerte al tratamiento y a presentar una reclamación ante tu autoridad de protección de datos. Como guardamos casi ningún dato personal, las solicitudes suelen ser sencillas: escríbenos y te responderemos.",
+          ],
+        },
+        {
+          heading: "Menores",
+          paragraphs: ["El sitio no está dirigido a menores de 13 años y no recogemos a sabiendas sus datos personales."],
+        },
+        {
+          heading: "Cambios y contacto",
+          paragraphs: [`Actualizaremos esta página cuando cambien nuestras prácticas y mostraremos la fecha arriba. Las preguntas sobre privacidad pueden enviarse a ${email}.`],
+        },
+      ],
+    },
+    terms: {
+      title: "Condiciones de uso",
+      metaDescription: `Las condiciones que se aplican al usar ${brand}: uso aceptable, exactitud de los resultados, propiedad intelectual y límites de responsabilidad.`,
+      h1: "Condiciones de uso",
+      intro: `Última actualización: ${siteConfig.legalUpdated}. Al usar ${brand} aceptas estas condiciones. Si no estás de acuerdo, por favor no uses el sitio web.`,
+      sections: [
+        {
+          heading: "Uso del sitio",
+          paragraphs: [
+            "Puedes usar las herramientas con fines personales y comerciales. Te comprometes a no hacer un mal uso del sitio: por ejemplo, intentando interrumpirlo, extrayendo su contenido a un ritmo que afecte a otros visitantes o usándolo para procesar material que no tienes derecho a usar.",
+          ],
+        },
+        {
+          heading: "Exactitud de los resultados",
+          paragraphs: [
+            "Trabajamos para que las herramientas sean exactas, pero los resultados se ofrecen solo a título informativo. Comprueba los resultados importantes, como fechas de plazos legales, medidas para una obra o importes para decisiones financieras, antes de basarte en ellos. Las herramientas no constituyen asesoramiento profesional jurídico, financiero ni médico.",
+          ],
+        },
+        {
+          heading: "Tu contenido",
+          paragraphs: [
+            "Conservas todos los derechos sobre los archivos y el texto que procesas. Se tratan en tu navegador y no los recibimos ni reclamamos derecho alguno sobre ellos. Eres responsable de tener derecho a usarlos.",
+          ],
+        },
+        {
+          heading: "Propiedad intelectual",
+          paragraphs: [`El sitio web, su diseño, textos y código pertenecen al responsable de ${brand} o a sus licenciantes. Puedes enlazar a cualquier página. Por favor, no copies el contenido del sitio para republicarlo en otro lugar.`],
+        },
+        {
+          heading: "Sin garantía y limitación de responsabilidad",
+          paragraphs: [
+            "El sitio web y las herramientas se ofrecen «tal cual» y «según disponibilidad», sin garantías de ningún tipo. En la medida en que la ley lo permita, no somos responsables de ninguna pérdida o daño derivados del uso o de la imposibilidad de usar el sitio. Nada de lo dispuesto en estas condiciones limita una responsabilidad que no pueda limitarse por ley.",
+          ],
+        },
+        {
+          heading: "Cambios y contacto",
+          paragraphs: [`Podemos actualizar estas condiciones; la fecha de arriba indica la versión más reciente. Las preguntas pueden enviarse a ${email}.`],
+        },
+      ],
+    },
+    cookies: {
+      title: "Política de cookies",
+      metaDescription: `Qué cookies y tecnologías similares usa ${brand} hoy, cuáles opcionales podrían añadirse más adelante y cómo puedes controlarlas.`,
+      h1: "Política de cookies",
+      intro: `Última actualización: ${siteConfig.legalUpdated}. Esta página explica cómo usa ${brand} las cookies y tecnologías similares.`,
+      sections: [
+        {
+          heading: "¿Qué son las cookies?",
+          paragraphs: ["Las cookies son pequeños archivos de texto que un sitio web guarda en tu dispositivo. Tecnologías similares, como el almacenamiento local, funcionan de forma parecida."],
+        },
+        {
+          heading: "Qué usamos hoy",
+          paragraphs: [
+            "El sitio web no instala cookies propias ni usa el almacenamiento local para rastrearte. Las herramientas conservan lo que introduces solo en la memoria de la pestaña abierta.",
+          ],
+        },
+        {
+          heading: "Cookies opcionales que podríamos añadir",
+          paragraphs: [
+            "Si activamos Google Analytics, usará cookies para medir cuánta gente usa el sitio y qué páginas son populares. Si activamos Google AdSense, Google y sus socios pueden usar cookies para mostrar y medir anuncios, que pueden incluir anuncios personalizados. Estas cookies opcionales no se instalan hasta que el servicio correspondiente se active y, cuando la ley lo exija, hasta que des tu consentimiento.",
+          ],
+        },
+        {
+          heading: "Cómo controlar las cookies",
+          paragraphs: [
+            "Puedes bloquear o eliminar las cookies en la configuración de tu navegador. Bloquearlas no impide que las herramientas funcionen. Google también te permite gestionar la personalización de anuncios en adssettings.google.com.",
+          ],
+        },
+        { heading: "Contacto", paragraphs: [`Las preguntas sobre esta política pueden enviarse a ${email}.`] },
+      ],
+    },
+    contact: {
+      title: "Contacto",
+      metaDescription: `Contacta con ${brand}: informa de un error, sugiere una herramienta nueva, haz una pregunta sobre privacidad o cuéntanos cómo podemos mejorar.`,
+      h1: "Contacta con nosotros",
+      intro: `Leemos todos los mensajes. La forma más rápida de escribirnos es por correo electrónico: ${email}.`,
+      sections: [
+        {
+          heading: "Sobre qué puedes escribirnos",
+          paragraphs: [
+            "Informar de un resultado incorrecto o de una herramienta que no funciona: dinos qué herramienta, qué introdujiste y qué esperabas. Sugerir una herramienta nueva o una unidad que falta. Hacer una pregunta legal o de privacidad. O contarnos qué haría una herramienta más fácil de usar.",
+          ],
+        },
+        {
+          heading: "Conviene saber",
+          paragraphs: [
+            "Solemos responder en unos días laborables. Como los archivos se procesan en tu navegador y nunca se suben, no podemos recuperar ni abrir un archivo por ti, ni ver lo que has escrito en una herramienta. Por favor, no envíes documentos sensibles por correo.",
           ],
         },
       ],

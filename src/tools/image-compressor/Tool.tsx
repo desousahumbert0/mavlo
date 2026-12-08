@@ -1,5 +1,6 @@
 "use client";
 
+import { useTr } from "@/i18n/tr";
 import { useEffect, useMemo, useState } from "react";
 import FileDrop from "@/components/ui/FileDrop";
 import { downloadBlob, bytesToBlob } from "@/lib/download";
@@ -31,6 +32,7 @@ const MAX_SIDES = [
 ];
 
 export default function ImageCompressor() {
+  const tr = useTr();
   const [files, setFiles] = useState<File[]>([]);
   const [quality, setQuality] = useState(80);
   const [format, setFormat] = useState<Format>("auto");
@@ -55,7 +57,7 @@ export default function ImageCompressor() {
           const r = await reencodeImage(file, { mime, quality: quality / 100, maxSide: maxSide || null });
           const keepOriginal = r.blob.size >= file.size && !r.resized && mime === file.type;
           item = keepOriginal
-            ? { name: file.name, original: file.size, status: "done", blob: file, outName: file.name, size: file.size, dims: `${r.width} × ${r.height}`, note: "Already well optimised, so the original is kept." }
+            ? { name: file.name, original: file.size, status: "done", blob: file, outName: file.name, size: file.size, dims: `${r.width} × ${r.height}`, note: tr("Already well optimised, so the original is kept.") }
             : {
                 name: file.name,
                 original: file.size,
@@ -64,10 +66,10 @@ export default function ImageCompressor() {
                 outName: `${fileBaseName(file.name)}-compressed.${extensionFor(mime)}`,
                 size: r.blob.size,
                 dims: `${r.width} × ${r.height}`,
-                note: r.blob.size >= file.size ? "Larger than the original. Try a lower quality or a smaller size." : undefined,
+                note: r.blob.size >= file.size ? tr("Larger than the original. Try a lower quality or a smaller size.") : undefined,
               };
         } catch (e) {
-          item = { name: file.name, original: file.size, status: "error", error: e instanceof Error ? e.message : "This image could not be read." };
+          item = { name: file.name, original: file.size, status: "error", error: e instanceof Error ? e.message : tr("This image could not be read.") };
         }
         if (cancelled) return;
         setItems((prev) => prev.map((x, j) => (j === i ? item : x)));
@@ -77,7 +79,7 @@ export default function ImageCompressor() {
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [files, quality, format, maxSide]);
+  }, [files, quality, format, maxSide, tr]);
 
   const totals = useMemo(() => {
     const done = items.filter((i) => i.status === "done" && i.size !== undefined);
@@ -101,38 +103,38 @@ export default function ImageCompressor() {
 
   return (
     <div className="space-y-5">
-      <FileDrop accept="image/jpeg,image/png,image/webp" onFiles={addFiles} title="Drop images here" hint="JPG, PNG or WebP. Processed on your device." buttonLabel="Choose images" />
+      <FileDrop accept="image/jpeg,image/png,image/webp" onFiles={addFiles} title={tr("Drop images here")} hint={tr("JPG, PNG or WebP. Processed on your device.")} buttonLabel={tr("Choose images")} />
       {rejected.length > 0 && (
         <p className="alert-error" role="alert">
-          Skipped (unsupported type): {rejected.join(", ")}. Use JPG, PNG or WebP. For iPhone HEIC photos use the HEIC to JPG tool first.
+          {tr("Skipped (unsupported type):")} {rejected.join(", ")}. Use JPG, PNG or WebP. For iPhone HEIC photos use the HEIC to JPG tool first.
         </p>
       )}
 
       <div className="grid gap-4 sm:grid-cols-3">
         <div>
           <label className="label" htmlFor="ic-quality">
-            Quality: {quality}%
+            {tr("Quality:")} {quality}%
           </label>
           <input id="ic-quality" type="range" min={10} max={100} step={5} value={quality} onChange={(e) => setQuality(Number(e.target.value))} className="w-full accent-[rgb(var(--brand))]" />
         </div>
         <div>
           <label className="label" htmlFor="ic-format">
-            Output format
+            {tr("Output format")}
           </label>
           <select id="ic-format" className="input" value={format} onChange={(e) => setFormat(e.target.value as Format)}>
-            <option value="auto">Keep original format</option>
-            <option value="image/webp">WebP (smallest)</option>
-            <option value="image/jpeg">JPEG</option>
+            <option value="auto">{tr("Keep original format")}</option>
+            <option value="image/webp">{tr("WebP (smallest)")}</option>
+            <option value="image/jpeg">{tr("JPEG")}</option>
           </select>
         </div>
         <div>
           <label className="label" htmlFor="ic-max">
-            Longest side
+            {tr("Longest side")}
           </label>
           <select id="ic-max" className="input" value={maxSide} onChange={(e) => setMaxSide(Number(e.target.value))}>
             {MAX_SIDES.map((m) => (
               <option key={m.value} value={m.value}>
-                {m.label}
+                {tr(m.label)}
               </option>
             ))}
           </select>
@@ -146,18 +148,18 @@ export default function ImageCompressor() {
               <li key={`${item.name}-${i}`} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
                 <div className="min-w-0">
                   <p className="truncate font-medium">{item.name}</p>
-                  {item.status === "working" && <p className="text-sm text-muted">Compressing… (original {formatBytes(item.original)})</p>}
-                  {item.status === "error" && <p className="text-sm text-danger">{item.error}</p>}
+                  {item.status === "working" && <p className="text-sm text-muted">{tr("Compressing… (original")} {formatBytes(item.original)})</p>}
+                  {item.status === "error" && <p className="text-sm text-danger">{tr(item.error)}</p>}
                   {item.status === "done" && item.size !== undefined && (
                     <p className="text-sm text-muted">
-                      {formatBytes(item.original)} → <span className="font-semibold text-fg">{formatBytes(item.size)}</span> ({item.original > 0 ? Math.round(((item.original - item.size) / item.original) * 100) : 0}% smaller) · {item.dims}
-                      {item.note ? ` · ${item.note}` : ""}
+                      {formatBytes(item.original)} → <span className="font-semibold text-fg">{formatBytes(item.size)}</span> ({item.original > 0 ? Math.round(((item.original - item.size) / item.original) * 100) : 0}{tr("% smaller) ·")} {item.dims}
+                      {item.note ? ` · ${tr(item.note)}` : ""}
                     </p>
                   )}
                 </div>
                 {item.status === "done" && item.blob && item.outName && (
                   <button type="button" className="btn btn-sm" onClick={() => downloadBlob(item.blob as Blob, item.outName as string)}>
-                    Download
+                    {tr("Download")}
                   </button>
                 )}
               </li>
@@ -167,16 +169,16 @@ export default function ImageCompressor() {
             <p className="text-sm text-muted">
               {totals.count > 0 && (
                 <>
-                  Total: {formatBytes(totals.before)} → <span className="font-semibold text-fg">{formatBytes(totals.after)}</span> ({totals.pct}% saved)
+                  {tr("Total:")} {formatBytes(totals.before)} → <span className="font-semibold text-fg">{formatBytes(totals.after)}</span> ({totals.pct}{tr("% saved)")}
                 </>
               )}
             </p>
             <div className="flex gap-2">
               <button type="button" className="btn" onClick={() => setFiles([])}>
-                Clear all
+                {tr("Clear all")}
               </button>
               <button type="button" className="btn btn-primary" disabled={totals.count === 0} onClick={downloadAll}>
-                Download all (ZIP)
+                {tr("Download all (ZIP)")}
               </button>
             </div>
           </div>

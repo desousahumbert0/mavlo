@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, useMemo, useState, type KeyboardEvent } from "react";
 import { searchEntries, type SearchEntry } from "@/lib/search";
+import { Icon } from "./Icons";
 
 type Props = {
   entries: SearchEntry[];
@@ -41,7 +42,7 @@ export default function SearchBox({ entries, label, placeholder, noResults, size
 
   return (
     <div
-      className="relative w-full"
+      className={`search ${size === "lg" ? "search--lg" : ""}`}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false);
       }}
@@ -49,6 +50,7 @@ export default function SearchBox({ entries, label, placeholder, noResults, size
       <label htmlFor={`${listId}-input`} className="sr-only">
         {label}
       </label>
+      <Icon name="search" size={size === "lg" ? 22 : 18} className="search__icon" />
       <input
         id={`${listId}-input`}
         type="search"
@@ -68,11 +70,11 @@ export default function SearchBox({ entries, label, placeholder, noResults, size
         }}
         onFocus={() => setOpen(true)}
         onKeyDown={onKeyDown}
-        className={`input ${size === "lg" ? "min-h-[56px] rounded-xl px-4 text-lg" : "min-h-[44px]"}`}
+        className="search__input"
       />
       {showList && (
-        <ul id={listId} role="listbox" aria-label={label} className="absolute left-0 right-0 top-full z-40 mt-2 overflow-hidden rounded-xl border border-line bg-surface shadow-lg">
-          {results.length === 0 && <li className="px-4 py-3 text-sm text-muted">{noResults}</li>}
+        <ul id={listId} role="listbox" aria-label={label} className="search__list">
+          {results.length === 0 && <li className="search__empty">{noResults}</li>}
           {results.map((r, i) => (
             <li key={r.id} role="presentation">
               <Link
@@ -86,10 +88,13 @@ export default function SearchBox({ entries, label, placeholder, noResults, size
                   setOpen(false);
                   setQuery("");
                 }}
-                className={`flex items-baseline justify-between gap-3 px-4 py-2.5 ${i === active ? "bg-brand/10" : ""}`}
+                className="search__item"
               >
-                <span className="font-medium">{r.title}</span>
-                <span className="shrink-0 text-xs text-muted">{r.subtitle}</span>
+                <span className="search__glyph" aria-hidden="true">
+                  {r.glyph}
+                </span>
+                <span className="search__title">{r.title}</span>
+                <span className="search__sub">{r.subtitle}</span>
               </Link>
             </li>
           ))}

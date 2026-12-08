@@ -18,7 +18,7 @@ export const tool: ToolModule = {
       },
     },
     keywords: ["heic", "heif", "iphone", "convert", "jpg", "jpeg", "png", "photo", "apple", "heic to jpg", "heic to jpeg", "heic to png", "image converter", "ios"],
-    related: ["image-compressor", "merge-pdf", "qr-code-generator"],
+    related: ["image-converter", "image-compressor", "jpg-to-pdf"],
     flags: { new: true, recommended: true },
     updated: "2026-10-05",
   },

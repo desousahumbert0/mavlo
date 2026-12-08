@@ -18,7 +18,7 @@ export const tool: ToolModule = {
       },
     },
     keywords: ["word count", "character count", "characters", "letter counter", "count words", "reading time", "sentence counter", "paragraph counter", "text length", "keyword density", "twitter limit", "meta description length"],
-    related: ["percentage-calculator", "qr-code-generator"],
+    related: ["docx-editor", "case-converter", "qr-code-generator"],
     flags: { popular: true, recommended: true },
     updated: "2026-10-05",
   },

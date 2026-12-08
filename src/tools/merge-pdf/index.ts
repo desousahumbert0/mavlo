@@ -18,7 +18,7 @@ export const tool: ToolModule = {
       },
     },
     keywords: ["pdf", "merge", "combine", "join", "append", "concatenate", "merge pdf", "combine pdf", "pdf merger", "documents", "files"],
-    related: ["image-compressor", "heic-to-jpg", "word-counter"],
+    related: ["split-pdf", "pdf-compressor", "jpg-to-pdf", "pdf-editor"],
     flags: { new: true, popular: true, recommended: true },
     updated: "2026-10-05",
   },

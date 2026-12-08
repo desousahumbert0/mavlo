@@ -1,6 +1,6 @@
 import type { ByLocale, Locale } from "@/i18n/config";
 
-export type CategoryId = "calculators" | "converters" | "image-tools" | "pdf-tools" | "text-tools" | "generators";
+export type CategoryId = "calculators" | "converters" | "image-tools" | "pdf-tools" | "text-tools" | "generators" | "audio-video" | "developer-tools";
 
 export type CategoryTexts = {
   slug: string;
@@ -48,6 +48,29 @@ export const categories: CategoryConfig[] = [
           },
         ],
       },
+      es: {
+        slug: "calculadoras",
+        name: "Calculadoras",
+        title: "Calculadoras online gratis: porcentajes, edad y fechas",
+        metaDescription:
+          "Calculadoras online gratuitas para el día a día: porcentajes, edad exacta y diferencia entre fechas. Resultados al instante, fórmulas claras y ejemplos, todo en tu navegador.",
+        h1: "Calculadoras online",
+        blurb: "Porcentajes, edades y fechas",
+        intro: [
+          "Estas calculadoras resuelven los pequeños cálculos que surgen a diario: cuánto es el 15 % de una cuenta, qué edad tiene alguien hoy o cuántos días faltan para una fecha límite. Cada una muestra el resultado al instante y explica la fórmula, para que puedas comprobar la lógica en lugar de fiarte a ciegas.",
+          "Todo se calcula en tu dispositivo. Nada de lo que escribes se envía a ningún sitio y no necesitas cuenta.",
+        ],
+        faqs: [
+          {
+            q: "¿Los resultados son exactos?",
+            a: "Sí. Las calculadoras usan aritmética de calendario exacta y matemáticas estándar de coma flotante, y solo redondean para que el resultado sea legible. La página de cada herramienta explica su fórmula para que puedas verificarla a mano.",
+          },
+          {
+            q: "¿Guardáis lo que escribo?",
+            a: "No. Los cálculos se hacen en tu navegador y los valores que escribes nunca salen de tu dispositivo.",
+          },
+        ],
+      },
     },
   },
   {
@@ -74,6 +97,29 @@ export const categories: CategoryConfig[] = [
           {
             q: "Why do some results show many digits?",
             a: "Results are shown with up to 10 significant digits so that small differences are not lost. Round the number to the precision you need.",
+          },
+        ],
+      },
+      es: {
+        slug: "conversores",
+        name: "Conversores",
+        title: "Conversores de unidades gratis: longitud, peso y más",
+        metaDescription:
+          "Conversores de unidades online gratuitos para longitud y peso, con todas las unidades métricas e imperiales habituales, factores de conversión exactos y una tabla completa.",
+        h1: "Conversores de unidades",
+        blurb: "Unidades de longitud y peso",
+        intro: [
+          "Los conversores de unidades pasan una medida de un sistema a otro: centímetros a pulgadas, kilogramos a libras, millas a kilómetros. Los de aquí usan factores de conversión exactos definidos internacionalmente y muestran el mismo valor en todas las demás unidades para que elijas la que necesitas.",
+          "Los resultados se actualizan mientras escribes y funcionan sin conexión una vez cargada la página.",
+        ],
+        faqs: [
+          {
+            q: "¿Qué factores de conversión usáis?",
+            a: "Las definiciones exactas: por ejemplo, 1 pulgada son 25,4 mm, 1 libra son 0,45359237 kg y 1 milla internacional son 1609,344 m. Son definiciones legales, no aproximaciones redondeadas.",
+          },
+          {
+            q: "¿Por qué algunos resultados tienen tantos decimales?",
+            a: "Los resultados se muestran con hasta 10 cifras significativas para no perder diferencias pequeñas. Redondea el número a la precisión que necesites.",
           },
         ],
       },
@@ -106,6 +152,29 @@ export const categories: CategoryConfig[] = [
           },
         ],
       },
+      es: {
+        slug: "herramientas-de-imagen",
+        name: "Herramientas de imagen",
+        title: "Herramientas de imagen gratis: comprime y convierte fotos",
+        metaDescription:
+          "Comprime imágenes y convierte fotos HEIC a JPG gratis. Todo se ejecuta en tu navegador, así que tus imágenes nunca se suben a un servidor.",
+        h1: "Herramientas de imagen",
+        blurb: "Comprime y convierte fotos",
+        intro: [
+          "Las fotos suelen pesar más de lo necesario y no todas las aplicaciones abren todos los formatos. Estas herramientas reducen imágenes para la web o el correo y convierten las fotos HEIC del iPhone a archivos JPG compatibles con casi todo.",
+          "A diferencia de la mayoría de servicios de imagen en línea, no se sube nada: tu propio navegador procesa las imágenes, lo que es más rápido y más privado.",
+        ],
+        faqs: [
+          {
+            q: "¿Mis imágenes se suben a algún sitio?",
+            a: "No. Las imágenes se decodifican, redimensionan y vuelven a codificar en tu navegador. Al cerrar la pestaña se descartan.",
+          },
+          {
+            q: "¿Hay un límite de tamaño de archivo?",
+            a: "Esta web no impone ningún límite. El límite práctico es la memoria de tu dispositivo: fotos muy grandes o muchos archivos a la vez pueden ir lentos en móviles antiguos, así que procesa los lotes grandes en grupos más pequeños.",
+          },
+        ],
+      },
     },
   },
   {
@@ -132,6 +201,29 @@ export const categories: CategoryConfig[] = [
           {
             q: "Can you open password-protected PDFs?",
             a: "Not at the moment. Remove the password in the app that created the file, then add it again.",
+          },
+        ],
+      },
+      es: {
+        slug: "herramientas-pdf",
+        name: "Herramientas PDF",
+        title: "Herramientas PDF gratis que funcionan en tu navegador",
+        metaDescription:
+          "Edita y une archivos PDF gratis sin subirlos. Herramientas PDF que se ejecutan por completo en tu navegador, sin registro y sin marca de agua.",
+        h1: "Herramientas PDF",
+        blurb: "Edita, une y organiza PDF",
+        intro: [
+          "Los PDF suelen contener contratos, facturas o documentos personales, justo el tipo de archivo que conviene pensarse dos veces antes de subir al servidor de un desconocido. Las herramientas PDF de aquí funcionan en tu dispositivo, así que los documentos nunca salen de él.",
+          "Puedes editar un PDF, rellenar formularios, unir varios archivos en uno, reordenar páginas y descargar el resultado al instante, sin marca de agua.",
+        ],
+        faqs: [
+          {
+            q: "¿Es seguro usar estas herramientas con documentos privados?",
+            a: "Tu navegador lee y procesa los archivos, que no se envían a ningún servidor. Al cerrar la pestaña desaparecen de la memoria.",
+          },
+          {
+            q: "¿Podéis abrir PDF protegidos con contraseña?",
+            a: "Por ahora no. Quita la contraseña en la aplicación que creó el archivo y vuelve a añadirlo.",
           },
         ],
       },
@@ -164,6 +256,29 @@ export const categories: CategoryConfig[] = [
           },
         ],
       },
+      es: {
+        slug: "herramientas-de-texto",
+        name: "Herramientas de texto",
+        title: "Herramientas de texto gratis: editor de Word y más",
+        metaDescription:
+          "Herramientas de texto gratuitas: edita documentos de Word (.docx), cuenta palabras y revisa el tiempo de lectura. Privadas e instantáneas, en tu navegador.",
+        h1: "Herramientas de texto",
+        blurb: "Edita y analiza texto",
+        intro: [
+          "Las herramientas de texto te ayudan a medir y dar forma a lo que escribes: editar un documento de Word, saber cuánto mide un ensayo, si una meta descripción cabe o qué palabras repites demasiado. Funcionan mientras escribes, así que puedes editar y volver a comprobar en el mismo sitio.",
+          "Tu texto se queda en el navegador. No se guarda ni se envía nada, lo que hace que estas herramientas sean seguras para borradores y documentos confidenciales.",
+        ],
+        faqs: [
+          {
+            q: "¿Mi texto se guarda?",
+            a: "No. El texto que pegas solo existe en la pestaña de tu navegador y desaparece al cerrarla.",
+          },
+          {
+            q: "¿Las herramientas funcionan con otros idiomas además del inglés?",
+            a: "Sí. El recuento admite caracteres con acentos, emojis e idiomas que se escriben sin espacios, como el chino o el japonés, usando la segmentación de texto del propio navegador.",
+          },
+        ],
+      },
     },
   },
   {
@@ -190,6 +305,141 @@ export const categories: CategoryConfig[] = [
           {
             q: "Can I use the results commercially?",
             a: "Yes. What you generate is yours to use, including on printed materials.",
+          },
+        ],
+      },
+      es: {
+        slug: "generadores",
+        name: "Generadores",
+        title: "Generadores gratis: códigos QR y más",
+        metaDescription:
+          "Generadores online gratuitos que funcionan en tu navegador. Crea códigos QR para enlaces, Wi-Fi, contactos y más, y descárgalos en PNG o SVG.",
+        h1: "Generadores",
+        blurb: "Códigos QR y más",
+        intro: [
+          "Los generadores crean algo nuevo a partir de unos pocos datos: un código QR para un enlace, una red Wi-Fi o una tarjeta de contacto. Los resultados se producen en tu dispositivo y se pueden descargar en formatos listos para imprimir.",
+          "Como no se envía nada a un servidor, los datos que codificas, por ejemplo la contraseña de una red Wi-Fi, nunca se comparten con nosotros.",
+        ],
+        faqs: [
+          {
+            q: "¿Los códigos generados caducan?",
+            a: "No. Los códigos QR de aquí son estáticos: los datos están guardados en la propia imagen, así que funcionan siempre y no dependen de esta web.",
+          },
+          {
+            q: "¿Puedo usar los resultados con fines comerciales?",
+            a: "Sí. Lo que generas es tuyo, también en materiales impresos.",
+          },
+        ],
+      },
+    },
+  },
+  {
+    id: "audio-video",
+    order: 7,
+    texts: {
+      en: {
+        slug: "audio-video",
+        name: "Audio & Video",
+        title: "Free Online Audio & Video Tools: Trim, Convert, Make GIFs",
+        metaDescription:
+          "Free audio and video tools that run in your browser: trim audio, extract the sound from a video as MP3 and turn a clip into an animated GIF. Nothing is uploaded.",
+        h1: "Audio and video tools",
+        blurb: "Trim audio, make GIFs, extract sound",
+        intro: [
+          "These tools handle the small jobs people do with sound and video: cutting a section out of a recording, pulling the audio track out of a video, or turning a short clip into an animated GIF. They use the audio and video decoders already built into your browser.",
+          "Your files are processed on your device and are never uploaded. That keeps private recordings private, but it also means the work depends on your browser and your device: which formats open is up to the browser, and long or very large files take time and memory.",
+        ],
+        faqs: [
+          {
+            q: "Are my audio and video files uploaded?",
+            a: "No. They are decoded, edited and saved in your browser, so they never reach our servers.",
+          },
+          {
+            q: "Why can my browser not open some files?",
+            a: "The browser does the decoding, so it can open only the formats it supports. MP3, WAV, OGG and WebM audio work widely, and MP4 with H.264 and AAC works in most current browsers. If a file cannot be read, the tool says so.",
+          },
+          {
+            q: "Is there a size limit for large files?",
+            a: "The files are held in memory while they are processed, so each tool declines files that are too large for a browser. Very long recordings and videos can be slow on a phone.",
+          },
+        ],
+      },
+      es: {
+        slug: "audio-y-video",
+        name: "Audio y vídeo",
+        title: "Herramientas de audio y vídeo gratis: recorta, convierte, crea GIF",
+        metaDescription:
+          "Herramientas gratuitas de audio y vídeo en tu navegador: recorta audio, extrae el sonido de un vídeo como MP3 y convierte un clip en un GIF animado. No se sube nada.",
+        h1: "Herramientas de audio y vídeo",
+        blurb: "Recorta audio, crea GIF, extrae sonido",
+        intro: [
+          "Estas herramientas resuelven los trabajos pequeños con sonido y vídeo: cortar un fragmento de una grabación, sacar la pista de audio de un vídeo o convertir un clip corto en un GIF animado. Usan los decodificadores de audio y vídeo que ya trae tu navegador.",
+          "Tus archivos se procesan en tu dispositivo y nunca se suben. Eso mantiene privadas las grabaciones, pero también significa que el resultado depende de tu navegador y tu dispositivo: los formatos que se abren los decide el navegador, y los archivos largos o muy grandes tardan y consumen memoria.",
+        ],
+        faqs: [
+          {
+            q: "¿Se suben mis archivos de audio y vídeo?",
+            a: "No. Se decodifican, editan y guardan en tu navegador, así que nunca llegan a nuestros servidores.",
+          },
+          {
+            q: "¿Por qué mi navegador no abre algunos archivos?",
+            a: "La decodificación la hace el navegador, así que solo abre los formatos que admite. MP3, WAV, OGG y audio WebM funcionan en casi todos, y MP4 con H.264 y AAC en la mayoría de navegadores actuales. Si un archivo no se puede leer, la herramienta te lo dice.",
+          },
+          {
+            q: "¿Hay límite de tamaño?",
+            a: "Los archivos se mantienen en memoria mientras se procesan, así que cada herramienta rechaza los que son demasiado grandes para un navegador. Las grabaciones y vídeos muy largos pueden ir lentos en un móvil.",
+          },
+        ],
+      },
+    },
+  },
+  {
+    id: "developer-tools",
+    order: 8,
+    texts: {
+      en: {
+        slug: "developer-tools",
+        name: "Developer Tools",
+        title: "Free Online Developer Tools: JSON Formatter & Base64",
+        metaDescription:
+          "Free developer tools that run in your browser: format and validate JSON with clear errors, and encode or decode Base64 without breaking Unicode. Your data stays local.",
+        h1: "Developer tools",
+        blurb: "JSON and Base64",
+        intro: [
+          "Developers deal every day with small chunks of data that need checking or converting: an API response that arrives on one line, a token that is stored as Base64, a configuration file with a missing comma. These tools do those jobs in one click and explain what they find.",
+          "Everything runs in your browser. The text you paste, which can include API responses and secrets, is never sent to a server or stored.",
+        ],
+        faqs: [
+          {
+            q: "Is the data I paste kept or sent anywhere?",
+            a: "No. The text is processed in your browser and disappears when you close or refresh the page.",
+          },
+          {
+            q: "Do the tools follow the standards?",
+            a: "The JSON tool uses a strict parser that follows the JSON standard, and the Base64 tool follows the standard and URL-safe alphabets and treats text as UTF-8.",
+          },
+        ],
+      },
+      es: {
+        slug: "herramientas-para-desarrolladores",
+        name: "Herramientas para desarrolladores",
+        title: "Herramientas para desarrolladores gratis: JSON y Base64",
+        metaDescription:
+          "Herramientas gratuitas para desarrolladores en tu navegador: formatea y valida JSON con errores claros y codifica o decodifica Base64 sin romper Unicode. Tus datos no salen de tu equipo.",
+        h1: "Herramientas para desarrolladores",
+        blurb: "JSON y Base64",
+        intro: [
+          "Los desarrolladores manejan a diario pequeños trozos de datos que hay que revisar o convertir: una respuesta de una API que llega en una sola línea, un token guardado en Base64, un archivo de configuración al que le falta una coma. Estas herramientas lo resuelven con un clic y explican lo que encuentran.",
+          "Todo se ejecuta en tu navegador. El texto que pegas, que puede incluir respuestas de API y secretos, nunca se envía a un servidor ni se guarda.",
+        ],
+        faqs: [
+          {
+            q: "¿Se guarda o se envía a algún sitio lo que pego?",
+            a: "No. El texto se procesa en tu navegador y desaparece al cerrar o recargar la página.",
+          },
+          {
+            q: "¿Las herramientas siguen los estándares?",
+            a: "La herramienta de JSON usa un analizador estricto que sigue el estándar JSON, y la de Base64 sigue los alfabetos estándar y URL-safe y trata el texto como UTF-8.",
           },
         ],
       },

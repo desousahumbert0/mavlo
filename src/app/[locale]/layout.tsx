@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import Script from "next/script";
+import { Inter } from "next/font/google";
 import "../globals.css";
 import Analytics from "@/components/Analytics";
 import SiteFooter from "@/components/SiteFooter";
@@ -8,6 +8,11 @@ import SiteHeader from "@/components/SiteHeader";
 import { siteConfig } from "@/config/site";
 import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
+
+const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-sans", display: "swap" });
+
+// Runs before the first paint so the saved light/dark choice never flashes.
+const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("mavlo-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
 
 export const dynamicParams = false;
 
@@ -19,8 +24,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f7f7" },
-    { media: "(prefers-color-scheme: dark)", color: "#0c1213" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f8fb" },
+    { media: "(prefers-color-scheme: dark)", color: "#080d12" },
   ],
 };
 
@@ -38,20 +43,11 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   if (!isLocale(locale)) notFound();
   const dict = await getDictionary(locale);
   return (
-    <html lang={locale}>
+    <html lang={locale} className={inter.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="flex min-h-screen flex-col">
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-KXTN8KD49J"
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-KXTN8KD49J');
-          `}
-        </Script>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-brand-fg">
           {dict.nav.skip}
         </a>
