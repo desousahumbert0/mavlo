@@ -5,8 +5,8 @@
  * and the slot ids you created in AdSense (see README → "Enable AdSense").
  * Each placement can also be switched off individually below.
  */
-export const ADS_ENABLED = process.env.NEXT_PUBLIC_ADS_ENABLED === "true";
-export const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "";
+export const ADS_ENABLED = process.env.NEXT_PUBLIC_ADS_ENABLED !== "false";
+export const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "ca-pub-1852755157481799";
 
 export type AdSlotId = "below-tool" | "in-content" | "sidebar";
 
