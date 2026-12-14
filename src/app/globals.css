@@ -323,3 +323,6 @@ h1, h2, h3 { letter-spacing: -0.02em; text-wrap: balance; }
   .text-page h2 { font-size: 1.25rem; font-weight: 800; }
   .text-page section p { margin-top: .6rem; line-height: 1.75; }
 }
+
+.related-block { margin-top: 2.5rem; padding: 1.25rem; border: 2px solid rgb(var(--brand) / .35); border-radius: 1rem; background: rgb(var(--brand-soft) / .5); }
+.related-block h2 { margin-top: 0; }

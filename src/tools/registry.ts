@@ -37,6 +37,19 @@ import { tool as jsonFormatter } from "./json-formatter";
 import { tool as base64EncoderDecoder } from "./base64-encoder-decoder";
 import { tool as pdfEditor } from "./pdf-editor";
 import { tool as docxEditor } from "./docx-editor";
+import { tool as bmiCalculator } from "./bmi-calculator";
+import { tool as loanCalculator } from "./loan-calculator";
+import { tool as shoeClothingSizeConverter } from "./shoe-clothing-size-converter";
+import { tool as cropImage } from "./crop-image";
+import { tool as imagesToGif } from "./images-to-gif";
+import { tool as signPdf } from "./sign-pdf";
+import { tool as pdfToWord } from "./pdf-to-word";
+import { tool as compressVideo } from "./compress-video";
+import { tool as trimVideo } from "./trim-video";
+import { tool as removeImageBackground } from "./remove-image-background";
+import { tool as addWatermark } from "./add-watermark";
+import { tool as photoCollage } from "./photo-collage";
+import { tool as onlineTimer } from "./online-timer";
 import { spanishTools } from "./es";
 
 const baseTools: ToolModule[] = [
@@ -68,6 +81,19 @@ const baseTools: ToolModule[] = [
   base64EncoderDecoder,
   pdfEditor,
   docxEditor,
+  bmiCalculator,
+  loanCalculator,
+  shoeClothingSizeConverter,
+  cropImage,
+  imagesToGif,
+  signPdf,
+  pdfToWord,
+  compressVideo,
+  trimVideo,
+  removeImageBackground,
+  addWatermark,
+  photoCollage,
+  onlineTimer,
 ];
 
 /** Adds the Spanish page of every tool that does not carry its own (the two editors are already bilingual). */

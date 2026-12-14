@@ -22,6 +22,7 @@ const en = {
       "Calculators, converters, image and PDF tools. Everything runs on your device, so your files stay private and results appear instantly.",
     categories: "Browse by category",
     popular: "Popular tools",
+    newTools: "New tools",
     new: "New tools",
     recommended: "Recommended",
     quick: "Popular right now",

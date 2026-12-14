@@ -1,3 +1,4 @@
+import { uiEsNew } from "./ui-es-new";
 // Spanish interface texts of the tools, keyed by tool id. The English text is the key (see src/i18n/tr.tsx).
 // Missing keys fall back to English. Generated once and edited by hand afterwards.
 export const uiEs: Record<string, Record<string, string>> = {
@@ -3835,3 +3836,5 @@ export const uiEs: Record<string, Record<string, string>> = {
   "Copy result": "Copiar resultado"
  }
 };
+
+Object.assign(uiEs, uiEsNew);

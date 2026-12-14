@@ -25,6 +25,19 @@ import { es as videoToGif } from "./video-to-gif";
 import { es as audioTrimmer } from "./audio-trimmer";
 import { es as jsonFormatter } from "./json-formatter";
 import { es as base64EncoderDecoder } from "./base64-encoder-decoder";
+import { es as bmiCalculator } from "./bmi-calculator";
+import { es as loanCalculator } from "./loan-calculator";
+import { es as shoeClothingSizeConverter } from "./shoe-clothing-size-converter";
+import { es as cropImage } from "./crop-image";
+import { es as imagesToGif } from "./images-to-gif";
+import { es as signPdf } from "./sign-pdf";
+import { es as pdfToWord } from "./pdf-to-word";
+import { es as compressVideo } from "./compress-video";
+import { es as trimVideo } from "./trim-video";
+import { es as removeImageBackground } from "./remove-image-background";
+import { es as addWatermark } from "./add-watermark";
+import { es as photoCollage } from "./photo-collage";
+import { es as onlineTimer } from "./online-timer";
 
 /** Spanish pages for the tools that do not carry their own Spanish text (the two editors do). Keyed by tool id. */
 export const spanishTools: Record<string, ToolEs> = {
@@ -54,4 +67,17 @@ export const spanishTools: Record<string, ToolEs> = {
   "audio-trimmer": audioTrimmer,
   "json-formatter": jsonFormatter,
   "base64-encoder-decoder": base64EncoderDecoder,
+  "bmi-calculator": bmiCalculator,
+  "loan-calculator": loanCalculator,
+  "shoe-clothing-size-converter": shoeClothingSizeConverter,
+  "crop-image": cropImage,
+  "images-to-gif": imagesToGif,
+  "sign-pdf": signPdf,
+  "pdf-to-word": pdfToWord,
+  "compress-video": compressVideo,
+  "trim-video": trimVideo,
+  "remove-image-background": removeImageBackground,
+  "add-watermark": addWatermark,
+  "photo-collage": photoCollage,
+  "online-timer": onlineTimer,
 };

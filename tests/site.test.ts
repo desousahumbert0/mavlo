@@ -72,8 +72,8 @@ test("hreflang always includes x-default pointing at English", () => {
   assert.deepEqual(Object.keys(languageAlternates({ en: "/en/x" })).sort(), ["en", "x-default"]);
 });
 
-test("ads are disabled by default", () => {
-  assert.equal(ADS_ENABLED, false);
+test("ads are enabled by default", () => {
+  assert.equal(ADS_ENABLED, true);
   for (const slot of ["below-tool", "in-content", "sidebar"] as const) assert.equal(isAdSlotActive(slot), false);
 });
 

@@ -24,6 +24,7 @@ const es: Dictionary = {
       "Editores de PDF y Word, calculadoras, conversores y herramientas de imagen. Todo se ejecuta en tu dispositivo, así que tus archivos siguen siendo privados y los resultados aparecen al instante.",
     categories: "Explora por categoría",
     popular: "Herramientas populares",
+    newTools: "Herramientas nuevas",
     new: "Novedades",
     recommended: "Recomendadas",
     quick: "Lo más usado",

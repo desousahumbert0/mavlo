@@ -159,7 +159,7 @@ export default async function ToolPage({ params }: Props) {
         </section>
 
         {related.length > 0 && (
-          <section aria-labelledby="related">
+          <section aria-labelledby="related" className="related-block">
             <h2 id="related">{dict.tool.related}</h2>
             <div className="grid-cards" style={{ marginTop: "1rem" }}>
               {related.map((r) => (

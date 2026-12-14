@@ -36,6 +36,7 @@ export default async function HomePage({ params }: Props) {
   const dict = await getDictionary(locale);
   const all = toolsForLocale(locale);
   const popular = all.filter((t) => t.config.flags?.popular);
+  const fresh = all.filter((t) => t.config.flags?.new && !t.config.flags?.popular);
   const categories = sortedCategories.filter((c) => toolsInCategory(c.id, locale).length > 0);
   const featureIcons = ["shield", "zap", "gift"];
 
@@ -100,6 +101,21 @@ export default async function HomePage({ params }: Props) {
                 <div className="popular">
                   {popular.slice(0, 6).map((t) => (
                     <ToolCard key={t.config.id} tool={t} locale={locale} newLabel={dict.tool.newBadge} feature />
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {fresh.length > 0 && (
+              <section className="section" style={{ paddingBottom: 0 }} aria-labelledby="home-new">
+                <div className="section__head">
+                  <h2 id="home-new" className="section__title">
+                    {dict.home.newTools}
+                  </h2>
+                </div>
+                <div className="grid-cards grid-cards--wide">
+                  {fresh.slice(0, 8).map((t) => (
+                    <ToolCard key={t.config.id} tool={t} locale={locale} newLabel={dict.tool.newBadge} />
                   ))}
                 </div>
               </section>

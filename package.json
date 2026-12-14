@@ -19,6 +19,9 @@
   },
   "dependencies": {
     "@breezystack/lamejs": ">=1.0.0",
+    "@ffmpeg/core": "0.12.6",
+    "@ffmpeg/ffmpeg": "^0.12.10",
+    "@mediapipe/selfie_segmentation": "0.1.1675465747",
     "docx": "^9.0.0",
     "heic2any": "^0.0.4",
     "jsqr": "^1.4.0",

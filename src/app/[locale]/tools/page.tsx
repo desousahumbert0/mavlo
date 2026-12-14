@@ -5,10 +5,12 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import CategoryNav from "@/components/CategoryNav";
 import { CategoryIcon } from "@/components/Icons";
 import JsonLd from "@/components/JsonLd";
+import SearchBox from "@/components/SearchBox";
 import ToolCard from "@/components/ToolCard";
 import { categoryPath, categoryTexts, sortedCategories } from "@/config/categories";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
+import { buildSearchIndex } from "@/lib/search-index";
 import { breadcrumbLd, buildMetadata, itemListLd, pathsForAllLocales } from "@/lib/seo";
 import { toolPath, toolTexts, toolsForLocale, toolsInCategory } from "@/tools/registry";
 
@@ -47,6 +49,9 @@ export default async function AllToolsPage({ params }: Props) {
         <Breadcrumbs items={crumbs} label={dict.breadcrumbs.label} />
         <h1 className="page-title">{dict.toolsPage.h1}</h1>
         <p className="page-tagline">{dict.toolsPage.intro}</p>
+        <div style={{ marginTop: "1rem", maxWidth: "40rem" }}>
+          <SearchBox size="lg" entries={buildSearchIndex(locale)} label={dict.search.label} placeholder={dict.search.placeholder} noResults={dict.search.noResults} />
+        </div>
       </div>
       <div className="browse">
         <CategoryNav locale={locale} title={dict.home.categories} label={dict.home.categories} mode="anchor" />

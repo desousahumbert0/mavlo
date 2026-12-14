@@ -10,6 +10,7 @@ export type PdfPage = {
   getViewport(o: { scale: number; rotation?: number }): PdfViewport;
   render(o: { canvasContext: CanvasRenderingContext2D; viewport: PdfViewport; canvas?: HTMLCanvasElement; transform?: number[] }): { promise: Promise<void>; cancel(): void };
   cleanup(): void;
+  getTextContent(): Promise<{ items: { str?: string; transform?: number[]; width?: number; height?: number }[] }>;
 };
 export type PdfDocument = { numPages: number; getPage(n: number): Promise<PdfPage>; destroy(): Promise<void> };
 type PdfjsModule = {

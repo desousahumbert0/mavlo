@@ -1,6 +1,6 @@
 # Mavlo — herramientas online gratuitas que funcionan en el navegador
 
-Proyecto completo y definitivo: **28 herramientas** (las 18 anteriores + 10 restauradas: PDF Compressor, Split PDF, PDF to JPG, Image Format Converter, QR Code Scanner, Image to Text, Video to GIF, Audio Trimmer, JSON Formatter, Base64), editores de **PDF** y **Word**, **inglés y español** con selector de idioma, **interfaz rediseñada (buscador grande, barra de categorías con contadores y tarjetas legibles) con modo claro y oscuro**, SEO técnico, huecos de AdSense apagados y todo listo para Vercel.
+Proyecto completo y definitivo: **41 herramientas** (28 anteriores + 13 nuevas: Quitar fondo, PDF a Word, Comprimir vídeo, Firmar PDF, Recortar imagen, Recortar vídeo, Calculadora IMC, Conversor de tallas, Imágenes a GIF, Calculadora de préstamos, Marca de agua, Collage de fotos, Temporizador) (las 18 anteriores + 10 restauradas: PDF Compressor, Split PDF, PDF to JPG, Image Format Converter, QR Code Scanner, Image to Text, Video to GIF, Audio Trimmer, JSON Formatter, Base64), editores de **PDF** y **Word**, **inglés y español** con selector de idioma, **interfaz rediseñada (buscador grande, barra de categorías con contadores y tarjetas legibles) con modo claro y oscuro**, SEO técnico, huecos de AdSense apagados y todo listo para Vercel.
 Stack: Next.js 15 (App Router) · TypeScript · Tailwind CSS 3 · sin base de datos.
 
 Correo de contacto: **infomavlotools@gmail.com** (configuración, pie de página, avisos legales y diccionarios; una prueba automática falla si queda un correo temporal).
@@ -34,7 +34,7 @@ npm run dev          # http://localhost:3000  → redirige a /en
 |---|---|
 | `npm run dev` | Servidor de desarrollo |
 | `npm run typecheck` | Comprueba los tipos de TypeScript |
-| `npm test` | 118 pruebas: lógica, SEO, idiomas, correo, sitemap, renderizado de las 28 herramientas en inglés y español |
+| `npm test` | 160 pruebas: lógica, SEO, idiomas, correo, sitemap, renderizado de las 41 herramientas en inglés y español |
 | `npm run build` | Build de producción (necesita internet: descarga la tipografía Inter con `next/font`) |
 
 **Antes de subirlo:** ejecuta `npm run typecheck`, `npm test` y `npm run build`. Si algo falla, copia el error completo.
@@ -66,7 +66,7 @@ Antes de activar AdSense o Analytics en la UE/Reino Unido hay que configurar un 
 ## Idiomas
 
 - `/en/...` y `/es/...` con hreflang, canonical y sitemap. El selector está arriba a la derecha y abre **la misma página traducida** (o la portada si aún no existe en ese idioma).
-- Las **28 herramientas están en español e inglés**: título, descripción, categoría, contenido de la página (qué es, cómo se usa, ejemplos, FAQ), palabras clave de búsqueda y textos de la interfaz. Cada una tiene su slug traducido (por ejemplo `/es/herramientas/...`) y aparecen las 8 categorías en `/es`.
+- Las **41 herramientas están en español e inglés**: título, descripción, categoría, contenido de la página (qué es, cómo se usa, ejemplos, FAQ), palabras clave de búsqueda y textos de la interfaz. Cada una tiene su slug traducido (por ejemplo `/es/herramientas/...`) y aparecen las 8 categorías en `/es`.
 - Cómo funciona: el contenido español vive en `src/tools/es/<id>.ts` (se fusiona en `registry.ts`) y los textos de la interfaz en `src/tools/ui-es.ts`; los componentes usan `tr("English text")` (`src/i18n/tr.tsx`) y, si falta una traducción, se muestra el inglés. Para traducir un texto nuevo, añádelo a `ui-es.ts`. Limitación: algunos mensajes de error de librerías, etiquetas `aria-label` con variables y la página 404 pueden seguir parcialmente en inglés.
 - Añadir otro idioma: ver `src/i18n/config.ts` (lista de idiomas), `src/i18n/dictionaries/`, `src/config/categories.ts` y `src/content/legal.ts`.
 
@@ -96,4 +96,12 @@ Probado en este entorno: 79 pruebas unitarias; 68 comprobaciones en un navegador
 
 ## Verificado y no verificado
 
-Verificado: 118 pruebas automáticas (lógica de las 28 herramientas, SEO, idiomas, correo, renderizado en inglés y español) y el renderizado en servidor de la portada, /tools y una categoría en ambos idiomas (28 tarjetas cada una). Sin verificar: el aspecto real en el navegador tras el rediseño. Sin verificar en mi entorno: `npm run typecheck`, `npm run build`, mammoth con un .docx real y Safari/Firefox/móviles. Ejecuta esos comandos tras `npm install`.
+Verificado: 160 pruebas automáticas (lógica de las 41 herramientas, SEO, idiomas, correo, renderizado en inglés y español) y el renderizado en servidor de la portada, /tools y una categoría en ambos idiomas (41 tarjetas cada una). Sin verificar: el aspecto real en el navegador tras el rediseño. Sin verificar en mi entorno: `npm run typecheck`, `npm run build`, mammoth con un .docx real y Safari/Firefox/móviles. Ejecuta esos comandos tras `npm install`.
+
+
+## Herramientas nuevas: motores pesados y licencias
+
+- **ffmpeg.wasm** (Comprimir y Recortar vídeo): el núcleo `@ffmpeg/core` es GPL-2.0-or-later. Se copia a `public/vendor/ffmpeg` (script `postinstall`) y se sirve desde tu propia web; las herramientas enlazan su código fuente: https://github.com/ffmpegwasm/ffmpeg.wasm. La primera vez descarga unos 30 MB.
+- **MediaPipe Selfie Segmentation** (Quitar fondo): Apache-2.0. Se copia a `public/vendor/selfie`. Solo recorta personas.
+- No se usa `@imgly/background-removal` (AGPL-3.0).
+- Sin verificar en mi entorno (sin red): `npm run typecheck`, `npm run build`, la carga real de ffmpeg.wasm y MediaPipe en un navegador, y el aspecto en móviles.
