@@ -5,6 +5,9 @@ const en = {
     home: "Home",
     language: "Language",
     theme: "Switch between light and dark mode",
+    menu: "Open tools menu",
+    closeMenu: "Close menu",
+    menuTitle: "Tools by category",
   },
   search: {
     label: "Search tools",

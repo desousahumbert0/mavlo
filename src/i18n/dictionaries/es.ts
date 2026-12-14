@@ -7,6 +7,9 @@ const es: Dictionary = {
     home: "Inicio",
     language: "Idioma",
     theme: "Cambiar entre modo claro y oscuro",
+    menu: "Abrir menú de herramientas",
+    closeMenu: "Cerrar menú",
+    menuTitle: "Herramientas por categoría",
   },
   search: {
     label: "Buscar herramientas",
