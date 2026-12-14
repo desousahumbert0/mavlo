@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { CategoryIcon, Icon } from "./Icons";
 
 export type SideMenuTool = { name: string; path: string; glyph: string; isNew?: boolean };
@@ -16,6 +17,7 @@ type Props = {
 /** Hamburger button + left drawer with accordion categories linking to every tool. */
 export default function SideMenu({ categories, labels, allToolsPath }: Props) {
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(categories[0]?.id ?? null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -24,6 +26,8 @@ export default function SideMenu({ categories, labels, allToolsPath }: Props) {
     setOpen(false);
     toggleRef.current?.focus();
   }, []);
+
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     if (!open) return;
@@ -53,6 +57,11 @@ export default function SideMenu({ categories, labels, allToolsPath }: Props) {
       >
         <Icon name="menu" size={20} />
       </button>
+      {/* Portal to <body>: the sticky header's backdrop-filter would otherwise
+          become the containing block for these fixed elements and clip the
+          drawer to the header's height on mobile. */}
+      {mounted && createPortal(
+        <>
       {open && <button type="button" className="side-menu__backdrop" aria-label={labels.close} onClick={close} />}
       <aside id="side-menu" className={open ? "side-menu side-menu--open" : "side-menu"} aria-hidden={!open} inert={!open ? true : undefined}>
         <div className="side-menu__head">
@@ -107,6 +116,9 @@ export default function SideMenu({ categories, labels, allToolsPath }: Props) {
           </ul>
         </nav>
       </aside>
+        </>,
+        document.body,
+      )}
     </>
   );
 }
