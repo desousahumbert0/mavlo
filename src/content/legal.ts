@@ -76,7 +76,7 @@ export const legalContent: ByLocale<Record<LegalId, LegalPageContent>> = {
         {
           heading: "Analytics and advertising",
           paragraphs: [
-            "If we enable Google Analytics or Google AdSense, those services may set cookies or use similar technologies to measure traffic and show ads. Where the law requires it, we will ask for your consent first and you will be able to change your choice. See the cookie policy for details.",
+            "We use Google Analytics and Google AdSense, and those services may set cookies or use similar technologies to measure traffic and show ads. Where the law requires it, we will ask for your consent first and you will be able to change your choice. See the cookie policy for details.",
             "Google explains how it uses data from sites that use its services at policies.google.com/technologies/partner-sites.",
           ],
         },
@@ -155,7 +155,7 @@ export const legalContent: ByLocale<Record<LegalId, LegalPageContent>> = {
         {
           heading: "Optional cookies we may add",
           paragraphs: [
-            "If we enable Google Analytics, it uses cookies to measure how many people use the site and which pages are popular. If we enable Google AdSense, Google and its partners may use cookies to show and measure ads, which can include personalised ads. These optional cookies are not set until the relevant service is switched on and, where the law requires it, until you consent.",
+            "Google Analytics uses cookies to measure how many people use the site and which pages are popular. Google AdSense and its partners may use cookies to show and measure ads, which can include personalised ads. Where the law requires it, these optional cookies are not set until you consent.",
           ],
         },
         {
@@ -246,7 +246,7 @@ export const legalContent: ByLocale<Record<LegalId, LegalPageContent>> = {
         {
           heading: "Analítica y publicidad",
           paragraphs: [
-            "Si activamos Google Analytics o Google AdSense, esos servicios pueden instalar cookies o usar tecnologías similares para medir el tráfico y mostrar anuncios. Cuando la ley lo exija, te pediremos antes tu consentimiento y podrás cambiar tu elección. Consulta la política de cookies para más detalles.",
+            "Usamos Google Analytics y Google AdSense, y esos servicios pueden instalar cookies o usar tecnologías similares para medir el tráfico y mostrar anuncios. Cuando la ley lo exija, te pediremos antes tu consentimiento y podrás cambiar tu elección. Consulta la política de cookies para más detalles.",
             "Google explica cómo usa los datos de los sitios que utilizan sus servicios en policies.google.com/technologies/partner-sites.",
           ],
         },
@@ -325,7 +325,7 @@ export const legalContent: ByLocale<Record<LegalId, LegalPageContent>> = {
         {
           heading: "Cookies opcionales que podríamos añadir",
           paragraphs: [
-            "Si activamos Google Analytics, usará cookies para medir cuánta gente usa el sitio y qué páginas son populares. Si activamos Google AdSense, Google y sus socios pueden usar cookies para mostrar y medir anuncios, que pueden incluir anuncios personalizados. Estas cookies opcionales no se instalan hasta que el servicio correspondiente se active y, cuando la ley lo exija, hasta que des tu consentimiento.",
+            "Google Analytics usa cookies para medir cuánta gente usa el sitio y qué páginas son populares. Google AdSense y sus socios pueden usar cookies para mostrar y medir anuncios, que pueden incluir anuncios personalizados. Cuando la ley lo exija, estas cookies opcionales no se instalan hasta que des tu consentimiento.",
           ],
         },
         {
