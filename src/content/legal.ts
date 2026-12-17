@@ -43,7 +43,7 @@ export const legalContent: ByLocale<Record<LegalId, LegalPageContent>> = {
         {
           heading: "How the site is funded",
           paragraphs: [
-            "The site is free to use. We may display advertising in the future to cover running costs. If we do, ads will be clearly labelled, will never sit above the tool, and this site will explain how they work in the privacy and cookie policies.",
+            "The site is free to use and is funded by advertising from Google AdSense, which helps cover running costs. Ads are clearly labelled, never sit above the tool, and the privacy and cookie policies explain how they work.",
           ],
         },
         { heading: "Get in touch", paragraphs: [`Write to us at ${email}.`] },
@@ -62,6 +62,12 @@ export const legalContent: ByLocale<Record<LegalId, LegalPageContent>> = {
           ],
         },
         {
+          heading: "Who is responsible",
+          paragraphs: [
+            `The data controller for this website is Humberto de Sousa Arias. You can contact him at ${email}.`,
+          ],
+        },
+        {
           heading: "Information processed by the tools",
           paragraphs: [
             "Files and values you enter stay on your device. We cannot see them, store them or recover them. Closing the tab discards them. Some tools load their code on demand from our own servers, which is not the same as sending us your data. The text-recognition tool (Image to Text) also downloads its recognition engine and language data from a public content delivery network (jsDelivr) the first time you use it; your image is not sent there, only the engine files are downloaded.",
@@ -70,7 +76,7 @@ export const legalContent: ByLocale<Record<LegalId, LegalPageContent>> = {
         {
           heading: "Information collected automatically",
           paragraphs: [
-            "Like any website, our hosting provider receives technical information when a page is requested: IP address, browser type, requested address and time. This is stored in server logs for security and reliability and is deleted after a limited period.",
+            "Like any website, our hosting provider (Vercel) receives technical information when a page is requested: IP address, browser type, requested address and time. This is stored in server logs for security and reliability and is deleted after a short period, normally within 30 days.",
           ],
         },
         {
@@ -78,6 +84,12 @@ export const legalContent: ByLocale<Record<LegalId, LegalPageContent>> = {
           paragraphs: [
             "We use Google Analytics and Google AdSense, and those services may set cookies or use similar technologies to measure traffic and show ads. Where the law requires it, we will ask for your consent first and you will be able to change your choice. See the cookie policy for details.",
             "Google explains how it uses data from sites that use its services at policies.google.com/technologies/partner-sites.",
+          ],
+        },
+        {
+          heading: "Advertising and consent",
+          paragraphs: [
+            "If you visit from the European Economic Area or the United Kingdom, Google shows a consent message before advertising cookies are used, and ads are only personalised if you agree. You can change your choice at any time by clearing the site data in your browser so the message is shown again, or by adjusting ad personalisation at adssettings.google.com.",
           ],
         },
         {
@@ -138,7 +150,7 @@ export const legalContent: ByLocale<Record<LegalId, LegalPageContent>> = {
     },
     cookies: {
       title: "Cookie Policy",
-      metaDescription: `Which cookies and similar technologies ${brand} uses today, which optional ones may be added later and how you can control them.`,
+      metaDescription: `Which cookies and similar technologies ${brand} uses: functional storage, Google AdSense and Google Analytics, and how you can control them.`,
       h1: "Cookie policy",
       intro: `Last updated ${siteConfig.legalUpdated}. This page explains how ${brand} uses cookies and similar technologies.`,
       sections: [
@@ -147,15 +159,21 @@ export const legalContent: ByLocale<Record<LegalId, LegalPageContent>> = {
           paragraphs: ["Cookies are small text files that a website stores on your device. Similar technologies, such as local storage, work in comparable ways."],
         },
         {
-          heading: "What we use today",
+          heading: "Functional storage of our own",
           paragraphs: [
-            "The website does not set cookies of its own and does not use local storage to track you. The tools keep what you enter only in the memory of the open tab.",
+            "The website does not set cookies of its own. It does use your browser's local storage for one functional purpose: remembering your light or dark theme preference (key mavlo-theme). It is not used to track you. The tools keep what you enter only in the memory of the open tab.",
           ],
         },
         {
-          heading: "Optional cookies we may add",
+          heading: "Google AdSense (advertising)",
           paragraphs: [
-            "Google Analytics uses cookies to measure how many people use the site and which pages are popular. Google AdSense and its partners may use cookies to show and measure ads, which can include personalised ads. Where the law requires it, these optional cookies are not set until you consent.",
+            "We use Google AdSense to show ads. Google and its partners may use cookies to show and measure ads, which can include personalised ads. In the European Economic Area and the United Kingdom, Google shows a consent message first and these cookies are only used if you accept. Outside those regions they may be used without that message, subject to your browser settings.",
+          ],
+        },
+        {
+          heading: "Google Analytics (measurement)",
+          paragraphs: [
+            "When it is enabled, Google Analytics uses cookies to measure how many people use the site and which pages are popular, so we can improve the tools. It does not receive the files or values you enter in a tool.",
           ],
         },
         {
@@ -178,6 +196,10 @@ export const legalContent: ByLocale<Record<LegalId, LegalPageContent>> = {
           paragraphs: [
             "Report a wrong result or a broken tool: tell us which tool, what you entered and what you expected. Suggest a new tool or a missing unit. Ask a privacy or legal question. Or tell us what would make a tool easier to use.",
           ],
+        },
+        {
+          heading: "Who runs the site",
+          paragraphs: [`${brand} is run by Humberto de Sousa Arias. For privacy questions he is the data controller; you can reach him at ${email}.`],
         },
         {
           heading: "Good to know",
@@ -213,7 +235,7 @@ export const legalContent: ByLocale<Record<LegalId, LegalPageContent>> = {
         {
           heading: "Cómo se financia el sitio",
           paragraphs: [
-            "El sitio es gratuito. En el futuro podríamos mostrar publicidad para cubrir los costes de funcionamiento. Si lo hacemos, los anuncios estarán claramente señalados, nunca aparecerán encima de la herramienta y explicaremos cómo funcionan en las políticas de privacidad y de cookies.",
+            "El sitio es gratuito y se financia con publicidad de Google AdSense, que ayuda a cubrir los costes de funcionamiento. Los anuncios están claramente señalados, nunca aparecen encima de la herramienta y las políticas de privacidad y de cookies explican cómo funcionan.",
           ],
         },
         { heading: "Ponte en contacto", paragraphs: [`Escríbenos a ${email}.`] },
@@ -232,6 +254,12 @@ export const legalContent: ByLocale<Record<LegalId, LegalPageContent>> = {
           ],
         },
         {
+          heading: "Responsable del tratamiento",
+          paragraphs: [
+            `El responsable del tratamiento de este sitio web es Humberto de Sousa Arias. Puedes contactar con él en ${email}.`,
+          ],
+        },
+        {
           heading: "Información que tratan las herramientas",
           paragraphs: [
             "Los archivos y valores que introduces se quedan en tu dispositivo. No podemos verlos, guardarlos ni recuperarlos. Al cerrar la pestaña se descartan. Algunas herramientas cargan su código bajo demanda desde nuestros propios servidores, lo que no equivale a enviarnos tus datos. La herramienta de reconocimiento de texto (Imagen a texto) también descarga su motor y los datos de idioma desde una red de distribución pública (jsDelivr) la primera vez que la usas; tu imagen no se envía allí, solo se descargan los archivos del motor.",
@@ -240,7 +268,7 @@ export const legalContent: ByLocale<Record<LegalId, LegalPageContent>> = {
         {
           heading: "Información que se recoge automáticamente",
           paragraphs: [
-            "Como cualquier sitio web, nuestro proveedor de alojamiento recibe información técnica cuando se solicita una página: dirección IP, tipo de navegador, dirección solicitada y hora. Se guarda en registros del servidor por motivos de seguridad y fiabilidad y se elimina pasado un tiempo limitado.",
+            "Como cualquier sitio web, nuestro proveedor de alojamiento (Vercel) recibe información técnica cuando se solicita una página: dirección IP, tipo de navegador, dirección solicitada y hora. Se guarda en registros del servidor por motivos de seguridad y fiabilidad y se elimina tras un periodo corto, normalmente en un plazo máximo de 30 días.",
           ],
         },
         {
@@ -251,6 +279,12 @@ export const legalContent: ByLocale<Record<LegalId, LegalPageContent>> = {
           ],
         },
         {
+          heading: "Publicidad y consentimiento",
+          paragraphs: [
+            "Si visitas desde el Espacio Económico Europeo o el Reino Unido, Google muestra un mensaje de consentimiento antes de usar cookies publicitarias, y los anuncios solo se personalizan si lo aceptas. Puedes cambiar tu elección en cualquier momento borrando los datos del sitio en tu navegador para que el mensaje vuelva a aparecer, o ajustando la personalización de anuncios en adssettings.google.com.",
+          ],
+        },
+        {
           heading: "Tus derechos",
           paragraphs: [
             "Según dónde vivas (por ejemplo, con el RGPD, el RGPD del Reino Unido o la CCPA) puedes tener derecho a acceder, rectificar o suprimir los datos personales que tengamos sobre ti, a oponerte al tratamiento y a presentar una reclamación ante tu autoridad de protección de datos. Como guardamos casi ningún dato personal, las solicitudes suelen ser sencillas: escríbenos y te responderemos.",
@@ -258,7 +292,7 @@ export const legalContent: ByLocale<Record<LegalId, LegalPageContent>> = {
         },
         {
           heading: "Menores",
-          paragraphs: ["El sitio no está dirigido a menores de 13 años y no recogemos a sabiendas sus datos personales."],
+          paragraphs: ["El sitio no está dirigido a menores de 14 años y no recogemos a sabiendas sus datos personales."],
         },
         {
           heading: "Cambios y contacto",
@@ -308,7 +342,7 @@ export const legalContent: ByLocale<Record<LegalId, LegalPageContent>> = {
     },
     cookies: {
       title: "Política de cookies",
-      metaDescription: `Qué cookies y tecnologías similares usa ${brand} hoy, cuáles opcionales podrían añadirse más adelante y cómo puedes controlarlas.`,
+      metaDescription: `Qué cookies y tecnologías similares usa ${brand}: almacenamiento funcional, Google AdSense y Google Analytics, y cómo puedes controlarlas.`,
       h1: "Política de cookies",
       intro: `Última actualización: ${siteConfig.legalUpdated}. Esta página explica cómo usa ${brand} las cookies y tecnologías similares.`,
       sections: [
@@ -317,15 +351,21 @@ export const legalContent: ByLocale<Record<LegalId, LegalPageContent>> = {
           paragraphs: ["Las cookies son pequeños archivos de texto que un sitio web guarda en tu dispositivo. Tecnologías similares, como el almacenamiento local, funcionan de forma parecida."],
         },
         {
-          heading: "Qué usamos hoy",
+          heading: "Almacenamiento funcional propio",
           paragraphs: [
-            "El sitio web no instala cookies propias ni usa el almacenamiento local para rastrearte. Las herramientas conservan lo que introduces solo en la memoria de la pestaña abierta.",
+            "El sitio web no instala cookies propias. Sí usa el almacenamiento local de tu navegador con un único fin funcional: recordar tu preferencia de tema claro u oscuro (clave mavlo-theme). No se usa para rastrearte. Las herramientas conservan lo que introduces solo en la memoria de la pestaña abierta.",
           ],
         },
         {
-          heading: "Cookies opcionales que podríamos añadir",
+          heading: "Google AdSense (publicidad)",
           paragraphs: [
-            "Google Analytics usa cookies para medir cuánta gente usa el sitio y qué páginas son populares. Google AdSense y sus socios pueden usar cookies para mostrar y medir anuncios, que pueden incluir anuncios personalizados. Cuando la ley lo exija, estas cookies opcionales no se instalan hasta que des tu consentimiento.",
+            "Usamos Google AdSense para mostrar anuncios. Google y sus socios pueden usar cookies para mostrar y medir anuncios, que pueden incluir anuncios personalizados. En el Espacio Económico Europeo y el Reino Unido, Google muestra antes un mensaje de consentimiento y estas cookies solo se usan si lo aceptas. Fuera de esas regiones pueden usarse sin ese mensaje, según la configuración de tu navegador.",
+          ],
+        },
+        {
+          heading: "Google Analytics (medición)",
+          paragraphs: [
+            "Cuando está activado, Google Analytics usa cookies para medir cuánta gente usa el sitio y qué páginas son populares, para poder mejorar las herramientas. No recibe los archivos ni los valores que introduces en una herramienta.",
           ],
         },
         {
@@ -348,6 +388,10 @@ export const legalContent: ByLocale<Record<LegalId, LegalPageContent>> = {
           paragraphs: [
             "Informar de un resultado incorrecto o de una herramienta que no funciona: dinos qué herramienta, qué introdujiste y qué esperabas. Sugerir una herramienta nueva o una unidad que falta. Hacer una pregunta legal o de privacidad. O contarnos qué haría una herramienta más fácil de usar.",
           ],
+        },
+        {
+          heading: "Quién está detrás del sitio",
+          paragraphs: [`${brand} es un proyecto de Humberto de Sousa Arias. Para cuestiones de privacidad él es el responsable del tratamiento; puedes escribirle a ${email}.`],
         },
         {
           heading: "Conviene saber",
