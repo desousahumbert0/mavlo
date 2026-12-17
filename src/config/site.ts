@@ -12,7 +12,7 @@ export const siteConfig = {
   gaId: process.env.NEXT_PUBLIC_GA_ID || "",
   gscVerification: process.env.NEXT_PUBLIC_GSC_VERIFICATION || "",
   /** Date shown on legal pages. Update when you edit them. */
-  legalUpdated: "2026-10-04",
+  legalUpdated: "2026-12-17",
 };
 
 export function absoluteUrl(path = "/"): string {
