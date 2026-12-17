@@ -31,6 +31,10 @@ const es: Dictionary = {
     new: "Novedades",
     recommended: "Recomendadas",
     quick: "Lo más usado",
+    showcaseTitle: "Las herramientas, en acción",
+    showcaseText:
+      "Herramientas reales del catálogo, listas para abrir. Todo funciona en tu navegador: sin subidas, sin registro, resultados en tu dispositivo.",
+    showcaseOpen: "Abrir herramienta",
     browse: "Encuentra la herramienta que necesitas",
     browseHint: "Todas las herramientas, agrupadas por categoría.",
     viewAll: "Ver todas",

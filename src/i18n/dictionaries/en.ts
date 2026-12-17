@@ -29,6 +29,10 @@ const en = {
     new: "New tools",
     recommended: "Recommended",
     quick: "Popular right now",
+    showcaseTitle: "See the tools in action",
+    showcaseText:
+      "Real tools from the catalogue, ready to open. Everything runs in your browser: no uploads, no sign-up, results on your device.",
+    showcaseOpen: "Open tool",
     browse: "Find the right tool",
     browseHint: "Every tool, grouped by category.",
     viewAll: "View all",
