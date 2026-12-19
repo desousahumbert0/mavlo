@@ -35,6 +35,9 @@ const es: Dictionary = {
     showcaseText:
       "Herramientas reales del catálogo, listas para abrir. Todo funciona en tu navegador: sin subidas, sin registro, resultados en tu dispositivo.",
     showcaseOpen: "Abrir herramienta",
+    aboutTitle: "¿Qué es Mavlo?",
+    aboutText:
+      "Mavlo es una colección de herramientas online gratuitas para los pequeños trabajos de cada día: editar un PDF antes de enviarlo, reducir una foto para un formulario, calcular un porcentaje, convertir una talla de calzado o convertir un clip de vídeo en un GIF. Cada herramienta se ejecuta por completo en tu navegador — tus archivos se procesan en tu propio dispositivo y nunca se suben a un servidor — así que Mavlo es rápido, privado y gratuito, sin necesidad de cuenta.",
     browse: "Encuentra la herramienta que necesitas",
     browseHint: "Todas las herramientas, agrupadas por categoría.",
     viewAll: "Ver todas",
