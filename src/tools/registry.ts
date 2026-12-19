@@ -50,6 +50,7 @@ import { tool as removeImageBackground } from "./remove-image-background";
 import { tool as addWatermark } from "./add-watermark";
 import { tool as photoCollage } from "./photo-collage";
 import { tool as onlineTimer } from "./online-timer";
+import { tool as romanNumeralConverter } from "./roman-numeral-converter";
 import { spanishTools } from "./es";
 
 const baseTools: ToolModule[] = [
@@ -94,6 +95,7 @@ const baseTools: ToolModule[] = [
   addWatermark,
   photoCollage,
   onlineTimer,
+  romanNumeralConverter,
 ];
 
 /** Adds the Spanish page of every tool that does not carry its own (the two editors are already bilingual). */
