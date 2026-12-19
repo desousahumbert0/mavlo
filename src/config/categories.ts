@@ -28,13 +28,13 @@ export const categories: CategoryConfig[] = [
       en: {
         slug: "calculators",
         name: "Calculators",
-        title: "Free Online Calculators for Percentages, Ages & Dates",
+        title: "Free Online Calculators: Percentages, Age, Dates, BMI, Loans & More",
         metaDescription:
-          "Free online calculators for everyday maths: percentages, exact age and date differences. Instant answers, clear formulas and worked examples, all in your browser.",
+          "Free online calculators for everyday numbers: percentages, exact age, date differences, BMI, loan payments and aspect ratio. Instant answers with clear formulas, all in your browser.",
         h1: "Online calculators",
-        blurb: "Percentages, ages and dates",
+        blurb: "Percentages, age, dates, BMI, loans and more",
         intro: [
-          "These calculators cover the small calculations that come up all the time: how much is 15% of a bill, how old someone is today, or how many days remain until a deadline. Each one shows the result straight away and explains the formula behind it, so you can check the logic instead of trusting a black box.",
+          "These calculators cover the small calculations that come up all the time: how much is 15% of a bill, how old someone is today, how many days remain until a deadline, what a loan costs each month, or whether a BMI sits in the healthy range. Each one shows the result straight away and explains the formula behind it, so you can check the logic instead of trusting a black box.",
           "Everything is calculated on your device. Nothing you type is sent anywhere, and no account is needed.",
         ],
         faqs: [
@@ -51,13 +51,13 @@ export const categories: CategoryConfig[] = [
       es: {
         slug: "calculadoras",
         name: "Calculadoras",
-        title: "Calculadoras online gratis: porcentajes, edad y fechas",
+        title: "Calculadoras online gratis: porcentajes, edad, fechas, IMC y préstamos",
         metaDescription:
-          "Calculadoras online gratuitas para el día a día: porcentajes, edad exacta y diferencia entre fechas. Resultados al instante, fórmulas claras y ejemplos, todo en tu navegador.",
+          "Calculadoras online gratuitas para el día a día: porcentajes, edad exacta, diferencia entre fechas, IMC, cuotas de préstamos y relación de aspecto. Resultados al instante con fórmulas claras, en tu navegador.",
         h1: "Calculadoras online",
-        blurb: "Porcentajes, edades y fechas",
+        blurb: "Porcentajes, edad, fechas, IMC, préstamos y más",
         intro: [
-          "Estas calculadoras resuelven los pequeños cálculos que surgen a diario: cuánto es el 15 % de una cuenta, qué edad tiene alguien hoy o cuántos días faltan para una fecha límite. Cada una muestra el resultado al instante y explica la fórmula, para que puedas comprobar la lógica en lugar de fiarte a ciegas.",
+          "Estas calculadoras resuelven los pequeños cálculos que surgen a diario: cuánto es el 15 % de una cuenta, qué edad tiene alguien hoy, cuántos días faltan para una fecha límite, cuánto pagarías al mes por un préstamo o si un IMC está en el rango saludable. Cada una muestra el resultado al instante y explica la fórmula, para que puedas comprobar la lógica en lugar de fiarte a ciegas.",
           "Todo se calcula en tu dispositivo. Nada de lo que escribes se envía a ningún sitio y no necesitas cuenta.",
         ],
         faqs: [
@@ -80,13 +80,13 @@ export const categories: CategoryConfig[] = [
       en: {
         slug: "converters",
         name: "Converters",
-        title: "Free Unit Converters for Length, Weight & More",
+        title: "Free Unit Converters: Length, Weight, Shoe & Clothing Sizes",
         metaDescription:
-          "Free online unit converters for length and weight, with every common metric and imperial unit, exact conversion factors and a full conversion table.",
+          "Free online converters for length, weight and shoe and clothing sizes, with every common metric and imperial unit, exact conversion factors and full tables.",
         h1: "Unit converters",
-        blurb: "Length and weight units",
+        blurb: "Length, weight and clothing sizes",
         intro: [
-          "Unit converters turn a measurement from one system into another: centimetres to inches, kilograms to pounds, miles to kilometres. The converters here use exact, internationally defined conversion factors, and show the same value in every other unit so you can pick the one you need.",
+          "Converters turn a measurement from one system into another: centimetres to inches, kilograms to pounds, miles to kilometres, or a shoe or clothing size from one country to another. The converters here use exact, internationally defined conversion factors, and show the same value in every other unit so you can pick the one you need.",
           "Results update as you type and work offline once the page has loaded.",
         ],
         faqs: [
@@ -103,13 +103,13 @@ export const categories: CategoryConfig[] = [
       es: {
         slug: "conversores",
         name: "Conversores",
-        title: "Conversores de unidades gratis: longitud, peso y más",
+        title: "Conversores gratis: longitud, peso y tallas de calzado y ropa",
         metaDescription:
-          "Conversores de unidades online gratuitos para longitud y peso, con todas las unidades métricas e imperiales habituales, factores de conversión exactos y una tabla completa.",
+          "Conversores online gratuitos de longitud, peso y tallas de calzado y ropa, con todas las unidades métricas e imperiales habituales, factores exactos y tablas completas.",
         h1: "Conversores de unidades",
-        blurb: "Unidades de longitud y peso",
+        blurb: "Longitud, peso y tallas",
         intro: [
-          "Los conversores de unidades pasan una medida de un sistema a otro: centímetros a pulgadas, kilogramos a libras, millas a kilómetros. Los de aquí usan factores de conversión exactos definidos internacionalmente y muestran el mismo valor en todas las demás unidades para que elijas la que necesitas.",
+          "Los conversores pasan una medida de un sistema a otro: centímetros a pulgadas, kilogramos a libras, millas a kilómetros o la talla de un zapato o una prenda de un país a otro. Los de aquí usan factores de conversión exactos definidos internacionalmente y muestran el mismo valor en todas las demás unidades para que elijas la que necesitas.",
           "Los resultados se actualizan mientras escribes y funcionan sin conexión una vez cargada la página.",
         ],
         faqs: [
@@ -132,13 +132,13 @@ export const categories: CategoryConfig[] = [
       en: {
         slug: "image-tools",
         name: "Image tools",
-        title: "Free Online Image Tools: Compress & Convert Photos",
+        title: "Free Online Image Tools: Compress, Convert, Resize & Remove Backgrounds",
         metaDescription:
-          "Compress images and convert HEIC photos to JPG for free. Everything runs in your browser, so your pictures are never uploaded to a server.",
+          "Free image tools that run in your browser: compress and resize photos, convert HEIC to JPG, remove backgrounds, crop, add watermarks, make collages and GIFs and extract text from images. Nothing is uploaded.",
         h1: "Image tools",
-        blurb: "Compress and convert photos",
+        blurb: "Compress, convert, resize, remove backgrounds and more",
         intro: [
-          "Photos are often larger than they need to be, and not every app can open every format. These tools shrink images for the web or email and convert iPhone HEIC photos to widely supported JPG files.",
+          "Photos are often larger than they need to be, in the wrong format, or in need of a quick fix before you can use them. These tools shrink and resize images for the web or email, convert iPhone HEIC photos to widely supported JPG files, remove backgrounds, crop, add watermarks, build collages and GIFs, and pull the text out of a picture.",
           "Unlike most online image services, nothing is uploaded: your pictures are processed by your own browser, which is both faster and more private.",
         ],
         faqs: [
@@ -155,13 +155,13 @@ export const categories: CategoryConfig[] = [
       es: {
         slug: "herramientas-de-imagen",
         name: "Herramientas de imagen",
-        title: "Herramientas de imagen gratis: comprime y convierte fotos",
+        title: "Herramientas de imagen gratis: comprime, convierte, redimensiona y quita fondos",
         metaDescription:
-          "Comprime imágenes y convierte fotos HEIC a JPG gratis. Todo se ejecuta en tu navegador, así que tus imágenes nunca se suben a un servidor.",
+          "Herramientas de imagen gratuitas en tu navegador: comprime y redimensiona fotos, convierte HEIC a JPG, quita fondos, recorta, añade marcas de agua, crea collages y GIF y extrae el texto de una imagen. No se sube nada.",
         h1: "Herramientas de imagen",
-        blurb: "Comprime y convierte fotos",
+        blurb: "Comprime, convierte, redimensiona, quita fondos y más",
         intro: [
-          "Las fotos suelen pesar más de lo necesario y no todas las aplicaciones abren todos los formatos. Estas herramientas reducen imágenes para la web o el correo y convierten las fotos HEIC del iPhone a archivos JPG compatibles con casi todo.",
+          "Las fotos suelen pesar más de lo necesario, estar en un formato que no toca o necesitar un arreglo rápido antes de poder usarlas. Estas herramientas reducen y redimensionan imágenes para la web o el correo, convierten las fotos HEIC del iPhone a archivos JPG compatibles con casi todo, quitan fondos, recortan, añaden marcas de agua, crean collages y GIF y extraen el texto de una imagen.",
           "A diferencia de la mayoría de servicios de imagen en línea, no se sube nada: tu propio navegador procesa las imágenes, lo que es más rápido y más privado.",
         ],
         faqs: [
@@ -184,14 +184,14 @@ export const categories: CategoryConfig[] = [
       en: {
         slug: "pdf-tools",
         name: "PDF tools",
-        title: "Free Online PDF Tools That Work in Your Browser",
+        title: "Free Online PDF Tools: Edit, Merge, Split, Sign & Convert",
         metaDescription:
-          "Merge PDF files for free without uploading them. PDF tools that run entirely in your browser, with no sign-up and no watermark.",
+          "Free PDF tools that run entirely in your browser: edit and sign PDFs, merge and split files, compress them and convert PDF to Word or JPG and images to PDF. No sign-up, no watermark.",
         h1: "PDF tools",
-        blurb: "Merge and organise PDFs",
+        blurb: "Edit, merge, split, sign and convert PDFs",
         intro: [
           "PDF files often contain contracts, invoices or personal documents, which is exactly the kind of file you should think twice about uploading to a stranger's server. The PDF tools here work on your device, so the documents never leave it.",
-          "You can combine several files into one, reorder them and download the result immediately, with no watermark.",
+          "You can edit a PDF and fill in forms, sign documents, combine several files into one, split or compress them, convert them to Word or images, and download the result immediately, with no watermark.",
         ],
         faqs: [
           {
@@ -207,14 +207,14 @@ export const categories: CategoryConfig[] = [
       es: {
         slug: "herramientas-pdf",
         name: "Herramientas PDF",
-        title: "Herramientas PDF gratis que funcionan en tu navegador",
+        title: "Herramientas PDF gratis: edita, une, divide, firma y convierte",
         metaDescription:
-          "Edita y une archivos PDF gratis sin subirlos. Herramientas PDF que se ejecutan por completo en tu navegador, sin registro y sin marca de agua.",
+          "Herramientas PDF gratuitas que se ejecutan en tu navegador: edita y firma PDF, une y divide archivos, comprímelos y convierte PDF a Word o JPG e imágenes a PDF. Sin registro y sin marca de agua.",
         h1: "Herramientas PDF",
-        blurb: "Edita, une y organiza PDF",
+        blurb: "Edita, une, divide, firma y convierte PDF",
         intro: [
           "Los PDF suelen contener contratos, facturas o documentos personales, justo el tipo de archivo que conviene pensarse dos veces antes de subir al servidor de un desconocido. Las herramientas PDF de aquí funcionan en tu dispositivo, así que los documentos nunca salen de él.",
-          "Puedes editar un PDF, rellenar formularios, unir varios archivos en uno, reordenar páginas y descargar el resultado al instante, sin marca de agua.",
+          "Puedes editar un PDF, rellenar formularios y firmarlo, unir varios archivos en uno, dividirlo o comprimirlo, convertirlo a Word o a imágenes y descargar el resultado al instante, sin marca de agua.",
         ],
         faqs: [
           {
@@ -236,13 +236,13 @@ export const categories: CategoryConfig[] = [
       en: {
         slug: "text-tools",
         name: "Text tools",
-        title: "Free Online Text Tools: Word Counter & More",
+        title: "Free Online Text Tools: Word Editor, Word Counter & Case Converter",
         metaDescription:
-          "Free text tools for writers, students and marketers. Count words and characters, check reading time and keyword density. Private and instant.",
+          "Free text tools for writers, students and marketers: edit Word documents, count words and characters, check reading time and keyword density, and convert text case. Private and instant.",
         h1: "Text tools",
-        blurb: "Count and analyse text",
+        blurb: "Edit documents, count and convert text",
         intro: [
-          "Text tools help you measure and shape writing: how long an essay is, whether a meta description fits, or which words you repeat too often. They work as you type, so you can edit and re-check in one place.",
+          "Text tools help you create, measure and shape writing: edit a Word document without installing anything, check how long an essay is, whether a meta description fits, or which words you repeat too often. They work as you type, so you can edit and re-check in one place.",
           "Your text stays in the browser. Nothing is saved or sent, which makes these tools safe for drafts and confidential documents.",
         ],
         faqs: [
@@ -259,13 +259,13 @@ export const categories: CategoryConfig[] = [
       es: {
         slug: "herramientas-de-texto",
         name: "Herramientas de texto",
-        title: "Herramientas de texto gratis: editor de Word y más",
+        title: "Herramientas de texto gratis: editor de Word, contador de palabras y más",
         metaDescription:
-          "Herramientas de texto gratuitas: edita documentos de Word (.docx), cuenta palabras y revisa el tiempo de lectura. Privadas e instantáneas, en tu navegador.",
+          "Herramientas de texto gratuitas: edita documentos de Word (.docx), cuenta palabras y caracteres, revisa el tiempo de lectura y convierte entre mayúsculas y minúsculas. Privadas e instantáneas, en tu navegador.",
         h1: "Herramientas de texto",
-        blurb: "Edita y analiza texto",
+        blurb: "Edita documentos, cuenta y convierte texto",
         intro: [
-          "Las herramientas de texto te ayudan a medir y dar forma a lo que escribes: editar un documento de Word, saber cuánto mide un ensayo, si una meta descripción cabe o qué palabras repites demasiado. Funcionan mientras escribes, así que puedes editar y volver a comprobar en el mismo sitio.",
+          "Las herramientas de texto te ayudan a crear, medir y dar forma a lo que escribes: editar un documento de Word, saber cuánto mide un ensayo, si una meta descripción cabe, qué palabras repites demasiado o cambiar un texto de mayúsculas a minúsculas. Funcionan mientras escribes, así que puedes editar y volver a comprobar en el mismo sitio.",
           "Tu texto se queda en el navegador. No se guarda ni se envía nada, lo que hace que estas herramientas sean seguras para borradores y documentos confidenciales.",
         ],
         faqs: [
@@ -288,14 +288,14 @@ export const categories: CategoryConfig[] = [
       en: {
         slug: "generators",
         name: "Generators",
-        title: "Free Online Generators: QR Codes & More",
+        title: "Free Online Generators: QR Codes, Passwords & More",
         metaDescription:
-          "Free online generators that run in your browser. Create QR codes for links, Wi-Fi, contacts and more, and download them as PNG or SVG.",
+          "Free online generators that run in your browser. Create QR codes for links, Wi-Fi and contacts, and generate strong random passwords. Download the results and use them anywhere.",
         h1: "Generators",
-        blurb: "QR codes and more",
+        blurb: "QR codes, passwords and more",
         intro: [
-          "Generators create something new from a few inputs: a QR code for a link, a Wi-Fi network or a contact card. The results are produced on your device and can be downloaded in print-ready formats.",
-          "Because nothing is sent to a server, the data you encode, such as a Wi-Fi password, is never shared with us.",
+          "Generators create something new from a few inputs: a QR code for a link, a Wi-Fi network or a contact card, or a strong password you do not have to invent yourself. The results are produced on your device and can be downloaded in print-ready formats.",
+          "Because nothing is sent to a server, the data you encode, such as a Wi-Fi password, and the passwords you generate are never shared with us.",
         ],
         faqs: [
           {
@@ -311,14 +311,14 @@ export const categories: CategoryConfig[] = [
       es: {
         slug: "generadores",
         name: "Generadores",
-        title: "Generadores gratis: códigos QR y más",
+        title: "Generadores gratis: códigos QR, contraseñas y más",
         metaDescription:
-          "Generadores online gratuitos que funcionan en tu navegador. Crea códigos QR para enlaces, Wi-Fi, contactos y más, y descárgalos en PNG o SVG.",
+          "Generadores online gratuitos que funcionan en tu navegador. Crea códigos QR para enlaces, Wi-Fi y contactos, y genera contraseñas seguras y aleatorias. Descarga los resultados y úsalos donde quieras.",
         h1: "Generadores",
-        blurb: "Códigos QR y más",
+        blurb: "Códigos QR, contraseñas y más",
         intro: [
-          "Los generadores crean algo nuevo a partir de unos pocos datos: un código QR para un enlace, una red Wi-Fi o una tarjeta de contacto. Los resultados se producen en tu dispositivo y se pueden descargar en formatos listos para imprimir.",
-          "Como no se envía nada a un servidor, los datos que codificas, por ejemplo la contraseña de una red Wi-Fi, nunca se comparten con nosotros.",
+          "Los generadores crean algo nuevo a partir de unos pocos datos: un código QR para un enlace, una red Wi-Fi o una tarjeta de contacto, o una contraseña segura que no tienes que inventarte. Los resultados se producen en tu dispositivo y se pueden descargar en formatos listos para imprimir.",
+          "Como no se envía nada a un servidor, los datos que codificas, por ejemplo la contraseña de una red Wi-Fi, y las contraseñas que generas nunca se comparten con nosotros.",
         ],
         faqs: [
           {
@@ -340,13 +340,13 @@ export const categories: CategoryConfig[] = [
       en: {
         slug: "audio-video",
         name: "Audio & Video",
-        title: "Free Online Audio & Video Tools: Trim, Convert, Make GIFs",
+        title: "Free Online Audio & Video Tools: Trim, Compress, Convert & Make GIFs",
         metaDescription:
-          "Free audio and video tools that run in your browser: trim audio, extract the sound from a video as MP3 and turn a clip into an animated GIF. Nothing is uploaded.",
+          "Free audio and video tools that run in your browser: trim and compress video, trim audio, extract the sound from a video as MP3 and turn a clip into an animated GIF. Nothing is uploaded.",
         h1: "Audio and video tools",
-        blurb: "Trim audio, make GIFs, extract sound",
+        blurb: "Trim and compress video, make GIFs, extract sound",
         intro: [
-          "These tools handle the small jobs people do with sound and video: cutting a section out of a recording, pulling the audio track out of a video, or turning a short clip into an animated GIF. They use the audio and video decoders already built into your browser.",
+          "These tools handle the small jobs people do with sound and video: cutting a section out of a recording or a video, shrinking a video file so it fits an upload limit, pulling the audio track out of a video, or turning a short clip into an animated GIF. They use the audio and video decoders already built into your browser.",
           "Your files are processed on your device and are never uploaded. That keeps private recordings private, but it also means the work depends on your browser and your device: which formats open is up to the browser, and long or very large files take time and memory.",
         ],
         faqs: [
@@ -367,13 +367,13 @@ export const categories: CategoryConfig[] = [
       es: {
         slug: "audio-y-video",
         name: "Audio y vídeo",
-        title: "Herramientas de audio y vídeo gratis: recorta, convierte, crea GIF",
+        title: "Herramientas de audio y vídeo gratis: recorta, comprime, convierte y crea GIF",
         metaDescription:
-          "Herramientas gratuitas de audio y vídeo en tu navegador: recorta audio, extrae el sonido de un vídeo como MP3 y convierte un clip en un GIF animado. No se sube nada.",
+          "Herramientas gratuitas de audio y vídeo en tu navegador: recorta y comprime vídeos, recorta audio, extrae el sonido de un vídeo como MP3 y convierte un clip en un GIF animado. No se sube nada.",
         h1: "Herramientas de audio y vídeo",
-        blurb: "Recorta audio, crea GIF, extrae sonido",
+        blurb: "Recorta y comprime vídeo, crea GIF, extrae sonido",
         intro: [
-          "Estas herramientas resuelven los trabajos pequeños con sonido y vídeo: cortar un fragmento de una grabación, sacar la pista de audio de un vídeo o convertir un clip corto en un GIF animado. Usan los decodificadores de audio y vídeo que ya trae tu navegador.",
+          "Estas herramientas resuelven los trabajos pequeños con sonido y vídeo: cortar un fragmento de una grabación o de un vídeo, reducir el peso de un vídeo para que quepa en un límite de subida, sacar la pista de audio de un vídeo o convertir un clip corto en un GIF animado. Usan los decodificadores de audio y vídeo que ya trae tu navegador.",
           "Tus archivos se procesan en tu dispositivo y nunca se suben. Eso mantiene privadas las grabaciones, pero también significa que el resultado depende de tu navegador y tu dispositivo: los formatos que se abren los decide el navegador, y los archivos largos o muy grandes tardan y consumen memoria.",
         ],
         faqs: [
