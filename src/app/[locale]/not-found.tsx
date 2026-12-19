@@ -1,24 +1,15 @@
-import Link from "next/link";
-import { defaultLocale } from "@/i18n/config";
+import NotFoundContent from "@/components/NotFoundContent";
 import { getDictionary } from "@/i18n/dictionary";
+import { notFoundLocale } from "@/lib/not-found-locale";
 
+/**
+ * 404 shown for `notFound()` calls inside the locale subtree (rendered
+ * within the locale layout, so header and footer come from there). The
+ * locale is recovered from the request path; unmatched routes at the root
+ * are handled by `app/global-not-found.tsx` instead.
+ */
 export default async function NotFound() {
-  const dict = await getDictionary(defaultLocale);
-  return (
-    <div className="container-page" style={{ textAlign: "center", padding: "5rem 1rem" }}>
-      <p style={{ fontSize: "4.5rem", fontWeight: 800, lineHeight: 1, background: "linear-gradient(135deg, rgb(var(--brand)), rgb(var(--brand-2)))", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>404</p>
-      <h1 className="page-title">{dict.notFound.title}</h1>
-      <p className="page-tagline" style={{ marginInline: "auto" }}>
-        {dict.notFound.text}
-      </p>
-      <div style={{ marginTop: "2rem", display: "flex", flexWrap: "wrap", justifyContent: "center", gap: ".75rem" }}>
-        <Link href={`/${defaultLocale}`} className="btn btn-primary">
-          {dict.notFound.home}
-        </Link>
-        <Link href={`/${defaultLocale}/tools`} className="btn">
-          {dict.notFound.tools}
-        </Link>
-      </div>
-    </div>
-  );
+  const locale = await notFoundLocale();
+  const dict = await getDictionary(locale);
+  return <NotFoundContent locale={locale} dict={dict} />;
 }
