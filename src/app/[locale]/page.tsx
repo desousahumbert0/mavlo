@@ -178,6 +178,15 @@ export default async function HomePage({ params }: Props) {
           </div>
         </section>
 
+        <section className="section" style={{ paddingTop: 0 }} aria-labelledby="home-about">
+          <div className="section__head">
+            <h2 id="home-about" className="section__title">
+              {dict.home.aboutTitle}
+            </h2>
+          </div>
+          <p style={{ maxWidth: "46rem", color: "rgb(var(--muted))", lineHeight: 1.7, margin: 0 }}>{dict.home.aboutText}</p>
+        </section>
+
         <section className="section" style={{ paddingTop: 0 }}>
           <div className="cta">
             <div>
