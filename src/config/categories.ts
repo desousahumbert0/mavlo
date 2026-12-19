@@ -28,7 +28,7 @@ export const categories: CategoryConfig[] = [
       en: {
         slug: "calculators",
         name: "Calculators",
-        title: "Free Online Calculators: Percentages, Age, Dates, BMI, Loans & More",
+        title: "Free Online Calculators: Age, Dates, BMI & Loans",
         metaDescription:
           "Free online calculators for everyday numbers: percentages, exact age, date differences, BMI, loan payments and aspect ratio. Instant answers with clear formulas, all in your browser.",
         h1: "Online calculators",
@@ -51,7 +51,7 @@ export const categories: CategoryConfig[] = [
       es: {
         slug: "calculadoras",
         name: "Calculadoras",
-        title: "Calculadoras online gratis: porcentajes, edad, fechas, IMC y préstamos",
+        title: "Calculadoras gratis: edad, fechas, IMC y préstamos",
         metaDescription:
           "Calculadoras online gratuitas para el día a día: porcentajes, edad exacta, diferencia entre fechas, IMC, cuotas de préstamos y relación de aspecto. Resultados al instante con fórmulas claras, en tu navegador.",
         h1: "Calculadoras online",
@@ -132,7 +132,7 @@ export const categories: CategoryConfig[] = [
       en: {
         slug: "image-tools",
         name: "Image tools",
-        title: "Free Online Image Tools: Compress, Convert, Resize & Remove Backgrounds",
+        title: "Free Online Image Tools: Compress, Resize & Remove BG",
         metaDescription:
           "Free image tools that run in your browser: compress and resize photos, convert HEIC to JPG, remove backgrounds, crop, add watermarks, make collages and GIFs and extract text from images. Nothing is uploaded.",
         h1: "Image tools",
