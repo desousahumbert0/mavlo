@@ -10,9 +10,9 @@ export const tool: ToolModule = {
     texts: {
       en: {
         name: "Date Calculator",
-        title: "Date Calculator: Days Between Dates, Add or Subtract",
+        title: "Date Calculator: Add or Subtract & Days Between Dates",
         metaDescription:
-          "Count the days between two dates, including weekdays and weeks, or add and subtract years, months, weeks and days from any date. Free, exact and private.",
+          "Add or subtract days, weeks, months and years from any date, or count the exact days between two dates, including weekdays. Free and private.",
         h1: "Date Calculator",
         tagline: "Days between two dates, or add and subtract time from a date.",
       },
@@ -48,6 +48,7 @@ export const tool: ToolModule = {
         { title: "Days between 1 January and 31 December 2024", body: "2024 is a leap year, so the difference is 365 days, or 52 weeks and 1 day. Including both the first and last day gives 366 days." },
         { title: "A date 90 days after 15 October 2026", body: "Choose Add, enter 90 days and the result is 13 January 2027, which falls on a Wednesday." },
         { title: "Adding one month to 31 January", body: "February has no 31st, so the result is the last day of February: 28 February, or 29 February in a leap year." },
+        { title: "45 days before 1 February", body: "Choose Subtract, pick 1 February 2027 and enter 45 days. The result is 18 December 2026, which falls on a Friday." },
       ],
       useCases: [
         "Counting the days left until a deadline, trip, exam or due date.",
@@ -65,6 +66,7 @@ export const tool: ToolModule = {
         { q: "What does adding a month do on the 31st?", a: "If the next month has fewer days, the result is the last day of that month. For example, 31 January plus one month is 28 February, or 29 February in a leap year." },
         { q: "Are weekends and holidays excluded from the weekday count?", a: "Weekends are excluded because the weekday count only includes Monday to Friday. Public holidays are not excluded, because they vary by country, region and year." },
         { q: "Can I subtract a date from a later date?", a: "Order does not matter in difference mode. If the end date is earlier than the start date, the calculator swaps them for you and tells you it did." },
+        { q: "What date is 45 days before February 1?", a: "Pick February 1 as the start date, choose Subtract and enter 45 days. For February 1, 2027 the result is December 18, 2026. The same steps work with any start date and any number of days, weeks, months or years." },
       ],
     },
   },
