@@ -85,6 +85,12 @@ export default async function ToolPage({ params }: Props) {
         </div>
       </header>
 
+      {c.quickAnswer && (
+        <section aria-label={t.name} className="quick-answer">
+          <p>{c.quickAnswer}</p>
+        </section>
+      )}
+
       <section aria-label={t.name} className="workbench">
         <TrProvider locale={locale} dict={uiDict}>
           <Tool locale={locale} />
