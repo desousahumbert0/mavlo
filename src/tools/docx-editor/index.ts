@@ -13,14 +13,14 @@ export const tool: ToolModule = {
         title: "Online Word Editor: Edit DOCX Files Free",
         metaDescription:
           "Open a Word .docx file, edit the text with basic formatting, lists, tables, links and images, and save it again as .docx. Runs in your browser; nothing is uploaded.",
-        h1: "Word Document Editor (DOCX)",
+        h1: "Online Word Editor (DOCX)",
         tagline: "Open a .docx, make your changes and save it again, without uploading anything.",
       },
       es: {
         "name": "Editor de documentos Word",
         "title": "Editor de Word online: edita archivos DOCX gratis",
         "metaDescription": "Abre un archivo .docx de Word, edita el texto con formato básico, listas, tablas, enlaces e imágenes y guárdalo de nuevo. En tu navegador, sin subir nada.",
-        "h1": "Editor de documentos Word (DOCX)",
+        "h1": "Editor de Word online (DOCX)",
         "tagline": "Abre un .docx, haz tus cambios y guárdalo de nuevo, sin subir nada."
       },
     },
