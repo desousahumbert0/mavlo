@@ -4,8 +4,8 @@ export const es: ToolEs = {
   slug: "calculadora-de-fechas",
   texts: {
     name: "Calculadora de fechas",
-    title: "Calculadora de fechas: días entre fechas, sumar o restar",
-    metaDescription: "Cuenta los días entre dos fechas, con días laborables y semanas, o suma y resta años, meses, semanas y días a cualquier fecha. Gratis, exacta y privada.",
+    title: "Calculadora de fechas: días entre dos fechas y sumar días",
+    metaDescription: "Suma o resta días, semanas, meses y años a cualquier fecha, o cuenta los días exactos entre dos fechas, con días laborables. Gratis, exacta y privada.",
     h1: "Calculadora de fechas",
     tagline: "Días entre dos fechas, o suma y resta tiempo a una fecha.",
   },
@@ -35,6 +35,7 @@ export const es: ToolEs = {
       { title: "Días entre el 1 de enero y el 31 de diciembre de 2024", body: "2024 es bisiesto, así que la diferencia es de 365 días, o 52 semanas y 1 día. Contando el primer y el último día salen 366 días." },
       { title: "Una fecha 90 días después del 15 de octubre de 2026", body: "Elige Sumar, escribe 90 días y el resultado es el 13 de enero de 2027, que cae en miércoles." },
       { title: "Sumar un mes al 31 de enero", body: "Febrero no tiene día 31, así que el resultado es el último día de febrero: el 28, o el 29 en año bisiesto." },
+      { title: "45 días antes del 1 de febrero", body: "Elige Restar, selecciona el 1 de febrero de 2027 y escribe 45 días. El resultado es el 18 de diciembre de 2026, que cae en viernes." },
     ],
     useCases: [
       "Contar los días que faltan para un plazo, un viaje, un examen o una fecha de parto.",
@@ -52,6 +53,7 @@ export const es: ToolEs = {
       { q: "¿Qué pasa al sumar un mes a un día 31?", a: "Si el mes siguiente tiene menos días, el resultado es su último día. Por ejemplo, 31 de enero más un mes es el 28 de febrero, o el 29 en año bisiesto." },
       { q: "¿Se excluyen fines de semana y festivos del recuento de días laborables?", a: "Los fines de semana se excluyen porque solo se cuentan de lunes a viernes. Los festivos no, porque varían según el país, la región y el año." },
       { q: "¿Puedo restar una fecha a otra posterior?", a: "El orden no importa en el modo diferencia. Si la fecha final es anterior a la inicial, la calculadora las intercambia y te lo indica." },
+      { q: "¿Qué fecha es 45 días antes del 1 de febrero?", a: "Elige el 1 de febrero como fecha de inicio, selecciona Restar e introduce 45 días. Para el 1 de febrero de 2027 el resultado es el 18 de diciembre de 2026. Los mismos pasos sirven para cualquier fecha y cualquier cantidad de días, semanas, meses o años." },
     ],
   },
 };
