@@ -282,6 +282,8 @@ h1, h2, h3 { letter-spacing: -0.02em; text-wrap: balance; }
   .page-tagline { margin-top: .6rem; max-width: 42rem; font-size: 1.1rem; color: rgb(var(--muted)); }
   .badges { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
   .badge { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .7rem; border-radius: 999px; font-size: .78rem; font-weight: 700; color: rgb(var(--brand)); background: rgb(var(--brand-soft)); border: 1px solid rgb(var(--brand) / .2); }
+  .quick-answer { margin-top: 1.25rem; padding: 1rem 1.1rem; background: rgb(var(--brand-soft)); border: 1px solid rgb(var(--brand) / .25); border-left: 4px solid rgb(var(--brand)); border-radius: 1rem; }
+  .quick-answer p { line-height: 1.65; }
   .workbench { position: relative; margin-top: 1.5rem; padding: 1.1rem; background: rgb(var(--surface)); border: 1px solid rgb(var(--line)); border-radius: 1.5rem; box-shadow: var(--shadow-md); overflow: hidden; }
   .workbench::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, rgb(var(--brand)), rgb(var(--brand-2))); }
   @media (min-width: 640px) { .workbench { padding: 1.6rem; } }
