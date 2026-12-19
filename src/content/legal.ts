@@ -21,7 +21,7 @@ const email = siteConfig.contactEmail;
 export const legalContent: ByLocale<Record<LegalId, LegalPageContent>> = {
   en: {
     about: {
-      title: `About ${brand}`,
+      title: "About",
       metaDescription: `${brand} offers free online calculators, converters, image and PDF tools that run in your browser, so your files and data stay on your device.`,
       h1: `About ${brand}`,
       intro: `${brand} is a collection of free online tools for everyday tasks: calculating ages and dates, converting units, compressing images, editing and merging PDFs, editing Word documents and more.`,
@@ -213,7 +213,7 @@ export const legalContent: ByLocale<Record<LegalId, LegalPageContent>> = {
 
   es: {
     about: {
-      title: `Acerca de ${brand}`,
+      title: "Acerca de",
       metaDescription: `${brand} ofrece calculadoras, conversores y herramientas de imagen, PDF y texto gratuitas que se ejecutan en tu navegador, para que tus archivos y datos se queden en tu dispositivo.`,
       h1: `Acerca de ${brand}`,
       intro: `${brand} es una colección de herramientas online gratuitas para tareas cotidianas: calcular edades y fechas, convertir unidades, comprimir imágenes, editar y unir PDF, editar documentos de Word y más.`,
