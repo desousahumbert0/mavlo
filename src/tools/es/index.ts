@@ -38,6 +38,7 @@ import { es as removeImageBackground } from "./remove-image-background";
 import { es as addWatermark } from "./add-watermark";
 import { es as photoCollage } from "./photo-collage";
 import { es as onlineTimer } from "./online-timer";
+import { es as romanNumeralConverter } from "./roman-numeral-converter";
 
 /** Spanish pages for the tools that do not carry their own Spanish text (the two editors do). Keyed by tool id. */
 export const spanishTools: Record<string, ToolEs> = {
@@ -80,4 +81,5 @@ export const spanishTools: Record<string, ToolEs> = {
   "add-watermark": addWatermark,
   "photo-collage": photoCollage,
   "online-timer": onlineTimer,
+  "roman-numeral-converter": romanNumeralConverter,
 };
