@@ -4,9 +4,9 @@ export const es: ToolEs = {
   slug: "lector-de-codigos-qr",
   texts: {
     name: "Lector de códigos QR",
-    title: "Lector de códigos QR: lee un QR desde una imagen online",
+    title: "Escanear código QR desde una imagen: lector de QR online",
     metaDescription: "Sube una foto o una captura y lee el código QR que contiene. Mira el enlace, los datos wifi o el texto antes de decidir qué hacer. No se sube ni se abre nada.",
-    h1: "Lector de códigos QR",
+    h1: "Escanear código QR desde una imagen",
     tagline: "Lee códigos QR desde una imagen y mira qué contienen antes de abrir nada.",
   },
   keywords: ["lector qr", "escáner qr", "escanear qr", "leer código qr", "qr desde imagen", "qr desde captura", "decodificar qr", "lector de códigos de barras"],
