@@ -18,7 +18,7 @@ export const tool: ToolModule = {
       },
     },
     keywords: ["length", "distance", "convert", "metric", "imperial", "cm", "inches", "inch", "feet", "foot", "meters", "metres", "miles", "km", "kilometers", "yards", "mm", "height"],
-    related: ["weight-converter", "percentage-calculator"],
+    related: ["weight-converter", "percentage-calculator", "roman-numeral-converter"],
     presets: [
       { label: "CM to Inches", query: "from=cm&to=in", keywords: ["centimeters to inches", "cm to in"] },
       { label: "Inches to CM", query: "from=in&to=cm", keywords: ["inches to centimeters", "in to cm"] },
