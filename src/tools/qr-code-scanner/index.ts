@@ -10,17 +10,17 @@ export const tool: ToolModule = {
     texts: {
       en: {
         name: "QR Code Scanner",
-        title: "QR Code Scanner: Read a QR Code From an Image Online",
+        title: "Scan a QR Code From an Image: QR Code Scanner Online",
         metaDescription:
           "Upload a picture or screenshot and read the QR code in it. See the link, Wi-Fi details or text before you decide what to do. Nothing is uploaded or opened for you.",
-        h1: "QR Code Scanner",
+        h1: "Scan a QR Code From an Image",
         tagline: "Read QR codes from an image, and see what is inside before you open anything.",
       },
     },
     keywords: ["qr scanner", "qr reader", "scan qr code", "read qr code", "qr code from image", "qr from screenshot", "decode qr", "qr decoder", "scan image", "barcode reader"],
     related: ["qr-code-generator", "image-to-text", "image-converter"],
     flags: { new: true },
-    updated: "2026-10-12",
+    updated: "2026-12-19",
   },
   content: {
     en: {
