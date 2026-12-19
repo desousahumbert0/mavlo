@@ -20,10 +20,12 @@ export const tool: ToolModule = {
     keywords: ["date", "days between dates", "date difference", "add days", "subtract days", "business days", "weekdays", "countdown", "days until", "calendar"],
     related: ["age-calculator", "percentage-calculator"],
     flags: { new: true },
-    updated: "2026-10-05",
+    updated: "2026-12-19",
   },
   content: {
     en: {
+      quickAnswer:
+        "Quick answer: to find how many days there are between two dates, pick the start date and the end date above and the calculator returns the exact number of days, broken down into years, months and days. For example, from November 15 to December 18 there are 33 days. It also works in the other direction: add to or subtract from a date (years, months, weeks and days) and see the resulting date and weekday right away.",
       intro: [
         "The date calculator answers the two questions people ask about calendars most often: how much time is there between two dates, and what date is it after adding or subtracting some time? Use it to count down to a deadline, work out the length of a contract or find the date that is 90 days from now.",
         "In difference mode you get the span in years, months and days, plus the total number of days, weeks and weekdays. In add and subtract mode you enter any combination of years, months, weeks and days and see the resulting date and weekday.",
