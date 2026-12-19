@@ -20,10 +20,12 @@ export const tool: ToolModule = {
     keywords: ["age", "how old am i", "birthday", "date of birth", "birth date", "dob", "years old", "calculate age", "next birthday"],
     related: ["date-calculator", "percentage-calculator"],
     flags: { popular: true },
-    updated: "2026-10-05",
+    updated: "2026-12-19",
   },
   content: {
     en: {
+      quickAnswer:
+        "Quick answer: to calculate an age from a date of birth, enter the birth date above and the calculator shows the exact age in years, months and days as of today. For example, if you were born in 2002, you turn 24 in 2026 (23 until your birthday arrives), and someone born in 2013 is 13 years old in 2026, or 12 until their birthday.",
       intro: [
         "This age calculator tells you exactly how old someone is, down to the day. Enter a date of birth and it returns the age in years, months and days, together with the total number of months, weeks, days and hours lived, the weekday of the birth date and the countdown to the next birthday.",
         "By default the age is calculated as of today, but you can change the “Age at” date to find out how old someone was on a past date or will be on a future one, for example on the first day of school or on a retirement date.",
