@@ -4,7 +4,7 @@ export const es: ToolEs = {
   slug: "conversor-de-numeros-romanos",
   texts: {
     name: "Conversor de números romanos",
-    title: "Conversor de números romanos: de números a romanos y al revés",
+    title: "Conversor de números romanos online",
     metaDescription: "Convierte números a números romanos y números romanos a números, del 1 al 3999, con validación al instante, ejemplos resueltos y la tabla completa de símbolos.",
     h1: "Conversor de números romanos",
     tagline: "De números a números romanos y al revés, con validación estricta de las reglas clásicas.",
