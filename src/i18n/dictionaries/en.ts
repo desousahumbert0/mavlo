@@ -19,7 +19,7 @@ const en = {
   home: {
     title: "{brand}: Free Online Tools for Calculators, Converters, PDF & Images",
     description:
-      "Fast, free online tools that run in your browser: age and date calculators, unit converters, image compressor, HEIC to JPG, QR codes, PDF merge and more. No sign-up, no uploads.",
+      "Fast, free online tools that run in your browser: edit and sign PDFs, convert PDF to Word, compress and resize images, remove backgrounds, calculators, converters, QR codes and more. No sign-up, no uploads.",
     h1: "Free online tools that work in your browser",
     subtitle:
       "Calculators, converters, image and PDF tools. Everything runs on your device, so your files stay private and results appear instantly.",
@@ -33,6 +33,9 @@ const en = {
     showcaseText:
       "Real tools from the catalogue, ready to open. Everything runs in your browser: no uploads, no sign-up, results on your device.",
     showcaseOpen: "Open tool",
+    aboutTitle: "What is Mavlo?",
+    aboutText:
+      "Mavlo is a collection of free online tools for the small jobs that come up every day: editing a PDF before you send it, shrinking a photo for an upload form, working out a percentage, converting a shoe size or turning a video clip into a GIF. Every tool runs entirely in your browser — your files are processed on your own device and never uploaded to a server — so Mavlo is fast, private and free to use without an account.",
     browse: "Find the right tool",
     browseHint: "Every tool, grouped by category.",
     viewAll: "View all",
