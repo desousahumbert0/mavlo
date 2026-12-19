@@ -10,7 +10,7 @@ export const tool: ToolModule = {
     texts: {
       en: {
         name: "Word Document Editor",
-        title: "Word Document Editor: Open, Edit & Save .docx Online",
+        title: "Online Word Editor: Edit DOCX Files Free",
         metaDescription:
           "Open a Word .docx file, edit the text with basic formatting, lists, tables, links and images, and save it again as .docx. Runs in your browser; nothing is uploaded.",
         h1: "Word Document Editor (DOCX)",
@@ -18,7 +18,7 @@ export const tool: ToolModule = {
       },
       es: {
         "name": "Editor de documentos Word",
-        "title": "Editor de Word online: abre, edita y guarda archivos .docx",
+        "title": "Editor de Word online: edita archivos DOCX gratis",
         "metaDescription": "Abre un archivo .docx de Word, edita el texto con formato básico, listas, tablas, enlaces e imágenes y guárdalo de nuevo. En tu navegador, sin subir nada.",
         "h1": "Editor de documentos Word (DOCX)",
         "tagline": "Abre un .docx, haz tus cambios y guárdalo de nuevo, sin subir nada."
@@ -27,7 +27,7 @@ export const tool: ToolModule = {
     keywords: ["docx editor", "word editor", "edit docx", "edit word document online", "open docx", "docx online", "word document", "doc editor", "write document", "text editor", "rich text editor", "docx viewer", "editor de word", "editar word", "editar docx", "abrir docx", "documento word", "procesador de texto", "editor de texto", "word online"],
     related: ["word-counter", "case-converter", "pdf-editor"],
     flags: { new: true, popular: true, recommended: true },
-    updated: "2026-10-31",
+    updated: "2026-12-19",
   },
   content: {
     en: {
@@ -70,6 +70,7 @@ export const tool: ToolModule = {
         { q: "Can I open .doc files?", a: "No, only .docx. Open an old .doc file in Word or LibreOffice, save it as .docx, and then open it here." },
         { q: "Can I use it for a document with a complex layout?", a: "It is not recommended. Because the saved file is rebuilt from the edited text, complex layouts are simplified. Edit those documents in a full word processor." },
         { q: "Does it work with password-protected files?", a: "No. A protected .docx cannot be read. Remove the password in your word processor first." },
+        { q: "Can I edit a Word document online without installing Word?", a: "Yes. This editor runs entirely in your browser, so there is nothing to install and no account to create: open a .docx file, change the text and the basic formatting, and download the result as a new .docx that opens in Word, LibreOffice and Google Docs. The file is never uploaded, so it works on any computer, tablet or phone with a modern browser. It suits quick text changes and simple documents; for files whose layout matters, use a full word processor, because complex formatting is not kept." },
       ],
     },
     es: {
@@ -135,6 +136,10 @@ export const tool: ToolModule = {
         {
           "q": "¿Funciona con archivos protegidos con contraseña?",
           "a": "No. Un .docx protegido no se puede leer. Quita antes la contraseña en tu procesador de textos."
+        },
+        {
+          "q": "¿Puedo editar un documento de Word online sin instalar Word?",
+          "a": "Sí. Este editor funciona por completo en tu navegador, así que no hay nada que instalar ni ninguna cuenta que crear: abre un archivo .docx, cambia el texto y el formato básico y descarga el resultado como un .docx nuevo que se abre en Word, LibreOffice y Google Docs. El archivo nunca se sube, así que funciona en cualquier ordenador, tableta o móvil con un navegador moderno. Sirve para cambios rápidos de texto y documentos sencillos; para archivos en los que importa el diseño, usa un procesador de textos completo, porque el formato complejo no se conserva."
         }
       ]
     },
