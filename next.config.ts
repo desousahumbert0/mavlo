@@ -28,6 +28,10 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   trailingSlash: false,
+  // The root layout lives under /[locale], so unmatched routes need the
+  // global not-found page (src/app/global-not-found.tsx) instead of the
+  // Next.js default 404.
+  experimental: { globalNotFound: true },
   async redirects() {
     return [
       { source: "/", destination: `/${defaultLocale}`, permanent: false },
