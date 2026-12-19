@@ -11,6 +11,8 @@ export const es: ToolEs = {
   },
   keywords: ["edad", "cuántos años tengo", "cumpleaños", "fecha de nacimiento", "calcular edad", "años cumplidos", "próximo cumpleaños", "días vividos"],
   content: {
+    quickAnswer:
+      "Respuesta rápida: para calcular la edad con la fecha de nacimiento, introduce arriba la fecha y obtendrás la edad exacta en años, meses y días a día de hoy. Por ejemplo, si naciste en 2002, en 2026 cumples 24 años (23 si tu cumpleaños aún no ha llegado), y si alguien nace en 2013, en 2026 tiene 13 años, o 12 hasta que llegue su cumpleaños.",
     intro: [
       "Esta calculadora de edad te dice exactamente cuántos años tiene alguien, hasta el día. Introduce una fecha de nacimiento y obtendrás la edad en años, meses y días, junto con el total de meses, semanas, días y horas vividos, el día de la semana en que nació y la cuenta atrás hasta el próximo cumpleaños.",
       "Por defecto la edad se calcula a fecha de hoy, pero puedes cambiar la fecha de «Edad a» para saber qué edad tenía alguien en una fecha pasada o qué edad tendrá en una futura, por ejemplo el primer día de colegio o el día de la jubilación.",
