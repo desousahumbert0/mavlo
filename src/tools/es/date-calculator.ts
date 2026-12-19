@@ -11,6 +11,8 @@ export const es: ToolEs = {
   },
   keywords: ["fecha", "días entre fechas", "diferencia de fechas", "sumar días", "restar días", "días laborables", "cuenta atrás", "días hasta", "calendario"],
   content: {
+    quickAnswer:
+      "Respuesta rápida: para saber cuántos días hay de una fecha a otra solo tienes que elegir arriba la fecha de inicio y la de fin: la calculadora te da los días exactos y te permite contar días, meses y años entre dos fechas con su desglose. Por ejemplo, del 1 de julio al 31 de diciembre hay 183 días. También sirve como contador de días a partir de una fecha y puede sumar o restar días, semanas, meses y años a cualquier fecha para saber qué día será.",
     intro: [
       "La calculadora de fechas responde a las dos preguntas más habituales sobre calendarios: cuánto tiempo hay entre dos fechas y qué fecha resulta al sumar o restar un periodo. Sirve para contar los días hasta un plazo, calcular la duración de un contrato o saber qué día será dentro de 90 días.",
       "En el modo diferencia obtienes el intervalo en años, meses y días, además del total de días, semanas y días laborables. En el modo sumar o restar introduces cualquier combinación de años, meses, semanas y días y ves la fecha resultante y su día de la semana.",
