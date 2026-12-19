@@ -16,6 +16,8 @@ export type ToolTexts = {
 };
 
 export type ToolContent = {
+  /** One-paragraph direct answer shown above the tool, aimed at long question-style searches. */
+  quickAnswer?: string;
   intro: string[];
   howTo: string[];
   howItWorks: { paragraphs: string[]; formula?: string };
