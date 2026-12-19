@@ -4,7 +4,7 @@ export const es: ToolEs = {
   slug: "calculadora-de-fechas",
   texts: {
     name: "Calculadora de fechas",
-    title: "Calculadora de fechas: días entre dos fechas y sumar días",
+    title: "Calculadora de fechas: días entre fechas, sumar días",
     metaDescription: "Suma o resta días, semanas, meses y años a cualquier fecha, o cuenta los días exactos entre dos fechas, con días laborables. Gratis, exacta y privada.",
     h1: "Calculadora de fechas",
     tagline: "Días entre dos fechas, o suma y resta tiempo a una fecha.",
