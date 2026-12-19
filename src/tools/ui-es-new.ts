@@ -1,5 +1,21 @@
 // Spanish interface texts of the tools added in December 2026. Merged into uiEs (see ui-es.ts).
 export const uiEsNew: Record<string, Record<string, string>> = {
+ "roman-numeral-converter": {
+  "Number to Roman numerals": "De número a números romanos",
+  "Roman numerals to number": "De números romanos a número",
+  "Number (1 to 3999)": "Número (del 1 al 3999)",
+  "Roman numeral": "Número romano",
+  "Copy": "Copiar",
+  "Copied": "Copiado",
+  "Enter a whole number between 1 and 3999.": "Introduce un número entero entre 1 y 3999.",
+  "Use only the symbols I, V, X, L, C, D and M.": "Usa solo los símbolos I, V, X, L, C, D y M.",
+  "That is not a standard Roman numeral. Check the order of the symbols: forms like IIII, IC or VX are not valid.": "No es un número romano estándar. Revisa el orden de los símbolos: formas como IIII, IC o VX no son válidas.",
+  "Symbol values": "Valor de los símbolos",
+  "Symbol": "Símbolo",
+  "Value": "Valor",
+  "Subtractive pairs": "Parejas de resta",
+  "A smaller symbol before a larger one is subtracted: IV is 5 − 1 = 4, and CM is 1000 − 100 = 900.": "Un símbolo menor antes de uno mayor se resta: IV es 5 − 1 = 4, y CM es 1000 − 100 = 900.",
+ },
  "bmi-calculator": {
   "To reach the healthy range you would need about {0} more.": "Para llegar al rango saludable necesitarías unos {0} más.",
   "To reach the healthy range you would need about {0} less.": "Para llegar al rango saludable necesitarías unos {0} menos.",
