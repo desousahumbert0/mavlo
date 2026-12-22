@@ -39,6 +39,10 @@ import { es as addWatermark } from "./add-watermark";
 import { es as photoCollage } from "./photo-collage";
 import { es as onlineTimer } from "./online-timer";
 import { es as romanNumeralConverter } from "./roman-numeral-converter";
+import { es as pdfToPng } from "./pdf-to-png";
+import { es as jpgToPng } from "./jpg-to-png";
+import { es as pngToJpg } from "./png-to-jpg";
+import { es as webpToJpg } from "./webp-to-jpg";
 
 /** Spanish pages for the tools that do not carry their own Spanish text (the two editors do). Keyed by tool id. */
 export const spanishTools: Record<string, ToolEs> = {
@@ -82,4 +86,8 @@ export const spanishTools: Record<string, ToolEs> = {
   "photo-collage": photoCollage,
   "online-timer": onlineTimer,
   "roman-numeral-converter": romanNumeralConverter,
+  "webp-to-jpg": webpToJpg,
+  "png-to-jpg": pngToJpg,
+  "jpg-to-png": jpgToPng,
+  "pdf-to-png": pdfToPng,
 };

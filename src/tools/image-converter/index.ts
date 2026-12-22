@@ -18,7 +18,7 @@ export const tool: ToolModule = {
       },
     },
     keywords: ["image converter", "convert image", "jpg to png", "png to jpg", "webp to jpg", "jpg to webp", "png to webp", "webp to png", "jpeg to png", "image format", "change format", "file format"],
-    related: ["image-compressor", "image-resizer", "heic-to-jpg"],
+    related: ["webp-to-jpg", "png-to-jpg", "jpg-to-png", "image-compressor", "heic-to-jpg"],
     presets: [
       { label: "JPG to PNG", query: "to=png", keywords: ["jpeg to png"] },
       { label: "PNG to JPG", query: "to=jpeg", keywords: ["png to jpeg"] },

@@ -51,6 +51,10 @@ import { tool as addWatermark } from "./add-watermark";
 import { tool as photoCollage } from "./photo-collage";
 import { tool as onlineTimer } from "./online-timer";
 import { tool as romanNumeralConverter } from "./roman-numeral-converter";
+import { tool as webpToJpg } from "./webp-to-jpg";
+import { tool as pngToJpg } from "./png-to-jpg";
+import { tool as jpgToPng } from "./jpg-to-png";
+import { tool as pdfToPng } from "./pdf-to-png";
 import { spanishTools } from "./es";
 
 const baseTools: ToolModule[] = [
@@ -96,6 +100,10 @@ const baseTools: ToolModule[] = [
   photoCollage,
   onlineTimer,
   romanNumeralConverter,
+  webpToJpg,
+  pngToJpg,
+  jpgToPng,
+  pdfToPng,
 ];
 
 /** Adds the Spanish page of every tool that does not carry its own (the two editors are already bilingual). */

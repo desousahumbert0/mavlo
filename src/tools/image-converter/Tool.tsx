@@ -14,10 +14,10 @@ let nextId = 1;
 
 type Entry = { id: number; file: File; status: "ready" | "working" | "done" | "error"; blob?: Blob; name?: string; error?: string; alpha?: boolean };
 
-export default function ImageConverter() {
+export default function ImageConverter({ defaultTarget }: { defaultTarget?: OutputMime; locale?: string } = {}) {
   const tr = useTr();
   const [entries, setEntries] = useState<Entry[]>([]);
-  const [target, setTarget] = useState<OutputMime>("image/webp");
+  const [target, setTarget] = useState<OutputMime>(defaultTarget ?? "image/webp");
   const [quality, setQuality] = useState(90);
   const [busy, setBusy] = useState(false);
   const [skipped, setSkipped] = useState<string[]>([]);

@@ -18,7 +18,7 @@ export const tool: ToolModule = {
       },
     },
     keywords: ["pdf to jpg", "pdf to jpeg", "pdf to png", "pdf to image", "convert pdf", "pdf pages to images", "pdf screenshot", "extract pages as images", "pdf converter"],
-    related: ["split-pdf", "jpg-to-pdf", "image-converter"],
+    related: ["pdf-to-png", "split-pdf", "jpg-to-pdf", "image-converter"],
     flags: { new: true, popular: true },
     updated: "2026-10-12",
   },

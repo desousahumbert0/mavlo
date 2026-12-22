@@ -13,13 +13,13 @@ import { createZip, uniqueNames } from "@/lib/zip";
 type Img = { name: string; blob: Blob; url: string; page: number; w: number; h: number };
 const MAX_PAGES = 200;
 
-export default function PdfToJpg() {
+export default function PdfToJpg({ defaultMime }: { defaultMime?: "image/jpeg" | "image/png"; locale?: string } = {}) {
   const tr = useTr();
   const [file, setFile] = useState<File | null>(null);
   const [bytes, setBytes] = useState<Uint8Array | null>(null);
   const [count, setCount] = useState(0);
   const [spec, setSpec] = useState("");
-  const [mime, setMime] = useState<"image/jpeg" | "image/png">("image/jpeg");
+  const [mime, setMime] = useState<"image/jpeg" | "image/png">(defaultMime ?? "image/jpeg");
   const [dpi, setDpi] = useState(150);
   const [quality, setQuality] = useState(85);
   const [busy, setBusy] = useState(false);
