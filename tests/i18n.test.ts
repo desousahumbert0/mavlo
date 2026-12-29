@@ -52,10 +52,10 @@ test("every category has a Spanish translation with a unique slug", () => {
   }
 });
 
-test("all 46 tools are published in Spanish with real Spanish content", () => {
+test("all 50 tools are published in Spanish with real Spanish content", () => {
   const es = toolsForLocale("es").map((t) => t.config.id).sort();
   const en = toolsForLocale("en").map((t) => t.config.id).sort();
-  assert.equal(es.length, 46);
+  assert.equal(es.length, 50);
   assert.deepEqual(es, en);
   assert.equal(getToolBySlug("es", "editor-de-pdf")?.config.id, "pdf-editor");
   assert.equal(getToolBySlug("es", "editor-de-documentos-word")?.config.id, "docx-editor");

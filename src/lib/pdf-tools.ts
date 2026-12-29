@@ -1,5 +1,5 @@
 /** PDF operations built on pdf-lib. Work in the browser and in Node (used by the tests). */
-import { PDFDocument } from "pdf-lib";
+import { PDFDocument, degrees } from "pdf-lib";
 
 export async function pageCountOf(bytes: Uint8Array): Promise<number> {
   const doc = await PDFDocument.load(bytes, { updateMetadata: false });
@@ -14,6 +14,23 @@ export async function extractPages(bytes: Uint8Array, indices: number[]): Promis
   const pages = await out.copyPages(src, indices);
   pages.forEach((p) => out.addPage(p));
   return out.save();
+}
+
+/** Current rotation of every page, in degrees (0, 90, 180 or 270). */
+export async function pageRotationsOf(bytes: Uint8Array): Promise<number[]> {
+  const doc = await PDFDocument.load(bytes, { updateMetadata: false });
+  return doc.getPages().map((p) => ((p.getRotation().angle % 360) + 360) % 360);
+}
+
+/** Adds `added[i]` degrees (clockwise, multiples of 90) to the rotation page i already has. */
+export async function rotatePdfPages(bytes: Uint8Array, added: number[]): Promise<Uint8Array> {
+  const doc = await PDFDocument.load(bytes, { updateMetadata: false });
+  const pages = doc.getPages();
+  pages.forEach((p, i) => {
+    const extra = (((added[i] ?? 0) % 360) + 360) % 360;
+    if (extra !== 0) p.setRotation(degrees((((p.getRotation().angle + extra) % 360) + 360) % 360));
+  });
+  return doc.save();
 }
 
 /** Lossless clean-up: rewrites the file with compressed object streams. Often saves little. */

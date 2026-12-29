@@ -55,6 +55,10 @@ import { tool as webpToJpg } from "./webp-to-jpg";
 import { tool as pngToJpg } from "./png-to-jpg";
 import { tool as jpgToPng } from "./jpg-to-png";
 import { tool as pdfToPng } from "./pdf-to-png";
+import { tool as svgToPng } from "./svg-to-png";
+import { tool as rotatePdf } from "./rotate-pdf";
+import { tool as barcodeGenerator } from "./barcode-generator";
+import { tool as temperatureConverter } from "./temperature-converter";
 import { spanishTools } from "./es";
 
 const baseTools: ToolModule[] = [
@@ -104,6 +108,10 @@ const baseTools: ToolModule[] = [
   pngToJpg,
   jpgToPng,
   pdfToPng,
+  svgToPng,
+  rotatePdf,
+  barcodeGenerator,
+  temperatureConverter,
 ];
 
 /** Adds the Spanish page of every tool that does not carry its own (the two editors are already bilingual). */

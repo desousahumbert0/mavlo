@@ -43,6 +43,10 @@ import { es as pdfToPng } from "./pdf-to-png";
 import { es as jpgToPng } from "./jpg-to-png";
 import { es as pngToJpg } from "./png-to-jpg";
 import { es as webpToJpg } from "./webp-to-jpg";
+import { es as svgToPng } from "./svg-to-png";
+import { es as rotatePdf } from "./rotate-pdf";
+import { es as barcodeGenerator } from "./barcode-generator";
+import { es as temperatureConverter } from "./temperature-converter";
 
 /** Spanish pages for the tools that do not carry their own Spanish text (the two editors do). Keyed by tool id. */
 export const spanishTools: Record<string, ToolEs> = {
@@ -90,4 +94,8 @@ export const spanishTools: Record<string, ToolEs> = {
   "png-to-jpg": pngToJpg,
   "jpg-to-png": jpgToPng,
   "pdf-to-png": pdfToPng,
+  "svg-to-png": svgToPng,
+  "rotate-pdf": rotatePdf,
+  "barcode-generator": barcodeGenerator,
+  "temperature-converter": temperatureConverter,
 };
