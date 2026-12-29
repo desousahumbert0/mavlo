@@ -33,6 +33,7 @@ const en = {
     showcaseText:
       "Real tools from the catalogue, ready to open. Everything runs in your browser: no uploads, no sign-up, results on your device.",
     showcaseOpen: "Open tool",
+    featuresTitle: "Why use Mavlo's free online tools",
     aboutTitle: "What is Mavlo?",
     aboutText:
       "Mavlo is a collection of free online tools for the small jobs that come up every day: editing a PDF before you send it, shrinking a photo for an upload form, working out a percentage, converting a shoe size or turning a video clip into a GIF. Every tool runs entirely in your browser — your files are processed on your own device and never uploaded to a server — so Mavlo is fast, private and free to use without an account.",
@@ -68,12 +69,12 @@ const en = {
   tool: {
     privacyBadge: "Runs in your browser. Your files never leave your device.",
     badges: ["Runs in your browser", "Free, no sign-up", "Nothing is uploaded"],
-    howToUse: "How to use it",
-    howItWorks: "How it works",
+    howToUse: "How to use {tool}",
+    howItWorks: "How {tool} works",
     examples: "Worked examples",
-    useCases: "When this is useful",
-    tips: "Tips",
-    faq: "Frequently asked questions",
+    useCases: "When to use {tool}",
+    tips: "Tips for {tool}",
+    faq: "Frequently asked questions about {tool}",
     related: "Related tools",
     moreIn: "More in {category}",
     newBadge: "New",
@@ -83,7 +84,7 @@ const en = {
     toolsCount: "{n} tools",
     toolsCountOne: "1 tool",
     tools: "Tools in this category",
-    faq: "Common questions",
+    faq: "Frequently asked questions about {category}",
   },
   footer: {
     tagline: "Free online tools that run in your browser.",

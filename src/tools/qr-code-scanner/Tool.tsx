@@ -96,10 +96,10 @@ export default function QrCodeScanner() {
           const c = classifyQr(text);
           return (
             <section key={`${i}-${text.slice(0, 20)}`} className="space-y-3 rounded-xl border border-brand/40 bg-brand/5 p-4">
-              <h3 className="font-semibold">
+              <h2 className="font-semibold">
                 {results.length > 1 ? tr("Code {0}: ", i + 1) : ""}
                 {tr(c.label)}
-              </h3>
+              </h2>
               <dl className="space-y-2 text-sm">
                 {c.fields.map((f) => (
                   <div key={f.name}>

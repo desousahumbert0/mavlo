@@ -14,10 +14,10 @@ export default function ToolCard({ tool, locale, newLabel, categoryLabel, featur
         {tool.config.glyph}
       </span>
       <span className="tool-card__body">
-        <span className="tool-card__title">
+        <h3 className="tool-card__title">
           {t.name}
           {tool.config.flags?.new && <span className="badge-new">{newLabel}</span>}
-        </span>
+        </h3>
         <span className="tool-card__text">{t.tagline}</span>
         {categoryLabel && <span className="tool-card__cat">{categoryLabel}</span>}
       </span>

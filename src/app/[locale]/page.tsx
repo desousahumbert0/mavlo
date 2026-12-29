@@ -166,7 +166,10 @@ export default async function HomePage({ params }: Props) {
           );
         })}
 
-        <section className="section" aria-label="Why use these tools">
+        <section className="section" aria-labelledby="home-features">
+          <h2 id="home-features" className="sr-only">
+            {dict.home.featuresTitle}
+          </h2>
           <div className="features">
             {dict.home.features.map((f, i) => (
               <div key={f.title} className="feature">

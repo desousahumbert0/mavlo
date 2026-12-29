@@ -19,7 +19,7 @@ function Field({ id, label, value, onChange }: { id: string; label: string; valu
 function Card({ title, formula, answer, children }: { title: string; formula: string; answer: string; children: ReactNode }) {
   return (
     <section className="rounded-xl border border-line bg-surface p-4">
-      <h3 className="font-semibold">{title}</h3>
+      <h2 className="font-semibold">{title}</h2>
       <div className="mt-3 grid grid-cols-2 gap-3">{children}</div>
       <p className="mt-4 text-2xl font-bold tabular-nums" aria-live="polite">
         {answer}

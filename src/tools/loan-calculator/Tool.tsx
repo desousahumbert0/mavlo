@@ -111,7 +111,7 @@ export default function LoanCalculator() {
 
           <div>
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-              <h3 className="font-semibold">{tr("Amortization schedule")}</h3>
+              <h2 className="font-semibold">{tr("Amortization schedule")}</h2>
               <button type="button" className="btn btn-sm" onClick={() => downloadBlob(new Blob([scheduleToCsv(result.rows)], { type: "text/csv" }), "loan-schedule.csv")}>
                 {tr("Download CSV")}
               </button>

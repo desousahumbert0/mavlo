@@ -7,7 +7,7 @@ import { ROMAN_SUBTRACTIVE, ROMAN_SYMBOLS, fromRoman, hasOnlyRomanSymbols, toRom
 function Card({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="rounded-xl border border-line bg-surface p-4">
-      <h3 className="font-semibold">{title}</h3>
+      <h2 className="font-semibold">{title}</h2>
       <div className="mt-3">{children}</div>
     </section>
   );

@@ -107,7 +107,7 @@ export default async function ToolPage({ params }: Props) {
         </section>
 
         <section aria-labelledby="how-to">
-          <h2 id="how-to">{dict.tool.howToUse}</h2>
+          <h2 id="how-to">{fmt(dict.tool.howToUse, { tool: t.name })}</h2>
           <ol>
             {c.howTo.map((s) => (
               <li key={s}>{s}</li>
@@ -116,7 +116,7 @@ export default async function ToolPage({ params }: Props) {
         </section>
 
         <section aria-labelledby="how-it-works">
-          <h2 id="how-it-works">{dict.tool.howItWorks}</h2>
+          <h2 id="how-it-works">{fmt(dict.tool.howItWorks, { tool: t.name })}</h2>
           <div className="prose">
             {c.howItWorks.paragraphs.map((p) => (
               <p key={p}>{p}</p>
@@ -140,7 +140,7 @@ export default async function ToolPage({ params }: Props) {
         <AdSlot slot="in-content" label={dict.tool.ad} />
 
         <section aria-labelledby="use-cases">
-          <h2 id="use-cases">{dict.tool.useCases}</h2>
+          <h2 id="use-cases">{fmt(dict.tool.useCases, { tool: t.name })}</h2>
           <ul className="list">
             {c.useCases.map((u) => (
               <li key={u}>{u}</li>
@@ -150,7 +150,7 @@ export default async function ToolPage({ params }: Props) {
 
         {c.tips && c.tips.length > 0 && (
           <section aria-labelledby="tips">
-            <h2 id="tips">{dict.tool.tips}</h2>
+            <h2 id="tips">{fmt(dict.tool.tips, { tool: t.name })}</h2>
             <ul className="list">
               {c.tips.map((u) => (
                 <li key={u}>{u}</li>
@@ -160,7 +160,7 @@ export default async function ToolPage({ params }: Props) {
         )}
 
         <section aria-labelledby="faq">
-          <h2 id="faq">{dict.tool.faq}</h2>
+          <h2 id="faq">{fmt(dict.tool.faq, { tool: t.name })}</h2>
           <Faq items={c.faqs} />
         </section>
 

@@ -65,7 +65,7 @@ export default function WordCounter() {
 
       <div className="grid gap-5 md:grid-cols-2">
         <div>
-          <h3 className="mb-2 text-sm font-semibold">{tr("Character limits")}</h3>
+          <h2 className="mb-2 text-sm font-semibold">{tr("Character limits")}</h2>
           <ul className="space-y-3">
             {LIMITS.map((l) => {
               const over = stats.characters > l.max;
@@ -87,7 +87,7 @@ export default function WordCounter() {
           </ul>
         </div>
         <div>
-          <h3 className="mb-2 text-sm font-semibold">{tr("Most used words")}</h3>
+          <h2 className="mb-2 text-sm font-semibold">{tr("Most used words")}</h2>
           {stats.topWords.length === 0 ? (
             <p className="text-sm text-muted">{tr("Words you repeat will appear here.")}</p>
           ) : (

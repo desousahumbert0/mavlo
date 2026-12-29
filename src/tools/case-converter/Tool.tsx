@@ -27,7 +27,7 @@ export default function CaseConverter() {
         {results.map((r) => (
           <section key={r.id} className="rounded-xl border border-line bg-surface p-3" aria-label={tr(r.label)}>
             <div className="flex items-center justify-between gap-2">
-              <h3 className="text-sm font-semibold">{tr(r.label)}</h3>
+              <h2 className="text-sm font-semibold">{tr(r.label)}</h2>
               <CopyButton text={r.value} label={tr("Copy")} />
             </div>
             <p className="mt-2 min-h-[2.5rem] whitespace-pre-wrap break-words text-sm leading-6 text-muted" aria-live="polite">

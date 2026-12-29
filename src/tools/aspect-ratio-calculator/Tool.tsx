@@ -46,9 +46,9 @@ export default function AspectRatioCalculator() {
   return (
     <div className="space-y-8">
       <section className="space-y-4" aria-labelledby="ar-calc">
-        <h3 id="ar-calc" className="font-semibold">
+        <h2 id="ar-calc" className="font-semibold">
           {tr("Calculate a size from a ratio")}
-        </h3>
+        </h2>
         <div className="flex flex-wrap gap-2" role="group" aria-label={tr("Aspect ratio")}>
           <div className="seg flex-wrap">
             {COMMON_RATIOS.map((r) => (
@@ -157,9 +157,9 @@ export default function AspectRatioCalculator() {
       </section>
 
       <section className="space-y-4 border-t border-line pt-6" aria-labelledby="ar-find">
-        <h3 id="ar-find" className="font-semibold">
+        <h2 id="ar-find" className="font-semibold">
           {tr("Find the ratio of a size")}
-        </h3>
+        </h2>
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
             <label className="label" htmlFor="ar-fw">

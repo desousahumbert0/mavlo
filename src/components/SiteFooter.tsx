@@ -31,7 +31,7 @@ export default function SiteFooter({ locale, dict }: { locale: Locale; dict: Dic
           </p>
         </div>
         <nav aria-label={dict.footer.tools}>
-          <h2>{dict.footer.tools}</h2>
+          <p className="site-footer__nav-title">{dict.footer.tools}</p>
           <ul>
             {sortedCategories.filter((c) => toolsInCategory(c.id, locale).length > 0).map((c) => (
               <li key={c.id}>
@@ -41,7 +41,7 @@ export default function SiteFooter({ locale, dict }: { locale: Locale; dict: Dic
           </ul>
         </nav>
         <nav aria-label={dict.footer.company}>
-          <h2>{dict.footer.company}</h2>
+          <p className="site-footer__nav-title">{dict.footer.company}</p>
           <ul>
             {legal.map(([id, label]) => (
               <li key={id}>

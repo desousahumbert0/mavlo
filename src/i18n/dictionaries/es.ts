@@ -35,6 +35,7 @@ const es: Dictionary = {
     showcaseText:
       "Herramientas reales del catálogo, listas para abrir. Todo funciona en tu navegador: sin subidas, sin registro, resultados en tu dispositivo.",
     showcaseOpen: "Abrir herramienta",
+    featuresTitle: "Por qué usar las herramientas online gratuitas de Mavlo",
     aboutTitle: "¿Qué es Mavlo?",
     aboutText:
       "Mavlo es una colección de herramientas online gratuitas para los pequeños trabajos de cada día: editar un PDF antes de enviarlo, reducir una foto para un formulario, calcular un porcentaje, convertir una talla de calzado o convertir un clip de vídeo en un GIF. Cada herramienta se ejecuta por completo en tu navegador — tus archivos se procesan en tu propio dispositivo y nunca se suben a un servidor — así que Mavlo es rápido, privado y gratuito, sin necesidad de cuenta.",
@@ -70,12 +71,12 @@ const es: Dictionary = {
   tool: {
     privacyBadge: "Funciona en tu navegador. Tus archivos nunca salen de tu dispositivo.",
     badges: ["Funciona en tu navegador", "Gratis y sin registro", "No se sube nada"],
-    howToUse: "Cómo se usa",
-    howItWorks: "Cómo funciona",
+    howToUse: "Cómo usar {tool}",
+    howItWorks: "Cómo funciona {tool}",
     examples: "Ejemplos prácticos",
-    useCases: "Cuándo es útil",
-    tips: "Consejos",
-    faq: "Preguntas frecuentes",
+    useCases: "Cuándo usar {tool}",
+    tips: "Consejos para {tool}",
+    faq: "Preguntas frecuentes sobre {tool}",
     related: "Herramientas relacionadas",
     moreIn: "Más en {category}",
     newBadge: "Nuevo",
@@ -85,7 +86,7 @@ const es: Dictionary = {
     toolsCount: "{n} herramientas",
     toolsCountOne: "1 herramienta",
     tools: "Herramientas de esta categoría",
-    faq: "Preguntas frecuentes",
+    faq: "Preguntas frecuentes sobre {category}",
   },
   footer: {
     tagline: "Herramientas online gratuitas que funcionan en tu navegador.",

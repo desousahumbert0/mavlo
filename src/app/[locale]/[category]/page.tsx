@@ -8,7 +8,7 @@ import JsonLd from "@/components/JsonLd";
 import ToolCard from "@/components/ToolCard";
 import { categoryBySlug, categoryPath, categoryTexts, sortedCategories } from "@/config/categories";
 import { isLocale, locales, type Locale } from "@/i18n/config";
-import { getDictionary } from "@/i18n/dictionary";
+import { fmt, getDictionary } from "@/i18n/dictionary";
 import { breadcrumbLd, buildMetadata, faqLd, itemListLd } from "@/lib/seo";
 import { toolPath, toolTexts, toolsInCategory } from "@/tools/registry";
 
@@ -82,7 +82,7 @@ export default async function CategoryPage({ params }: Props) {
 
       <section className="doc" style={{ marginTop: 0 }} aria-labelledby="cat-faq">
         <div>
-          <h2 id="cat-faq">{dict.category.faq}</h2>
+          <h2 id="cat-faq">{fmt(dict.category.faq, { category: t.name })}</h2>
           <Faq items={t.faqs} />
         </div>
       </section>

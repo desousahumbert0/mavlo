@@ -3,7 +3,9 @@ export default function Faq({ items }: { items: { q: string; a: string }[] }) {
     <div className="faq">
       {items.map((f) => (
         <details key={f.q}>
-          <summary>{f.q}</summary>
+          <summary>
+            <h3>{f.q}</h3>
+          </summary>
           <p>{f.a}</p>
         </details>
       ))}

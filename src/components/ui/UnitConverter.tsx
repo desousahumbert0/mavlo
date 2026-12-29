@@ -95,9 +95,9 @@ export default function UnitConverter({ units, defaultFrom, defaultTo }: Props) 
 
       {n !== null && (
         <div>
-          <h3 className="mb-2 text-sm font-semibold">
+          <h2 className="mb-2 text-sm font-semibold">
             {formatNumber(n)} {from.symbol} {tr("in every unit")}
-          </h3>
+          </h2>
           <div className="overflow-x-auto rounded-lg border border-line">
             <table className="w-full text-left text-sm">
               <tbody>

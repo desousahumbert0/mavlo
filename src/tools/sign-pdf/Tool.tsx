@@ -302,9 +302,9 @@ export default function SignPdf() {
       {doc && (
         <>
           <section className="space-y-3 rounded-2xl border border-line p-4" aria-labelledby="sg-make">
-            <h3 id="sg-make" className="font-semibold">
+            <h2 id="sg-make" className="font-semibold">
               1. {tr("Create your signature")}
-            </h3>
+            </h2>
             <div className="seg" role="group" aria-label={tr("How to create it")}>
               <button type="button" aria-pressed={mode === "draw"} onClick={() => setMode("draw")}>
                 {tr("Draw")}
@@ -373,9 +373,9 @@ export default function SignPdf() {
           </section>
 
           <section className="space-y-3" aria-labelledby="sg-place">
-            <h3 id="sg-place" className="font-semibold">
+            <h2 id="sg-place" className="font-semibold">
               2. {tr("Place it on the page")}
-            </h3>
+            </h2>
             <div className="flex flex-wrap items-center gap-2">
               <button type="button" className="btn btn-sm" disabled={current === 0} onClick={() => setCurrent(current - 1)}>
                 ← {tr("Previous")}
@@ -428,9 +428,9 @@ export default function SignPdf() {
           </section>
 
           <section className="space-y-3" aria-labelledby="sg-save">
-            <h3 id="sg-save" className="font-semibold">
+            <h2 id="sg-save" className="font-semibold">
               3. {tr("Download")}
-            </h3>
+            </h2>
             <button type="button" className="btn btn-primary" disabled={busy || !sig || placements.length === 0} onClick={download}>
               {busy ? tr("Working…") : tr("Download signed PDF")}
             </button>

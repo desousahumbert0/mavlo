@@ -6,7 +6,6 @@ import type { Locale } from "@/i18n/config";
 import { buildRouteMap } from "@/lib/locale-routes";
 import { buildSearchIndex } from "@/lib/search-index";
 import { toolPath, toolTexts, toolsInCategory } from "@/tools/registry";
-import { BrandMark } from "./Icons";
 import LanguageSwitcher from "./LanguageSwitcher";
 import HeaderSearch from "./HeaderSearch";
 import SideMenu from "./SideMenu";
@@ -36,7 +35,6 @@ export default function SiteHeader({ locale, dict }: { locale: Locale; dict: Dic
             labels={{ menu: dict.nav.menu, close: dict.nav.closeMenu, title: dict.nav.menuTitle, allTools: dict.nav.allTools, newBadge: dict.tool.newBadge }}
           />
           <Link href={`/${locale}`} className="brand-link">
-            <BrandMark />
             {siteConfig.name}
           </Link>
         </div>
