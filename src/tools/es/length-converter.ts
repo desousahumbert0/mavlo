@@ -34,6 +34,7 @@ export const es: ToolEs = {
         "Cada unidad está definida como un número exacto de metros y el conversor pasa por el metro. Primero multiplica el valor por el tamaño de la unidad de origen en metros y luego divide entre el tamaño de la unidad de destino. Por ejemplo, 1 pulgada son exactamente 25,4 milímetros y 1 pie, exactamente 0,3048 metros.",
         "Como esas definiciones son exactas, los factores no tienen redondeo. El único redondeo está en la pantalla, donde los resultados muestran hasta diez cifras significativas para que valores pequeños y grandes sean legibles.",
         "La milla náutica es exactamente 1.852 metros. El pie topográfico de EE. UU., una unidad ligeramente distinta usada en algunos levantamientos, no está incluido.",
+        "Toda conversión pasa por el metro con definiciones exactas: una pulgada son exactamente 25,4 mm, un pie exactamente 0,3048 m y una milla internacional exactamente 1.609,344 m, así que convertir de ida y vuelta devuelve tu valor inicial sin desviaciones. Las millas náuticas se incluyen con su propia definición, exactamente 1.852 m, y por eso una milla náutica es más larga que una milla terrestre y las velocidades en el mar se dan en nudos.",
       ],
       formula: "resultado = valor × (metros de la unidad de origen) ÷ (metros de la unidad de destino)\n1 in = 0,0254 m · 1 ft = 0,3048 m · 1 mi = 1.609,344 m",
     },
@@ -42,16 +43,19 @@ export const es: ToolEs = {
       { title: "Una carrera de 10 km en millas", body: "10 kilómetros son 6,2137 millas. Un maratón de 42,195 km son 26,2188 millas." },
       { title: "Un televisor de 55 pulgadas", body: "55 pulgadas son 139,7 centímetros. Los tamaños de pantalla se miden en diagonal." },
       { title: "Una pista de 3.000 metros", body: "3.000 metros son 9.842,5 pies, o 1,864 millas." },
+      { title: "Un televisor que cabe en el hueco", body: "El hueco mide 120 cm de ancho. Escribe 120 cm y mira la fila de pulgadas: 47,24 in, así que un televisor de 48 pulgadas no cabe, mientras que uno de 43 deja margen." },
     ],
     useCases: [
       "Convertir alturas y tallas de ropa o muebles entre sistema métrico e imperial.",
       "Leer distancias en señales, mapas y rutas de running o ciclismo.",
       "Traducir planos técnicos, piezas y materiales de construcción.",
       "Comprobar ejercicios y problemas sobre unidades.",
+      "Convertir la longitud de un bebé o la altura de un niño entre centímetros y pies y pulgadas para la familia que vive fuera.",
     ],
     tips: [
       "Para pasar de pulgadas a centímetros de cabeza, multiplica por 2,5. De pies a metros, multiplica por 0,3.",
       "Enlaces como «CM a pulgadas» en el buscador abren este conversor con las unidades ya elegidas.",
+      "Las pantallas y la madera se anuncian en pulgadas nominales: un listón '2x4' no mide exactamente 2 por 4 pulgadas, así que convierte la medida real, no el nombre.",
     ],
     faqs: [
       { q: "¿Cuántos centímetros tiene una pulgada?", a: "Una pulgada son exactamente 2,54 centímetros. Para pasar de pulgadas a centímetros multiplica por 2,54, y para pasar de centímetros a pulgadas divide entre 2,54." },
@@ -59,6 +63,7 @@ export const es: ToolEs = {
       { q: "¿Cómo convierto pies a metros?", a: "Multiplica los pies por 0,3048. Por ejemplo, 6 pies son 1,8288 metros." },
       { q: "¿Son exactos los factores de conversión?", a: "Sí. La pulgada, el pie, la yarda y la milla están definidos a partir del metro por acuerdo internacional, así que los factores son exactos. Los resultados solo se redondean para mostrarlos." },
       { q: "¿Es lo mismo la milla náutica que la milla?", a: "No. Una milla náutica son exactamente 1.852 metros, un 15 % más larga que la milla terrestre de 1.609,344 metros. Se usa en aviación y navegación." },
+      { q: "¿Por qué una milla náutica es más larga que una milla normal?", a: "Vienen de definiciones distintas. La milla terrestre son 5.280 pies por ley, mientras que la milla náutica es un minuto de arco de la circunferencia terrestre, fijado en exactamente 1.852 m. El conversor las mantiene como unidades separadas para que las distancias marítimas y aéreas sean correctas." },
     ],
   },
 };

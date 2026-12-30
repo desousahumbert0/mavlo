@@ -28,7 +28,7 @@ export const tool: ToolModule = {
       { label: "WebP to PNG", query: "to=png" },
     ],
     flags: { new: true, popular: true },
-    updated: "2026-10-12",
+    updated: "2026-12-30",
   },
   content: {
     en: {
@@ -47,6 +47,7 @@ export const tool: ToolModule = {
           "Each image is decoded into pixels and then written again in the new format by your browser. Nothing about the picture is guessed: the pixels you see are the pixels that are saved. Photos taken sideways on a phone are turned the right way up, and the result is a new file, so your original is untouched.",
           "Transparency is the main thing that can change. PNG and WebP can store a transparent background, but JPG cannot, so the tool fills transparent areas with white when saving to JPG. It scans the picture and warns you only when transparency is really present. Going the other way, from JPG to PNG or WebP, adds an alpha channel with nothing transparent in it.",
           "Quality is the other thing to know about. JPG is always lossy, and WebP is saved lossy at the quality you choose here, so converting a picture that is already compressed, for example PNG to JPG or JPG to WebP, discards a little more detail. Converting to PNG is lossless, but it cannot bring back detail already lost, and PNG files are often much larger than JPG or WebP for photos. Whether WebP can be saved depends on your browser: current versions of Chrome, Edge, Firefox and Safari can.",
+          "Converting changes the container and the compression, not the picture itself: the same pixels are re-encoded as JPG, PNG or WebP. The formats trade size against features: JPG is smallest for photos but has no transparency, PNG keeps transparency and text perfectly sharp at a larger size, and WebP usually beats both on size while keeping an option for transparency. Converting a JPG to PNG cannot restore quality the JPG already threw away.",
         ],
         formula: "JPG: lossy, no transparency · PNG: lossless, transparency · WebP: lossy or lossless, transparency",
       },
@@ -54,16 +55,19 @@ export const tool: ToolModule = {
         { title: "A transparent logo from PNG to JPG", body: "The tool warns that transparent areas will become white. If you need the transparency, convert to WebP or keep the PNG." },
         { title: "A large PNG screenshot to WebP", body: "WebP at a quality around 80 to 90 often gives a much smaller file than PNG for screenshots and photos, and keeps transparency if there is any." },
         { title: "A WebP picture that an older program rejects", body: "Convert it to JPG or PNG. Both open almost everywhere." },
+        { title: "A logo that a form insists must be JPG", body: "Convert the transparent PNG logo to JPG for the form, choosing a background colour so the transparent area does not turn black unexpectedly." },
       ],
       useCases: [
         "Making WebP images from a website or a messaging app usable in programs that expect JPG or PNG.",
         "Shrinking images for a website by switching photos to WebP.",
         "Keeping a transparent background by moving a logo from JPG-style flattened art to PNG or WebP.",
         "Preparing pictures for a form or a print shop that accepts only one format.",
+        "Turning screenshots from PNG to JPG so they attach quickly to email and chat.",
       ],
       tips: [
         "Convert from the original file whenever you can. Each lossy conversion in a chain adds a little more damage.",
         "For iPhone HEIC photos, use the HEIC to JPG tool first.",
+        "Keep one master copy in a lossless format such as PNG and convert copies for each use; repeated JPG saves of the same image slowly degrade it.",
       ],
       faqs: [
         { q: "Are my images uploaded?", a: "No. They are decoded and re-encoded locally by your browser and never leave your device." },
@@ -71,6 +75,7 @@ export const tool: ToolModule = {
         { q: "Will I lose quality?", a: "Converting to JPG or lossy WebP discards some fine detail, controlled by the quality setting. Converting to PNG does not lose more detail but cannot restore what was already lost." },
         { q: "Why is my PNG bigger than the JPG it came from?", a: "PNG stores every pixel exactly, which suits graphics but is inefficient for photographs. A JPG of the same picture is usually much smaller." },
         { q: "Can I convert many images at once?", a: "Yes. Add several files, convert them together and download them one by one or as a ZIP." },
+        { q: "Which format should I choose?", a: "Photos: JPG or WebP for the smallest files. Anything with transparency or crisp text and lines: PNG, or WebP if the destination accepts it. When a site names a format, use that one." },
       ],
     },
   },

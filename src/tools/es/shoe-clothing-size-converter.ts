@@ -26,6 +26,7 @@ export const es: ToolEs = {
         "Las tallas de calzado de esta herramienta se derivan todas de un único dato, la longitud del pie. Una talla US 7 de hombre corresponde a un pie de unos 25,0 cm, y cada talla entera suma aproximadamente 0,85 cm, la antigua unidad del grano de cebada. La talla europea sigue el sistema de puntos de París, unas 1,5 veces la longitud del pie más un margen, y se redondea a medias tallas. Las tallas US de mujer van unos 1,5 por encima de las de hombre para el mismo pie, y las UK son aproximadamente una (hombre) o dos (mujer) menos que la US.",
         "Las tallas de ropa usan tablas compactas. En mujer, una 36 europea equivale a una 8 UK, una 4 US y una S, y cada paso de dos en la talla EU suma dos tallas UK y dos US. En las prendas superiores de hombre, las tallas US y UK son el contorno de pecho en pulgadas, mientras que el número EU es la talla de chaqueta. La columna en centímetros da el pecho aproximado como guía.",
         "La realidad es más desordenada que cualquier tabla. Las marcas usan sus propias hormas y patrones, el calzado deportivo suele calzar distinto del de vestir, y muchas etiquetas salen pequeñas o grandes. Toma el resultado como el equivalente estándar más cercano, con una media talla de margen en zapatos, y consulta siempre la tabla de la marca cuando la haya.",
+          "Las tallas de calzado y de ropa son etiquetas, no medidas, y cada sistema creció por su cuenta, y por eso las conversiones son tablas y no fórmulas. Para el calzado, el único terreno común fiable es la longitud de tu pie en centímetros: mídela de pie, por la tarde, y busca esa longitud en la tabla. La ropa añade otra capa, porque las marcas cortan distinto dentro de la misma talla etiquetada, así que trata las conversiones de ropa como un punto de partida y consulta la tabla propia del fabricante antes de pedir.",
         ],
         formula: "EU ≈ 1,5 × (longitud del pie en cm + 1,5)\nUS hombre ≈ 7 + (longitud − 25) ÷ 0,847",
       },
@@ -33,16 +34,19 @@ export const es: ToolEs = {
         { title: "Zapatos de mujer EU 39", body: "Equivale a unos US 8, UK 6 y una longitud de pie cercana a 24,5 cm." },
         { title: "Zapatos de hombre US 10", body: "Equivale a unos UK 9, EU 43,5 y una longitud de pie cercana a 27,5 cm." },
         { title: "Talla M de mujer", body: "Una mediana equivale a unas EU 38, UK 10 y US 6, con un pecho de alrededor de 90 cm." },
+        { title: "Pedir unas zapatillas en una tienda de Estados Unidos", body: "Tu pie mide 26,5 cm, un 42 europeo. La tabla lo muestra como un 9 de hombre en Estados Unidos, y pides eso en lugar de adivinar desde la talla que usas en otra marca." },
       ],
       useCases: [
         "Pedir zapatos o ropa de una tienda internacional.",
         "Entender una talla mostrada en otro sistema en la página de un producto.",
         "Elegir la talla de un regalo cuando solo conoces la talla de otro país.",
         "Saber qué talla esperar al viajar y comprar en el extranjero.",
+        "Comprar ropa en una tienda extranjera como regalo cuando solo conoces la talla que la persona usa en su país.",
       ],
       tips: [
         "Mide tu pie por la tarde, cuando es más grande, y usa el pie más largo.",
         "Si estás entre dos tallas, mucha gente elige la mayor en zapatos y consulta opiniones en ropa.",
+        "Mide los pies por la tarde y de pie: los pies se ensanchan y alargan un poco durante el día, y la mayoría de devoluciones son zapatos que por la mañana parecían perfectos.",
       ],
       faqs: [
         { q: "¿Son exactas estas conversiones?", a: "No. Son equivalentes estándar cercanos. Las tallas no están normalizadas entre marcas, así que un zapato puede calzar media talla distinto según el fabricante." },
@@ -50,6 +54,7 @@ export const es: ToolEs = {
         { q: "¿Por qué difieren las tallas de hombre y de mujer?", a: "Las escalas se definieron por separado. Una talla US de mujer es unas 1,5 más alta que la US de hombre para la misma longitud de pie." },
         { q: "¿Incluye la herramienta tallas infantiles?", a: "No. Esta versión cubre adultos, hombre y mujer. Las tallas infantiles siguen otras tablas y cambian rápido, así que usa la tabla de la marca." },
         { q: "¿Se envía algo a un servidor?", a: "No. Las tablas forman parte de la página y la conversión se hace en tu navegador." },
+        { q: "¿Por qué la misma talla sienta distinto según la marca?", a: "La talla etiquetada sale de la horma o el patrón propios de cada fabricante, y no hay una norma obligatoria detrás del número. El conversor relaciona los sistemas oficiales; cada marca puede seguir yendo grande o pequeña, algo de lo que las reseñas suelen avisar." },
       ],
   },
 };

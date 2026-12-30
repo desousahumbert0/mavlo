@@ -33,31 +33,31 @@ const es: Dictionary = {
     quick: "Lo más usado",
     showcaseTitle: "Las herramientas, en acción",
     showcaseText:
-      "Herramientas reales del catálogo, listas para abrir. Todo funciona en tu navegador: sin subidas, sin registro, resultados en tu dispositivo.",
+      "Herramientas reales del catálogo, funcionando en directo y listas para abrir. Todo funciona en tu navegador: sin subidas, sin registro, y el resultado se produce en tu propio dispositivo, así que ni un documento confidencial sale de tus manos.",
     showcaseOpen: "Abrir herramienta",
     featuresTitle: "Por qué usar las herramientas online gratuitas de Mavlo",
     aboutTitle: "¿Qué es Mavlo?",
     aboutText:
-      "Mavlo es una colección de herramientas online gratuitas para los pequeños trabajos de cada día: editar un PDF antes de enviarlo, reducir una foto para un formulario, calcular un porcentaje, convertir una talla de calzado o convertir un clip de vídeo en un GIF. Cada herramienta se ejecuta por completo en tu navegador — tus archivos se procesan en tu propio dispositivo y nunca se suben a un servidor — así que Mavlo es rápido, privado y gratuito, sin necesidad de cuenta.",
+      "Mavlo es una colección de herramientas online gratuitas para los pequeños trabajos de cada día: editar un PDF antes de enviarlo, reducir una foto para un formulario, calcular un porcentaje, convertir una talla de calzado o convertir un clip de vídeo en un GIF. Existe porque esos trabajos suelen significar o instalar un programa que usarás una sola vez, o subir tus archivos a un sitio web en el que no tienes motivos para confiar. Cada herramienta aquí se ejecuta por completo en tu navegador, usando la potencia de tu propio teléfono u ordenador, así que tus archivos nunca se suben a un servidor, y no hay nada que instalar ni ninguna cuenta que crear. El catálogo está organizado como la gente busca ayuda: calculadoras para los números de cada día, conversores para unidades y tallas, y herramientas dedicadas para imágenes, PDF, texto, audio y vídeo. Cada página de herramienta explica en lenguaje claro qué hace y cómo funciona, muestra ejemplos prácticos y responde a las preguntas que la gente hace de verdad, incluidos los límites honestos de lo que la herramienta no puede hacer. Y como el trabajo se hace en tu dispositivo, los resultados suelen ser instantáneos, y las herramientas siguen funcionando sin conexión una vez cargada la página.",
     browse: "Encuentra la herramienta que necesitas",
     browseHint: "Todas las herramientas, agrupadas por categoría.",
     viewAll: "Ver todas",
     badges: ["100 % gratis", "Sin registro", "Tus archivos no salen de tu dispositivo"],
     ctaTitle: "¿Buscas algo concreto?",
-    ctaText: "Mira todas las herramientas en una sola lista, agrupadas por categoría.",
+    ctaText: "Mira todas las herramientas en una sola lista, agrupadas por categoría, o usa el buscador para saltar directamente a la que necesitas.",
     ctaButton: "Ver todas las herramientas",
     features: [
       {
         title: "Privado por diseño",
-        text: "Los archivos y el texto se procesan dentro de tu navegador. No se sube nada a ningún servidor.",
+        text: "Los archivos y el texto se procesan dentro de tu navegador, en tu propio dispositivo. No se sube nada a ningún servidor, no se guarda nada, y al cerrar la pestaña no queda rastro. Por eso las herramientas son seguras para contratos, nóminas, escaneos de documentos de identidad y fotos familiares.",
       },
       {
         title: "Rápido en cualquier móvil",
-        text: "Cada herramienta carga solo el código que necesita, así que las páginas siguen siendo ligeras incluso en dispositivos lentos.",
+        text: "Cada herramienta carga solo el código que necesita, así que las páginas siguen siendo ligeras incluso en dispositivos y conexiones lentos. No hay cola de subida ni espera a que un servidor termine: en la mayoría de trabajos el resultado está listo tan rápido como tu propio dispositivo puede trabajar.",
       },
       {
         title: "Gratis y sin cuentas",
-        text: "Abre una herramienta y úsala. Sin registro, sin marcas de agua y sin límites diarios.",
+        text: "Abre una herramienta y úsala. Sin registro, sin marcas de agua en tus resultados, sin límites diarios y sin un plan de pago que reserve las funciones útiles. Todo el catálogo funciona igual para todo el mundo.",
       },
     ],
   },
@@ -66,7 +66,7 @@ const es: Dictionary = {
     description:
       "Explora todas las herramientas gratuitas, agrupadas por categoría. Todas funcionan en tu navegador y ninguna necesita cuenta.",
     h1: "Todas las herramientas",
-    intro: "Todas las herramientas son gratuitas, funcionan en tu navegador y no requieren cuenta.",
+    intro: "Todas las herramientas son gratuitas, funcionan en tu navegador y no requieren cuenta. Los archivos y el texto se procesan en tu dispositivo y nunca se suben, los resultados son instantáneos, y cada página de herramienta explica cómo funciona, con ejemplos prácticos y respuestas a las preguntas más frecuentes.",
   },
   tool: {
     privacyBadge: "Funciona en tu navegador. Tus archivos nunca salen de tu dispositivo.",

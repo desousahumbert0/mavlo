@@ -20,7 +20,7 @@ export const tool: ToolModule = {
     keywords: ["qr scanner", "qr reader", "scan qr code", "read qr code", "qr code from image", "qr from screenshot", "decode qr", "qr decoder", "scan image", "barcode reader"],
     related: ["qr-code-generator", "image-to-text", "image-converter"],
     flags: { new: true },
-    updated: "2026-12-19",
+    updated: "2026-12-30",
   },
   content: {
     en: {
@@ -39,6 +39,7 @@ export const tool: ToolModule = {
           "The tool first asks your browser's built-in barcode detector to look for QR codes, which is fast and handles several codes in one picture. Not every browser has that detector, so when it is missing or finds nothing, the image is searched with a small software decoder that runs in your browser. It tries the picture at a few sizes and also tries inverted colours, because some codes are printed light on dark.",
           "The result is only text. The tool recognises common formats: web addresses, Wi-Fi settings in the WIFI: format, mailto: and tel: links, text messages, contact cards (vCard) and geographic locations. Anything else is shown as plain text. Nothing is opened automatically, and only links that start with http or https can be opened, and only after you press the button.",
           "Reading depends on picture quality. A code that is blurred, tiny, cut off, curved, reflected or badly lit may not be found, and a decoder can occasionally miss a code that a phone camera would read. If a code is not found, try a sharper or larger image, crop closer to the code, or photograph it straight on.",
+          "The scanner reads QR codes from an image or your camera entirely in your browser: the picture is analysed locally and the code's contents are shown as text, so a suspicious link can be read before it is opened. That preview is the safe way to handle codes found in public places, because a sticker can hide a payment or phishing address under a genuine-looking label. Nothing you scan is sent anywhere or kept.",
         ],
         formula: "image → find QR pattern → decode text → show it (nothing is opened for you)",
       },
@@ -46,16 +47,19 @@ export const tool: ToolModule = {
         { title: "A QR code in a screenshot", body: "Take a screenshot of the code, upload it here and read the address it points to before deciding to visit it." },
         { title: "A Wi-Fi QR code on a router", body: "Photograph it, upload the picture and the network name and password are shown, so you can type them on a device that cannot scan." },
         { title: "A code on a flyer", body: "Upload a straight-on photo of the flyer. If the link looks odd or the address is shortened, you can decide not to open it." },
+        { title: "Checking a code on a parking meter", body: "Scan the code with this tool first and read the address it contains: if it is not the council's real payment page, do not enter card details." },
       ],
       useCases: [
         "Checking where a QR code leads before visiting it.",
         "Reading codes from screenshots, PDFs and saved images on a computer without a phone camera.",
         "Recovering a Wi-Fi password from a saved QR image.",
         "Copying the text of a code that you cannot scan with a camera.",
+        "Recovering the text, link or Wi-Fi details from a QR code printed in a photo or a screenshot.",
       ],
       tips: [
         "Treat codes from unknown sources with care. Look at the full address and the domain name before opening a link.",
         "For the best chance of a successful read, use a sharp, well-lit image in which the code fills a good part of the picture.",
+        "If a code will not scan, straighten the image, crop closer to the code and make sure it is not mirrored, as codes photographed through glass sometimes are.",
       ],
       faqs: [
         { q: "Is my image uploaded?", a: "No. The picture is read inside your browser and never leaves your device." },
@@ -63,6 +67,7 @@ export const tool: ToolModule = {
         { q: "Does the tool open links by itself?", a: "No. It only shows the content. You can press “Open link” for web addresses, and links of other kinds are never opened from here." },
         { q: "Can it read barcodes too?", a: "No. This tool reads QR codes only." },
         { q: "Can it read more than one QR code in a picture?", a: "If your browser has the built-in barcode detector it can list several codes. Otherwise the fallback decoder reads the first code it finds." },
+        { q: "Is it safe to scan an unknown QR code here?", a: "Yes, in the sense that scanning only reads the contents and shows them to you as text; nothing opens automatically. What you do with a link afterwards is your choice, so read the address carefully before visiting it." },
       ],
     },
   },

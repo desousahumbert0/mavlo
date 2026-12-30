@@ -34,6 +34,7 @@ export const es: ToolEs = {
         "Tu navegador decodifica cada imagen a píxeles y luego la escribe de nuevo en el formato nuevo. No se adivina nada: los píxeles que ves son los que se guardan. Las fotos tomadas de lado con el móvil se giran al derecho y el resultado es un archivo nuevo, así que tu original no se toca.",
         "La transparencia es lo principal que puede cambiar. PNG y WebP pueden guardar un fondo transparente, pero JPG no, así que la herramienta rellena de blanco las zonas transparentes al guardar en JPG. Analiza la imagen y avisa solo cuando de verdad hay transparencia. En sentido contrario, de JPG a PNG o WebP, no aparece transparencia nueva.",
         "La calidad es lo otro que conviene saber. JPG siempre tiene pérdida y WebP se guarda con pérdida a la calidad que elijas aquí, así que convertir una imagen ya comprimida, por ejemplo de PNG a JPG o de JPG a WebP, descarta algo más de detalle. Convertir a PNG no tiene pérdida, pero no puede recuperar lo que ya se perdió.",
+        "Convertir cambia el contenedor y la compresión, no la imagen en sí: los mismos píxeles se vuelven a codificar como JPG, PNG o WebP. Los formatos intercambian tamaño por funciones: el JPG es el más pequeño para fotos pero no tiene transparencia, el PNG conserva la transparencia y el texto perfectamente nítido a cambio de más tamaño, y el WebP suele ganar a ambos en tamaño manteniendo una opción de transparencia. Convertir un JPG a PNG no puede recuperar la calidad que el JPG ya descartó.",
       ],
       formula: "imagen → píxeles → codificar como JPG, PNG o WebP (con calidad %)",
     },
@@ -41,16 +42,19 @@ export const es: ToolEs = {
       { title: "Un logo transparente de PNG a JPG", body: "La herramienta avisa de que las zonas transparentes pasarán a blanco. Si necesitas la transparencia, convierte a WebP o conserva el PNG." },
       { title: "Una captura PNG grande a WebP", body: "WebP con una calidad de 80 a 90 suele dar un archivo mucho menor que el PNG en capturas y fotos, y conserva la transparencia si la hay." },
       { title: "Una imagen WebP que un programa antiguo rechaza", body: "Conviértela a JPG o PNG. Ambos se abren casi en todas partes." },
+      { title: "Un logotipo que un formulario exige en JPG", body: "Convierte el logotipo PNG con transparencia a JPG para el formulario, eligiendo un color de fondo para que la zona transparente no se vuelva negra de repente." },
     ],
     useCases: [
       "Hacer utilizables en programas que esperan JPG o PNG las imágenes WebP de una web o de una aplicación de mensajería.",
       "Reducir imágenes para una web pasando las fotos a WebP.",
       "Conservar un fondo transparente pasando un logo aplanado a PNG o WebP.",
       "Preparar imágenes para un formulario o una imprenta que solo aceptan un formato.",
+      "Pasar capturas de pantalla de PNG a JPG para que se adjunten rápido a correos y chats.",
     ],
     tips: [
       "Convierte desde el archivo original siempre que puedas. Cada conversión con pérdida en cadena añade un poco más de daño.",
       "Para fotos HEIC del iPhone, usa antes la herramienta HEIC a JPG.",
+      "Guarda una copia maestra en un formato sin pérdida como PNG y convierte copias para cada uso; guardar el mismo JPG una y otra vez lo degrada poco a poco.",
     ],
     faqs: [
       { q: "¿Se suben mis imágenes?", a: "No. Tu navegador las decodifica y las vuelve a codificar de forma local y nunca salen de tu dispositivo." },
@@ -58,6 +62,7 @@ export const es: ToolEs = {
       { q: "¿Perderé calidad?", a: "Convertir a JPG o a WebP con pérdida descarta algo de detalle fino, controlado por el ajuste de calidad. Convertir a PNG no pierde más detalle, pero no puede restaurar lo que ya se había perdido." },
       { q: "¿Por qué mi PNG pesa más que el JPG del que viene?", a: "PNG guarda cada píxel exactamente, lo que va bien para gráficos pero es ineficiente para fotografías. Un JPG de la misma imagen suele pesar mucho menos." },
       { q: "¿Puedo convertir muchas imágenes a la vez?", a: "Sí. Añade varios archivos, conviértelos juntos y descárgalos uno a uno o en un ZIP." },
+      { q: "¿Qué formato debería elegir?", a: "Fotos: JPG o WebP para los archivos más pequeños. Todo lo que tenga transparencia o texto y líneas nítidos: PNG, o WebP si el destino lo acepta. Cuando un sitio nombra un formato, usa ese." },
     ],
   },
 };

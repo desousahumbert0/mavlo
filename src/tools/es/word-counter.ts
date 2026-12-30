@@ -26,6 +26,7 @@ export const es: ToolEs = {
         "Las palabras son secuencias de letras y números, así que «no» y «bien-conocido» cuentan cada una como una palabra. En idiomas que se escriben sin espacios, como el chino, el japonés o el tailandés, el contador usa la segmentación de texto del propio navegador para hallar los límites de palabra.",
         "Los caracteres se cuentan como caracteres visibles y no como unidades de código, de modo que un emoji o una letra acentuada cuenta como uno. Las frases terminan en punto, exclamación, interrogación o puntos suspensivos, y los párrafos son bloques separados por una línea en blanco.",
         "El tiempo de lectura supone unas 238 palabras por minuto, la media de un adulto que lee en silencio un texto de no ficción, y el de locución 150 palabras por minuto, un ritmo cómodo para una presentación. La densidad ignora palabras muy cortas, números y muletillas comunes.",
+        "El recuento se hace en tu dispositivo mientras escribes, usando la segmentación de texto del navegador, y por eso los caracteres con acentos, los emojis y los idiomas que se escriben sin espacios, como el chino o el japonés, se tratan con sensatez. Una palabra es una serie de caracteres separados por espacios o signos de puntuación; las palabras con guion cuentan como una, y los números cuentan como palabras, igual que en la mayoría de editores y formularios. El tiempo de lectura supone una velocidad media de lectura adulta, así que tómalo como una orientación, no como una medida.",
       ],
       formula: "tiempo de lectura = palabras ÷ 238 por minuto\ntiempo de locución = palabras ÷ 150 por minuto\ndensidad = apariciones ÷ total de palabras × 100",
     },
@@ -33,16 +34,19 @@ export const es: ToolEs = {
       { title: "Un ensayo de 500 palabras", body: "Pega el ensayo para confirmar que alcanza el mínimo. A 238 palabras por minuto, 500 palabras se leen en unos 2 minutos." },
       { title: "Un tuit o publicación social", body: "Vigila la barra de 280 caracteres. Cuando se pone en rojo, la publicación es demasiado larga para una publicación estándar en X." },
       { title: "Una meta descripción SEO", body: "Mantén la descripción cerca de 150 a 160 caracteres para que los resultados de búsqueda no la corten." },
+      { title: "Un trabajo que debe tener 1.500 palabras", body: "Pega el borrador y mira el contador: con 1.382 palabras sabes exactamente cuánto te falta por escribir, y el número de párrafos muestra si es un solo bloque largo que conviene dividir." },
     ],
     useCases: [
       "Cumplir el límite de palabras de un ensayo, trabajo, solicitud o artículo.",
       "Ajustar un texto a un límite de caracteres, como un tuit, un SMS, una etiqueta de título o una meta descripción.",
       "Cronometrar un discurso o un guion de vídeo a partir de su número de palabras.",
       "Detectar palabras repetidas en exceso con la lista de palabras más usadas.",
+      "Comprobar que la descripción de un producto, un resumen o una carta de presentación encaja en un límite estricto de caracteres antes de enviarla.",
     ],
     tips: [
       "Cada programa cuenta las palabras de forma ligeramente distinta. Si hay un límite estricto, deja un pequeño margen.",
       "Selecciona el fragmento que quieres medir, cópialo y pégalo aquí para contar solo una parte de un documento largo.",
+      "Los límites de caracteres de los formularios suelen contar también los espacios; este contador muestra los caracteres con y sin espacios, así que comprueba la cifra que usa realmente el formulario.",
     ],
     faqs: [
       { q: "¿Cómo decide el contador qué es una palabra?", a: "Una palabra es una secuencia continua de letras y números, a veces unida por apóstrofo o guion. La puntuación suelta se ignora, así que «bien-conocido» cuenta como una palabra." },
@@ -50,6 +54,7 @@ export const es: ToolEs = {
       { q: "¿Cómo se calcula el tiempo de lectura?", a: "Se divide el número de palabras entre 238, la velocidad media de lectura silenciosa de un adulto. El tiempo de locución divide entre 150 palabras por minuto. Son estimaciones que varían de una persona a otra." },
       { q: "¿Funciona con chino, japonés u otros idiomas?", a: "Sí. En idiomas sin espacios entre palabras, el contador usa la segmentación del navegador para estimar las palabras, y el recuento de caracteres es exacto." },
       { q: "¿Se guarda o se envía mi texto?", a: "No. El texto se queda en la pestaña de tu navegador y desaparece al cerrar o recargar la página, por lo que es seguro para borradores y escritos confidenciales." },
+      { q: "¿Por qué mi procesador de textos da un recuento ligeramente distinto?", a: "Los programas difieren en los casos límite: palabras con guion, números, direcciones web y palabras unidas por barras pueden contar como una o como dos. Diferencias de unas pocas palabras en un texto largo son normales; si un límite es estricto, quédate un poco por debajo." },
     ],
   },
 };

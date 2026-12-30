@@ -31,31 +31,31 @@ const en = {
     quick: "Popular right now",
     showcaseTitle: "See the tools in action",
     showcaseText:
-      "Real tools from the catalogue, ready to open. Everything runs in your browser: no uploads, no sign-up, results on your device.",
+      "Real tools from the catalogue, running live and ready to open. Everything works in your browser: no uploads, no sign-up, and the result is produced on your own device, so even a confidential document never leaves your hands.",
     showcaseOpen: "Open tool",
     featuresTitle: "Why use Mavlo's free online tools",
     aboutTitle: "What is Mavlo?",
     aboutText:
-      "Mavlo is a collection of free online tools for the small jobs that come up every day: editing a PDF before you send it, shrinking a photo for an upload form, working out a percentage, converting a shoe size or turning a video clip into a GIF. Every tool runs entirely in your browser — your files are processed on your own device and never uploaded to a server — so Mavlo is fast, private and free to use without an account.",
+      "Mavlo is a collection of free online tools for the small jobs that come up every day: editing a PDF before you send it, shrinking a photo for an upload form, working out a percentage, converting a shoe size or turning a video clip into a GIF. It exists because those jobs usually mean either installing software you will use once, or uploading your files to a website you have no reason to trust. Every tool here runs entirely in your browser, using the processing power of your own phone or computer, so your files are never uploaded to a server, and there is nothing to install and no account to create. The catalogue is organised the way people look for help: calculators for everyday numbers, converters for units and sizes, and dedicated tools for images, PDFs, text, audio and video. Each tool page explains in plain language what the tool does and how it works, shows worked examples, and answers the questions people actually ask, including the honest limits of what the tool cannot do. Because the work happens on your device, results are usually instant, and the tools keep working offline once a page has loaded.",
     browse: "Find the right tool",
     browseHint: "Every tool, grouped by category.",
     viewAll: "View all",
     badges: ["100% free", "No sign-up", "Files stay on your device"],
     ctaTitle: "Looking for something specific?",
-    ctaText: "See every tool in one list, grouped by category.",
+    ctaText: "See every tool in one list, grouped by category, or use the search to jump straight to the one you need.",
     ctaButton: "Explore all tools",
     features: [
       {
         title: "Private by design",
-        text: "Files and text are processed inside your browser. Nothing is uploaded to a server.",
+        text: "Files and text are processed inside your browser, on your own device. Nothing is uploaded to a server, nothing is stored, and closing the tab leaves nothing behind. That is why the tools are safe for contracts, payslips, ID scans and family photos.",
       },
       {
         title: "Quick on any phone",
-        text: "Each tool loads only the code it needs, so pages stay light even on slower devices.",
+        text: "Each tool loads only the code it needs, so pages stay light even on slower devices and connections. There is no upload queue and no waiting for a server to finish: for most jobs the result is ready as fast as your own device can work.",
       },
       {
         title: "Free, without accounts",
-        text: "Open a tool and use it. No sign-up, watermarks or daily limits.",
+        text: "Open a tool and use it. No sign-up, no watermarks on your results, no daily limits and no premium tier holding the useful features back. The whole catalogue works the same way for everyone.",
       },
     ],
   },
@@ -64,7 +64,7 @@ const en = {
     description:
       "Browse every free tool, grouped by category: calculators, converters, image tools, PDF tools, text tools and generators. All run in your browser.",
     h1: "All tools",
-    intro: "Every tool is free, works in your browser and does not require an account.",
+    intro: "Every tool is free, works in your browser and does not require an account. Files and text are processed on your device and never uploaded, results are instant, and each tool page explains how the tool works, with worked examples and answers to common questions.",
   },
   tool: {
     privacyBadge: "Runs in your browser. Your files never leave your device.",
